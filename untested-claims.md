@@ -10,6 +10,13 @@ Generated on 2026-11-26 by searching the notes for "not tested"/"untested", and 
 
 ## 1. Marked "not tested"
 
+### [azure-default-credential.md](azure-default-credential.md)
+
+- [ ] [5.2 `EnvironmentCredential`, and the remembered credential](azure-default-credential.md#52-environmentcredential-and-the-remembered-credential) (line 380): With real Entra, the second `getToken` for the same scope comes from MSAL's in-memory cache (docs). Against floci-az, azure-identity logged "Token not found in the MSAL cache." before every call and sent a new POST each time; whether floci-az's response or the non-Microsoft authority host causes the miss isn't known.
+- [ ] [5.5 The `AZURE_CLIENT_ID` trap](azure-default-credential.md#55-the-azure_client_id-trap) (line 567): Real IMDS answers a request for a user-assigned identity that isn't attached with 400 "Identity not found" (docs), so `DefaultAzureCredential` treats it as unavailable, as it did against floci-az.
+- [ ] [5.7 Workload identity: a token file instead of a secret](azure-default-credential.md#57-workload-identity-a-token-file-instead-of-a-secret) (line 657): Entra verifies the service account token's signature with the issuer's JWKS and matches `iss`/`sub`/`aud` against a federated credential (docs); floci-az accepted an unsigned token with no federated credential.
+- [ ] [6. Using it well](azure-default-credential.md#6-using-it-well) (line 753): Microsoft recommends `DefaultAzureCredential` for development and a specific credential, or `AZURE_TOKEN_CREDENTIALS`, in production (docs).
+
 ### [azure-identity-flows.md](azure-identity-flows.md)
 
 - [ ] [6.2 Reading the secret (lab)](azure-identity-flows.md#62-reading-the-secret-lab) (line 970): Entra issues the token for the resource in `…/.default` (not tested here). floci-az's Key Vault
