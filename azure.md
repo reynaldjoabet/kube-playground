@@ -1041,6 +1041,269 @@ In Entra (from Microsoft's docs, not tested in a real tenant): managed identitie
 `alternativeNames` include the identity's resource id (with `isExplicit=True` for a user-assigned
 identity, `isExplicit=False` for a system-assigned one).
 
+### The two lifecycles
+
+![Top: the seven steps of a service principal's life, from create, grant permissions, set, store,
+rotate and clean up credentials, to delete. Bottom: a managed identity's three steps: create the
+resource with a managed identity, grant permissions, delete the resource](image-25.png)
+
+The slide compares the work each kind of identity needs. The top row is a service principal from
+an app registration, where you do all seven steps, for as long as the app lives. The bottom row is
+a managed identity, where Azure does everything except granting permissions.
+
+This section is from Microsoft's documentation; it wasn't run in a real tenant. All seven steps,
+and the managed identity's three, were run against floci-az with every request and response in
+full: [azure-identity-flows.md §12](azure-identity-flows.md#12-a-service-principals-lifecycle-step-by-step-lab).
+That run confirmed the overlap rotation, the old secret failing after `removePassword`, and the
+role assignments left behind after both kinds of delete. It also showed where floci-az falls
+short: no explicit `POST /servicePrincipals`, no federated credentials on applications, and no
+`deletedItems`.
+
+**The running example.** `orders-api` reads blobs from the storage account `ordersdata`, but the
+code doesn't run on Azure compute. It runs on a server in the company's own datacenter. The data is
+in Azure; the code isn't.
+
+That's what decides between the two rows. A managed identity gets its token from an endpoint that
+Azure provides only inside its own compute: IMDS at `169.254.169.254` on a VM, or
+`IDENTITY_ENDPOINT` on App Service and Functions. Azure knows which resource each request comes
+from, so the code sends no secret. A server in your datacenter, a laptop, a GitHub-hosted runner,
+or an EC2 instance on AWS has no such endpoint that Azure answers, so the code has to prove who it
+is with a credential it holds: the top row. (Azure Arc is the exception: it installs an agent that
+gives non-Azure servers a managed identity.)
+
+#### Step 1. Create service principal
+
+This creates the **identity**: who the app is. It creates **two directory objects**, not one:
+
+```text
+POST https://graph.microsoft.com/v1.0/applications
+     {"displayName": "orders-api", "signInAudience": "AzureADMyOrg"}
+  → application object   id    = <app object id>
+                         appId = <client id>          generated here; shared by both objects
+
+POST https://graph.microsoft.com/v1.0/servicePrincipals
+     {"appId": "<client id>"}
+  → service principal    id    = <sp object id>       a different id
+                         appId = <client id>
+                         servicePrincipalType = "Application"
+```
+
+- **The application object** is the definition: name, who may sign in, redirect URIs, API
+  permissions and, later, the credentials. The portal lists it under **App registrations**.
+- **The service principal** is the identity in this tenant: what signs in, what a token's `oid`
+  names, and what roles are assigned to. The portal lists it under **Enterprise applications**.
+- **The tools usually make both.** The portal (App registrations → New registration) and
+  `az ad sp create-for-rbac --name orders-api` create the application and its service principal
+  together. `az ad app create` creates only the application; `az ad sp create --id <client id>`
+  then adds the service principal. floci-az also creates both at once
+  ([azure-local-lab.md §2](azure-local-lab.md#2-microsoft-graph), **lab**).
+- **Who may do it:** any member user while the tenant setting "Users can register applications"
+  is on (the default). Otherwise it takes a role such as Application Developer, or the Graph
+  permission `Application.ReadWrite.All` for automation. The creator becomes an **owner** of the
+  registration, which lets them add credentials later.
+
+**Can a service principal be created on its own?** Not from nothing. `POST /servicePrincipals`
+requires an `appId`, and that `appId` must belong to an existing application object. That
+application object doesn't have to be in your tenant, though, and Azure creates some service
+principals with no application object you can see:
+
+| Case | Application object | Who creates the service principal |
+|---|---|---|
+| your own app | in your tenant (your app registration) | you, usually together with the registration |
+| another publisher's multi-tenant app (a SaaS product, Microsoft Graph) | in the publisher's tenant, not yours | consent, or `az ad sp create --id <their appId>` |
+| managed identity | none you can see or edit | Azure, when you create the resource or the user-assigned identity |
+| `Legacy` (old tooling) | none; the credentials sit on the service principal | can't be created any more |
+
+So for your own software, a service principal always comes with an app registration. Either you
+create it, or Azure does it hidden, as with a managed identity.
+
+**The reverse does work:** an app registration can exist without a service principal.
+`az ad app create` creates only the application object. That app can't sign in or be given roles
+in your tenant until `az ad sp create --id <appId>` adds its service principal. The portal and
+`create-for-rbac` hide this by doing both at once.
+
+After step 1 you have three ids:
+
+| Id | Belongs to | Used for |
+|---|---|---|
+| `appId` (client id) | both objects | `client_id=` when asking for a token |
+| application `id` | application object | managing the registration: credentials, redirect URIs, owners |
+| service principal `id` | service principal | role assignments (step 2); a token's `oid` |
+
+The identity can do nothing yet: it has no permissions and no credential.
+
+**In practice:** a ticket to the identity team or a Terraform `azuread_application` plus
+`azuread_service_principal`. Naming matters: `orders-api-prod` is easier to audit than
+`sp-test-2`, and someone has to own it, or step 7 never happens.
+
+#### Step 2. Grant permissions
+
+This says **what the identity may do**. Two separate systems grant permissions:
+
+- **Azure RBAC**, for Azure resources (ARM and data planes such as Storage or Key Vault): a role
+  assignment of a role to the **service principal's object id** at a scope.
+
+  ```text
+  az role assignment create --assignee-object-id <sp object id> \
+    --assignee-principal-type ServicePrincipal --role "Storage Blob Data Reader" \
+    --scope "$STORAGE_ID"
+
+  # STORAGE_ID=/subscriptions/<sub>/resourceGroups/orders/providers/
+  #            Microsoft.Storage/storageAccounts/ordersdata
+  ```
+
+- **Entra API permissions**, for Microsoft Graph and other APIs registered in Entra: listed on the
+  application object, then granted by admin consent, which creates an app role assignment on the
+  service principal ("Two permission systems" above).
+
+**In practice:**
+
+- **Scope it as narrowly as you can.** Use the storage account, not the subscription, and a data
+  role (`Storage Blob Data Reader`), not `Contributor`. A `Contributor` role at subscription scope,
+  given "to get it working", is the most common real-world mistake.
+- **Granting takes a role of its own:** Owner, User Access Administrator or Role Based Access
+  Control Administrator on that scope. That's usually a different team from whoever wrote the app.
+- **New assignments can take a few minutes to take effect;** a `403` right after granting may
+  just be propagation.
+
+The managed identity row has this same step, with the identity's `principalId` as the assignee.
+
+#### Step 3. Set credentials
+
+This gives the identity **a way to prove who it is**. Without one it can't get a token. Credentials
+are added to the **application object**, and an app can hold several at once (step 5 relies on
+that).
+
+| Credential | How it's added | What the app sends | Weakness |
+|---|---|---|---|
+| client secret | `az ad app credential reset --id <client id> --append`, or Graph `addPassword` | `client_secret=` | a password: anything that reads it can copy it |
+| certificate | `az ad app credential reset --id <client id> --cert @cert.pem --append` | a JWT signed with the private key (`client_assertion=`) | the private key still has to be stored (step 4) |
+| federated credential | `az ad app federated-credential create`: trust tokens from an issuer with a given `sub` | a token from that issuer, such as GitHub Actions or a Kubernetes ServiceAccount | none to store; the issuer must be trusted |
+
+- **A secret's value is shown once,** when it's created. Entra keeps only a hash. floci-az does
+  the same: `secretText` comes back in the `addPassword` response and is `null` afterwards
+  ([azure-local-lab.md §2](azure-local-lab.md#2-microsoft-graph), **lab**).
+- **Every secret has an expiry.** The portal offers up to 24 months; the CLI defaults to one year.
+  Tenants can restrict lifetimes, or forbid secrets entirely, with app management policies.
+- **`az ad sp create-for-rbac` does step 3 for you:** it prints `appId`, `displayName`, `password`
+  and `tenant`. Since Azure CLI 2.37 it no longer assigns a role unless you pass `--role` and
+  `--scopes`.
+
+**In practice:** prefer a certificate to a secret, and a federated credential to both. A federated
+credential removes steps 4 to 6 entirely
+([workload-identity.md](workload-identity.md) shows it for AKS).
+
+#### Step 4. Store credentials on the resource
+
+The credential now has to reach **wherever the code runs**, and be kept there. This step is what
+the slide's first two bullets are about: credentials in code, and credentials leaking into source
+control.
+
+```text
+AZURE_TENANT_ID=<tenant id>
+AZURE_CLIENT_ID=<client id>
+AZURE_CLIENT_SECRET=<secret>      or AZURE_CLIENT_CERTIFICATE_PATH=/etc/orders/cert.pem
+```
+
+The Azure SDKs' `EnvironmentCredential`, the first step of `DefaultAzureCredential`, reads these
+three variables
+([azure-identity-flows.md §9](azure-identity-flows.md#9-defaultazurecredential-which-credential-it-picks)).
+Where they live depends on the host:
+
+| Where the code runs | Where the secret usually goes |
+|---|---|
+| a VM or on-premises server | an environment file readable only by the service's user, or the OS secret store |
+| Kubernetes (outside AKS) | a `Secret`, as environment variables or a mounted file ([secrets-and-env.md](secrets-and-env.md)) |
+| a CI pipeline | the CI system's secret store (GitHub Actions secrets, Azure DevOps service connections) |
+| an app on Azure | App Service or Container Apps settings; but on Azure you'd use a managed identity instead |
+
+- **Key Vault doesn't remove this step.** To read a secret from Key Vault, the app first needs a
+  credential for Key Vault. Something still has to be stored: the "secret zero" problem. Only a
+  managed identity or a federated credential ends that chain.
+- **Each copy is a place to leak from:** logs, crash dumps, `kubectl describe`, CI output, backups,
+  a developer's `.env` committed by mistake.
+
+#### Step 5. Rotate credentials
+
+Entra doesn't rotate a service principal's secret. **You** replace it before it expires, without an
+outage. Because an app can hold several credentials at once, rotation is a three-part overlap:
+
+```text
+1. add a new secret                       old and new both valid
+2. update every place from step 4,
+   restart or reload the app              the app now uses the new one
+3. delete the old secret (step 6)         only the new one is valid
+```
+
+- **If nobody rotates,** the secret expires and sign-in fails with `AADSTS7000222` ("the provided
+  client secret keys … are expired"). An expired secret on a forgotten service principal is a
+  classic production outage, often a year or two after go-live.
+- **Find what's about to expire** by querying Graph: applications with `passwordCredentials` or
+  `keyCredentials` whose `endDateTime` is near. This needs a script or a tool; Entra won't rotate
+  for you.
+- **Rotate at once after a leak,** not only on schedule. A leaked secret works from anywhere on the
+  internet until it's deleted.
+
+#### Step 6. Clean up credentials
+
+Remove credentials that are **no longer used**: the old secret after rotation, a secret made for a
+test, a developer's copy.
+
+```text
+az ad app credential list   --id <client id>          keyId, displayName, endDateTime per credential
+az ad app credential delete --id <client id> --key-id <keyId>
+```
+
+- **Deleting it in Entra is what makes it useless.** Deleting the copies (old Kubernetes Secrets,
+  stale pipeline variables, `.env` files) also matters, but a copy of a still-valid secret works
+  anywhere.
+- **`displayName` on each secret** ("prod-k8s-2026-11") is what lets someone tell later which one
+  is safe to delete.
+
+#### Step 7. Delete service principal
+
+When the app is retired, delete the identity, or it stays as a valid sign-in for as long as a
+credential on it hasn't expired.
+
+```text
+az ad app delete --id <client id>      deletes the application object and its service principal
+```
+
+- **Deleted applications are kept for 30 days** (soft delete), so they can be restored.
+- **Role assignments are left behind.** They still name the deleted object id; the portal shows
+  them as "Identity not found". Remove them with `az role assignment delete`, or they clutter the
+  audit for years.
+- **Without an owner, this step doesn't happen.** Tenants collect service principals that nobody
+  can explain, some with valid credentials and broad roles. That pile-up is the main argument for
+  the bottom row.
+
+#### The steps side by side
+
+| Step | Service principal | Managed identity |
+|---|---|---|
+| 1. Create | you: app registration and service principal | part of creating the resource (`az vm create --assign-identity`), or `az identity create` for a user-assigned one |
+| 2. Grant permissions | you: role assignment to the SP's object id | you: role assignment to the identity's `principalId` |
+| 3. Set credentials | you: secret, certificate or federated credential | Azure, invisibly |
+| 4. Store credentials | you: env vars, Secret, CI secret store | nothing to store: the code asks IMDS or `IDENTITY_ENDPOINT` on the resource |
+| 5. Rotate | you, before expiry | Azure |
+| 6. Clean up | you, on Entra and on every copy | nothing to clean up |
+| 7. Delete | you: `az ad app delete`, plus the role assignments | system-assigned: deleted with the resource. User-assigned: a resource of its own, deleted when you delete it |
+
+Two limits on the bottom row:
+
+- **It only applies to code running on an Azure resource.** `orders-api` on-premises can't use it;
+  the nearest equivalent is a federated credential, which removes steps 3 to 6 but still needs
+  steps 1, 2 and 7.
+- **User-assigned identities still have a lifecycle.** The three-step picture fits
+  system-assigned identities. A user-assigned identity outlives the resources using it, so step 7
+  is yours again, along with its role assignments.
+- **A user-assigned identity also has to be attached.** The full order is: create it, assign the
+  role, attach it to the resource, and then code on that resource asks IMDS for a token with the
+  identity's `clientId`. Attaching is a change to the compute resource (its `identity` block), not
+  to the identity; a system-assigned identity skips that step because it's created on the resource
+  itself. The requests, and the attach block for a VM, are in
+  [azure-identity-flows.md §12](azure-identity-flows.md#12-a-service-principals-lifecycle-step-by-step-lab).
+
 ### Can a managed identity be assigned to a Pod?
 
 Not directly. A managed identity can only be attached to an Azure resource, such as a VM, a scale
@@ -1890,6 +2153,7 @@ All of these are part of Azure Monitor.
 ## Related notes
 
 - [azure-identity-flows.md](azure-identity-flows.md): who signs in, who grants what, and what Azure checks, with the Java SDK and the wire traffic
+- [azure-built-in-roles.md](azure-built-in-roles.md): every built-in Azure role with its id and Azure description, and when to use the common ones
 - [workload-identity.md](workload-identity.md): the token files behind Azure Workload Identity, compared with AWS IRSA and EKS Pod Identity
 - [kubernetes-services.md](kubernetes-services.md): current kube-proxy chains (`KUBE-EXT`) and LoadBalancer Services, from the lab
 - [iptables.md](iptables.md) and [nftables.md](nftables.md): the Linux side of the NSG/UDR comparison
