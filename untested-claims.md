@@ -17,7 +17,6 @@ Generated on 2026-11-26 by searching the notes for "not tested"/"untested", and 
 ### [azure-local-lab.md](azure-local-lab.md)
 
 - [ ] [8. Container Apps](azure-local-lab.md#8-container-apps) (line 762): routes requests by `Host` header (not tested here: it needs the emulator restarted).
-- [ ] [10. Azure RBAC (not available in 0.16.0)](azure-local-lab.md#10-azure-rbac-not-available-in-0160) (line 870): It's in floci-az's `main` branch (from its docs, not tested):
 
 ### [azure.md](azure.md)
 
