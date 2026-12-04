@@ -824,7 +824,8 @@ Content-Type: application/json
 ```
 
 Then Alice opens `verification_uri_complete` in a browser, signs in, and accepts Keycloak's consent
-screen (`required-action?execution=OAUTH_GRANT`; the device grant always shows one). Then the device
+screen (`required-action?execution=OAUTH_GRANT`; the device grant always shows one, and stores the
+consent even for clients without Consent required, §8.3). Then the device
 polls the token endpoint:
 
 ```http
@@ -1916,6 +1917,90 @@ authorization request (except `request_uri`) to have been in the PAR body. With
 `client_secret_basic`, `client_id` travels in the `Authorization` header, so it has to be repeated
 in the PAR body; otherwise the authorization request fails with "PAR request did not include query
 parameter".
+
+## 8. Consent: what Keycloak stores, and when (lab)
+
+Keycloak keeps one consent record **per user per client**, listing the **client scopes** the user
+approved. It writes that record only for clients with **Consent required** (`consentRequired:
+true`), with one exception: the device flow (§8.3).
+
+Run separately from the lab above: the same `keycloak:nightly` image (999.0.0-SNAPSHOT) in
+`start-dev` mode on Postgres 17, so the tables could be read. Realm `lab`, user `alice`, two public
+clients:
+
+- **`app-consent`**: `consentRequired: true`, with an extra optional client scope `orders.read`
+  (`display.on.consent.screen: true`, consent text "Read your orders");
+- **`app-noconsent`**: `consentRequired: false`.
+
+A Python script went through the login and consent pages as a browser would.
+
+### 8.1 Where it's stored
+
+```text
+user_consent                       one row per (user, client): unique key (client_id, user_id)
+  id, user_id, client_id, created_date, last_updated_date,
+  client_storage_provider, external_client_id      (for clients from a client storage provider)
+
+user_consent_client_scope          one row per approved client scope
+  user_consent_id → user_consent.id
+  scope_id        → client_scope.id
+  parameter       the dynamic-scope parameter; '#N A#' when there is none
+```
+
+The admin API shows the same record as `GET /admin/realms/lab/users/{id}/consents`:
+
+```json
+[{"clientId": "app-consent",
+  "grantedClientScopes": ["orders.read", "profile", "roles", "email"],
+  "createdDate": 1796356341888, "lastUpdatedDate": 1796356342175,
+  "additionalGrants": []}]
+```
+
+### 8.2 The runs
+
+`user_consent` joined to its scopes after each authorization request:
+
+| # | Client, `scope` requested | Consent page showed | Stored afterwards |
+|---|---|---|---|
+| 1 | `app-noconsent`, `openid` | none | nothing |
+| 2 | `app-consent`, `openid` | User profile, User roles, Email address | 1 row: `email, profile, roles` |
+| 3 | the same again | none | unchanged |
+| 4 | `app-consent`, `openid orders.read` | **only** "Read your orders" | `orders.read` added to the same row |
+| 5 | `app-consent`, `openid address`, declined | Address | unchanged; redirect with `error=access_denied` |
+| 6 | Consent required switched **off**, `openid address` | none | unchanged: `address` not added |
+| 7 | switched back **on**, `openid orders.read` | none | the old record still applies |
+| 8 | after `DELETE …/users/{id}/consents/app-consent` | User profile, User roles, Email address | rows deleted, then a new record |
+
+- **Only scopes shown on the consent screen are stored.** `app-consent`'s default scopes are
+  `web-origins, acr, profile, roles, basic, email`; `web-origins`, `acr` and `basic` have
+  `display.on.consent.screen: false`, so they were neither asked nor stored, and never need
+  consent. `openid` isn't a client scope at all.
+- **Consent grows scope by scope.** A request for a scope not yet granted asks only for that scope
+  (run 4) and adds it to the existing record. Declining leaves the record as it was (run 5).
+- **Switching the setting off doesn't delete anything.** While it's off, logins neither ask nor
+  write (run 6); switched back on, the earlier record is used again (run 7).
+- **Revoking ends the client's sessions too.** A refresh token issued before the `DELETE` was
+  refused afterwards with `invalid_grant` "Session doesn't have required client". The next login
+  asked for everything again (run 8).
+- **In this build the consent page is a required action:** after the password, Keycloak redirects
+  to `login-actions/required-action?execution=OAUTH_GRANT`, then to `login-actions/consent`.
+
+### 8.3 The exception: the device flow
+
+With the device grant enabled on **`app-noconsent`** (`consentRequired: false`), opening
+`verification_uri_complete` and signing in still showed the consent page (User profile, User
+roles, Email address). After the user approved, a record was stored for that client:
+
+```text
+ username |   client_id   | scopes | scope_names
+----------+---------------+--------+-----------------------
+ alice    | app-consent   |      3 | email, profile, roles
+ alice    | app-noconsent |      3 | email, profile, roles
+```
+
+This is why §4.5 has a consent step. The likely reason (not checked in the source): the user
+approves on a different device from the one that started the flow, so the consent page is also the
+user's check that this is the request they meant to approve.
 
 ## Related notes
 
