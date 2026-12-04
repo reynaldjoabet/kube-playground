@@ -2153,6 +2153,7 @@ All of these are part of Azure Monitor.
 ## Related notes
 
 - [azure-identity-flows.md](azure-identity-flows.md): who signs in, who grants what, and what Azure checks, with the Java SDK and the wire traffic
+- [azure-default-credential.md](azure-default-credential.md): how `DefaultAzureCredential` picks a credential in Java, with every builder option and a lab run per credential
 - [azure-built-in-roles.md](azure-built-in-roles.md): every built-in Azure role with its id and Azure description, and when to use the common ones
 - [workload-identity.md](workload-identity.md): the token files behind Azure Workload Identity, compared with AWS IRSA and EKS Pod Identity
 - [kubernetes-services.md](kubernetes-services.md): current kube-proxy chains (`KUBE-EXT`) and LoadBalancer Services, from the lab

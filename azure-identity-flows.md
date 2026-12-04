@@ -1446,7 +1446,10 @@ Content-Type: application/json
 ## 9. `DefaultAzureCredential`: which credential it picks
 
 One credential class for all environments. It tries a fixed list in order and uses the first one
-that returns a token. azure-identity 1.19.0, `DefaultAzureCredentialBuilder` **(code)**:
+that returns a token. azure-identity 1.19.0, `DefaultAzureCredentialBuilder` **(code)**.
+[azure-default-credential.md](azure-default-credential.md) goes further: every builder option, the
+chain's rules, and a lab run for each credential, including the IMDS probe and the Azure CLI call.
+The chain:
 
 ```java
 // Default case: full chain (prod + dev)
