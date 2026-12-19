@@ -880,6 +880,7 @@ kubectl delete csidriver demo.csi.example.com
 - [network-policy.md](network-policy.md) §6: the k3s lab cluster
 - [secrets-and-env.md](secrets-and-env.md): KMS-based encryption at rest, another gRPC plugin
 - [grpc-load-balancing.md](grpc-load-balancing.md): why a gRPC client behind a ClusterIP uses one Pod, and the fixes.
+- [grpc-authentication.md](grpc-authentication.md): how gRPC callers are authenticated: TLS, mTLS, bearer tokens.
 
 ## Sources
 

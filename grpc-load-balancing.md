@@ -172,3 +172,4 @@ request because the proxy terminates the client's HTTP/2 connection
 - [grpc-in-kubernetes.md](grpc-in-kubernetes.md): gRPC inside Kubernetes itself (etcd, CRI, CSI).
 - [kubernetes-services.md](kubernetes-services.md): how kube-proxy picks a Pod per connection.
 - [core-dns.md](core-dns.md): what CoreDNS returns for normal and headless Services.
+- [grpc-authentication.md](grpc-authentication.md): TLS and tokens on those connections.

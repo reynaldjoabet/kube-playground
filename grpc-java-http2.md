@@ -832,3 +832,4 @@ and speak HTTP/2 to the backend. A proxy that negotiates `http/1.1` breaks gRPC 
 - [kubernetes-services.md](kubernetes-services.md): why one long-lived gRPC connection defeats
   connection-level load balancing.
 - [grpc-load-balancing.md](grpc-load-balancing.md): `pick_first` vs `round_robin`, headless Services and `maxConnectionAge` in Kubernetes.
+- [grpc-authentication.md](grpc-authentication.md): TLS, mTLS, `CallCredentials` and a token-checking interceptor, from the lab.
