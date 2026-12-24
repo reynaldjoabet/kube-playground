@@ -30,12 +30,12 @@ case class CertificateSigningRequestSpec(
   /* uid contains the uid of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable. */
   @named("uid") uid: Option[String] = scala.None,
   /* usages specifies a set of key usages requested in the issued certificate.  Requests for TLS client certificates typically request: \"digital signature\", \"key encipherment\", \"client auth\".  Requests for TLS serving certificates typically request: \"key encipherment\", \"digital signature\", \"server auth\".  Valid values are:  \"signing\", \"digital signature\", \"content commitment\",  \"key encipherment\", \"key agreement\", \"data encipherment\",  \"cert sign\", \"crl sign\", \"encipher only\", \"decipher only\", \"any\",  \"server auth\", \"client auth\",  \"code signing\", \"email protection\", \"s/mime\",  \"ipsec end system\", \"ipsec tunnel\", \"ipsec user\",  \"timestamping\", \"ocsp signing\", \"microsoft sgc\", \"netscape sgc\" */
-  @named("usages") usages: Option[Seq[CertificateSigningRequestSpecEnums.Usages]] = scala.None,
+  @named("usages") usages: Option[Seq[CertificateSigningRequestSpec.Usages]] = scala.None,
   /* username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable. */
   @named("username") username: Option[String] = scala.None
 )
 
-object CertificateSigningRequestSpecEnums:
+object CertificateSigningRequestSpec:
   enum Usages:
     case `any`
     case `cert sign`
@@ -60,8 +60,37 @@ object CertificateSigningRequestSpecEnums:
     case `server auth`
     case `signing`
     case `timestamping`
+    case `unknown_default_open_api`
 
   object Usages:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-end CertificateSigningRequestSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given usagesCodec: JsonValueCodec[Usages] = kubescala.certificates.v1.EnumCodec.withUnknownCase(
+      Usages.values,
+      Usages.`unknown_default_open_api`,
+      "any",
+      "cert sign",
+      "client auth",
+      "code signing",
+      "content commitment",
+      "crl sign",
+      "data encipherment",
+      "decipher only",
+      "digital signature",
+      "email protection",
+      "encipher only",
+      "ipsec end system",
+      "ipsec tunnel",
+      "ipsec user",
+      "key agreement",
+      "key encipherment",
+      "microsoft sgc",
+      "netscape sgc",
+      "ocsp signing",
+      "s/mime",
+      "server auth",
+      "signing",
+      "timestamping",
+      "unknown_default_open_api",
+    )
+end CertificateSigningRequestSpec

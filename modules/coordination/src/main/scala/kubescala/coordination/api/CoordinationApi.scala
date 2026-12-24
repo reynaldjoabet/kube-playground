@@ -13,13 +13,10 @@ package kubescala.coordination.api
 
 import kubescala.coordination.models.APIGroup
 import kubescala.coordination.JsonSupport.{*, given}
-import kubescala.coordination.FormSerializable
-import kubescala.coordination.FormStyleFormat
-import kubescala.coordination.HeaderSerializable
+import kubescala.coordination.ParamEncoding
+import kubescala.coordination.ParamSerializer
 import kubescala.coordination.ApiKeyLocation
-import kubescala.coordination.PathStyleFormat
-import kubescala.coordination.PathSerializable
-import kubescala.coordination.CookieSerializable
+import kubescala.coordination.ParamStyle
 import kubescala.coordination.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class CoordinationApi[Auth <: kubescala.coordination.Authorization] private
    */
   def getCoordinationAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/coordination.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "coordination.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end CoordinationApi

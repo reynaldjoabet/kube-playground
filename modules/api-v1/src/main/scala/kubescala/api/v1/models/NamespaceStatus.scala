@@ -20,24 +20,23 @@ case class NamespaceStatus(
   /* Represents the latest available observations of a namespace's current state. */
   @named("conditions") conditions: Option[Seq[NamespaceCondition]] = scala.None,
   /* Phase is the current lifecycle phase of the namespace. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/  Possible enum values:  - `\"Active\"` means the namespace is available for use in the system  - `\"Terminating\"` means the namespace is undergoing graceful termination */
-  @named("phase") phase: Option[NamespaceStatusEnums.Phase] = scala.None
+  @named("phase") phase: Option[NamespaceStatus.Phase] = scala.None
 )
 
-object NamespaceStatusEnums:
+object NamespaceStatus:
   enum Phase:
     case `Active`
     case `Terminating`
+    case `unknown_default_open_api`
 
   object Phase:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given phaseCodec: JsonValueCodec[Phase] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Active" => "Active"
-            case "Terminating" => "Terminating"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end NamespaceStatusEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given phaseCodec: JsonValueCodec[Phase] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Phase.values,
+      Phase.`unknown_default_open_api`,
+      "Active",
+      "Terminating",
+      "unknown_default_open_api",
+    )
+end NamespaceStatus

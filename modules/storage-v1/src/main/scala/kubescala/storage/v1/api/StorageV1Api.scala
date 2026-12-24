@@ -29,13 +29,10 @@ import kubescala.storage.v1.models.VolumeAttributesClassList
 import kubescala.storage.v1.models.WatchEvent
 import com.github.plokhotnyuk.jsoniter_scala.circe.JsoniterScalaCodec.*
 import kubescala.storage.v1.JsonSupport.{*, given}
-import kubescala.storage.v1.FormSerializable
-import kubescala.storage.v1.FormStyleFormat
-import kubescala.storage.v1.HeaderSerializable
+import kubescala.storage.v1.ParamEncoding
+import kubescala.storage.v1.ParamSerializer
 import kubescala.storage.v1.ApiKeyLocation
-import kubescala.storage.v1.PathStyleFormat
-import kubescala.storage.v1.PathSerializable
-import kubescala.storage.v1.CookieSerializable
+import kubescala.storage.v1.ParamStyle
 import kubescala.storage.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -82,11 +79,11 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def createStorageV1CSIDriver(cSIDriver: CSIDriver, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIDriver]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -111,11 +108,11 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def createStorageV1CSINode(cSINode: CSINode, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -140,13 +137,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createStorageV1NamespacedCSIStorageCapacity(namespace: String, cSIStorageCapacity: CSIStorageCapacity, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIStorageCapacity]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -171,11 +168,11 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def createStorageV1StorageClass(storageClass: StorageClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StorageClass]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -200,11 +197,11 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def createStorageV1VolumeAttachment(volumeAttachment: VolumeAttachment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -229,11 +226,11 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def createStorageV1VolumeAttributesClass(volumeAttributesClass: VolumeAttributesClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttributesClass]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -259,20 +256,19 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1CSIDriver(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIDriver]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[CSIDriver])
 
   /**
@@ -293,20 +289,19 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1CSINode(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[CSINode])
 
   /**
@@ -335,27 +330,26 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def deleteStorageV1CollectionCSIDriver(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -384,27 +378,26 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def deleteStorageV1CollectionCSINode(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -433,29 +426,28 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1CollectionNamespacedCSIStorageCapacity(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -484,27 +476,26 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def deleteStorageV1CollectionStorageClass(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -533,27 +524,26 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def deleteStorageV1CollectionVolumeAttachment(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -582,27 +572,26 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def deleteStorageV1CollectionVolumeAttributesClass(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -624,21 +613,20 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1NamespacedCSIStorageCapacity(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -659,20 +647,19 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1StorageClass(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], StorageClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[StorageClass])
 
   /**
@@ -693,20 +680,19 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1VolumeAttachment(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[VolumeAttachment])
 
   /**
@@ -727,20 +713,19 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param deleteOptions 
    */
   def deleteStorageV1VolumeAttributesClass(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttributesClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[VolumeAttributesClass])
 
   /**
@@ -752,11 +737,10 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def getStorageV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/"
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
   /**
@@ -781,23 +765,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def listStorageV1CSIDriver(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIDriverList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSIDriverList])
 
   /**
@@ -822,23 +805,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def listStorageV1CSINode(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINodeList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSINodeList])
 
   /**
@@ -863,23 +845,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def listStorageV1CSIStorageCapacityForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIStorageCapacityList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csistoragecapacities"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csistoragecapacities")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSIStorageCapacityList])
 
   /**
@@ -904,25 +885,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listStorageV1NamespacedCSIStorageCapacity(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIStorageCapacityList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSIStorageCapacityList])
 
   /**
@@ -947,23 +927,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def listStorageV1StorageClass(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], StorageClassList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[StorageClassList])
 
   /**
@@ -988,23 +967,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def listStorageV1VolumeAttachment(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachmentList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[VolumeAttachmentList])
 
   /**
@@ -1029,23 +1007,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def listStorageV1VolumeAttributesClass(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttributesClassList]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[VolumeAttributesClassList])
 
   /**
@@ -1065,14 +1042,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1CSIDriver(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIDriver]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1097,14 +1074,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1CSINode(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1129,14 +1106,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1CSINodeStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1162,15 +1139,15 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1NamespacedCSIStorageCapacity(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIStorageCapacity]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1195,14 +1172,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1StorageClass(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], StorageClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1227,14 +1204,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1VolumeAttachment(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1259,14 +1236,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1VolumeAttachmentStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1291,14 +1268,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchStorageV1VolumeAttributesClass(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttributesClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1317,14 +1294,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1CSIDriver(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIDriver]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSIDriver])
 
   /**
@@ -1338,14 +1314,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1CSINode(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSINode])
 
   /**
@@ -1359,14 +1334,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1CSINodeStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSINode])
 
   /**
@@ -1381,15 +1355,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1NamespacedCSIStorageCapacity(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIStorageCapacity]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CSIStorageCapacity])
 
   /**
@@ -1403,14 +1376,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1StorageClass(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StorageClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[StorageClass])
 
   /**
@@ -1424,14 +1396,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1VolumeAttachment(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[VolumeAttachment])
 
   /**
@@ -1445,14 +1416,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1VolumeAttachmentStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[VolumeAttachment])
 
   /**
@@ -1466,14 +1436,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readStorageV1VolumeAttributesClass(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttributesClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[VolumeAttributesClass])
 
   /**
@@ -1492,13 +1461,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1CSIDriver(name: String, cSIDriver: CSIDriver, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIDriver]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csidrivers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csidrivers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1522,13 +1491,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1CSINode(name: String, cSINode: CSINode, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1552,13 +1521,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1CSINodeStatus(name: String, cSINode: CSINode, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSINode]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/csinodes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "csinodes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1583,14 +1552,14 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1NamespacedCSIStorageCapacity(name: String, namespace: String, cSIStorageCapacity: CSIStorageCapacity, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CSIStorageCapacity]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/namespaces/${namespacePathParam}/csistoragecapacities/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "namespaces", namespacePathParam, "csistoragecapacities", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1614,13 +1583,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1StorageClass(name: String, storageClass: StorageClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StorageClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/storageclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "storageclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1644,13 +1613,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1VolumeAttachment(name: String, volumeAttachment: VolumeAttachment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1674,13 +1643,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1VolumeAttachmentStatus(name: String, volumeAttachment: VolumeAttachment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttachment]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattachments/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattachments", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1704,13 +1673,13 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceStorageV1VolumeAttributesClass(name: String, volumeAttributesClass: VolumeAttributesClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], VolumeAttributesClass]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/volumeattributesclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "volumeattributesclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1740,25 +1709,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1CSIDriver(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/csidrivers/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "csidrivers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1783,23 +1751,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def watchStorageV1CSIDriverList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/csidrivers"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "csidrivers")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1824,25 +1791,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1CSINode(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/csinodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "csinodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1867,23 +1833,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def watchStorageV1CSINodeList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/csinodes"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "csinodes")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1908,23 +1873,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def watchStorageV1CSIStorageCapacityListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/csistoragecapacities"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "csistoragecapacities")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1950,26 +1914,25 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1NamespacedCSIStorageCapacity(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/namespaces/${namespacePathParam}/csistoragecapacities/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "namespaces", namespacePathParam, "csistoragecapacities", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1994,25 +1957,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1NamespacedCSIStorageCapacityList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/namespaces/${namespacePathParam}/csistoragecapacities"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "namespaces", namespacePathParam, "csistoragecapacities")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2037,25 +1999,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1StorageClass(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/storageclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "storageclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2080,23 +2041,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def watchStorageV1StorageClassList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/storageclasses"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "storageclasses")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2121,25 +2081,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1VolumeAttachment(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/volumeattachments/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "volumeattachments", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2164,23 +2123,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def watchStorageV1VolumeAttachmentList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/volumeattachments"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "volumeattachments")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2205,25 +2163,24 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchStorageV1VolumeAttributesClass(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/volumeattributesclasses/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "volumeattributesclasses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2248,23 +2205,22 @@ case class StorageV1Api[Auth <: kubescala.storage.v1.Authorization] private (bas
    */
   def watchStorageV1VolumeAttributesClassList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/v1/watch/volumeattributesclasses"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "v1", "watch", "volumeattributesclasses")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
 end StorageV1Api

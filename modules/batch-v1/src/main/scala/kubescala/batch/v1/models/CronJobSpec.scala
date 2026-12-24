@@ -22,7 +22,7 @@ case class CronJobSpec(
   /* The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron. */
   @named("schedule") schedule: String,
   /* Specifies how to treat concurrent executions of a Job. Valid values are:  - \"Allow\" (default): allows CronJobs to run concurrently; - \"Forbid\": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - \"Replace\": cancels currently running job and replaces it with a new one  Possible enum values:  - `\"Allow\"` allows CronJobs to run concurrently.  - `\"Forbid\"` forbids concurrent runs, skipping next run if previous hasn't finished yet.  - `\"Replace\"` cancels currently running job and replaces it with a new one. */
-  @named("concurrencyPolicy") concurrencyPolicy: Option[CronJobSpecEnums.ConcurrencyPolicy] = scala.None,
+  @named("concurrencyPolicy") concurrencyPolicy: Option[CronJobSpec.ConcurrencyPolicy] = scala.None,
   /* The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1. */
   @named("failedJobsHistoryLimit") failedJobsHistoryLimit: Option[Int] = scala.None,
   /* Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones. */
@@ -35,23 +35,22 @@ case class CronJobSpec(
   @named("timeZone") timeZone: Option[String] = scala.None
 )
 
-object CronJobSpecEnums:
+object CronJobSpec:
   enum ConcurrencyPolicy:
     case `Allow`
     case `Forbid`
     case `Replace`
+    case `unknown_default_open_api`
 
   object ConcurrencyPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given concurrencyPolicyCodec: JsonValueCodec[ConcurrencyPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Allow" => "Allow"
-            case "Forbid" => "Forbid"
-            case "Replace" => "Replace"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end CronJobSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given concurrencyPolicyCodec: JsonValueCodec[ConcurrencyPolicy] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      ConcurrencyPolicy.values,
+      ConcurrencyPolicy.`unknown_default_open_api`,
+      "Allow",
+      "Forbid",
+      "Replace",
+      "unknown_default_open_api",
+    )
+end CronJobSpec

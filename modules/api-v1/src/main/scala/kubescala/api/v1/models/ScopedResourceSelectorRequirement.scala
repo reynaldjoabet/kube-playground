@@ -18,34 +18,33 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class ScopedResourceSelectorRequirement(
   /* Represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.  Possible enum values:  - `\"DoesNotExist\"`  - `\"Exists\"`  - `\"In\"`  - `\"NotIn\"` */
-  @named("operator") operator: ScopedResourceSelectorRequirementEnums.Operator,
+  @named("operator") operator: ScopedResourceSelectorRequirement.Operator,
   /* The name of the scope that the selector applies to.  Possible enum values:  - `\"BestEffort\"` Match all pod objects that have best effort quality of service  - `\"CrossNamespacePodAffinity\"` Match all pod objects that have cross-namespace pod (anti)affinity mentioned.  - `\"NotBestEffort\"` Match all pod objects that do not have best effort quality of service  - `\"NotTerminating\"` Match all pod objects where spec.activeDeadlineSeconds is nil  - `\"PriorityClass\"` Match all pod objects that have priority class mentioned  - `\"Terminating\"` Match all pod objects where spec.activeDeadlineSeconds >=0  - `\"VolumeAttributesClass\"` Match all pvc objects that have volume attributes class mentioned. */
-  @named("scopeName") scopeName: ScopedResourceSelectorRequirementEnums.ScopeName,
+  @named("scopeName") scopeName: ScopedResourceSelectorRequirement.ScopeName,
   /* An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch. */
   @named("values") values: Option[Seq[String]] = scala.None
 )
 
-object ScopedResourceSelectorRequirementEnums:
+object ScopedResourceSelectorRequirement:
   enum Operator:
     case `DoesNotExist`
     case `Exists`
     case `In`
     case `NotIn`
+    case `unknown_default_open_api`
 
   object Operator:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given operatorCodec: JsonValueCodec[Operator] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "DoesNotExist" => "DoesNotExist"
-            case "Exists" => "Exists"
-            case "In" => "In"
-            case "NotIn" => "NotIn"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given operatorCodec: JsonValueCodec[Operator] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Operator.values,
+      Operator.`unknown_default_open_api`,
+      "DoesNotExist",
+      "Exists",
+      "In",
+      "NotIn",
+      "unknown_default_open_api",
+    )
   enum ScopeName:
     case `BestEffort`
     case `CrossNamespacePodAffinity`
@@ -54,22 +53,21 @@ object ScopedResourceSelectorRequirementEnums:
     case `PriorityClass`
     case `Terminating`
     case `VolumeAttributesClass`
+    case `unknown_default_open_api`
 
   object ScopeName:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given scopeNameCodec: JsonValueCodec[ScopeName] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "BestEffort" => "BestEffort"
-            case "CrossNamespacePodAffinity" => "CrossNamespacePodAffinity"
-            case "NotBestEffort" => "NotBestEffort"
-            case "NotTerminating" => "NotTerminating"
-            case "PriorityClass" => "PriorityClass"
-            case "Terminating" => "Terminating"
-            case "VolumeAttributesClass" => "VolumeAttributesClass"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ScopedResourceSelectorRequirementEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given scopeNameCodec: JsonValueCodec[ScopeName] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      ScopeName.values,
+      ScopeName.`unknown_default_open_api`,
+      "BestEffort",
+      "CrossNamespacePodAffinity",
+      "NotBestEffort",
+      "NotTerminating",
+      "PriorityClass",
+      "Terminating",
+      "VolumeAttributesClass",
+      "unknown_default_open_api",
+    )
+end ScopedResourceSelectorRequirement

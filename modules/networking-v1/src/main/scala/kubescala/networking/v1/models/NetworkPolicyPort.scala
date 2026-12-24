@@ -20,28 +20,27 @@ case class NetworkPolicyPort(
   /* endPort indicates that the range of ports from port to endPort if set, inclusive, should be allowed by the policy. This field cannot be defined if the port field is not defined or if the port field is defined as a named (string) port. The endPort must be equal or greater than port. */
   @named("endPort") endPort: Option[Int] = scala.None,
   /* port represents the port on the given protocol. This can either be a numerical or named port on a pod. If this field is not provided, this matches all port names and numbers. If present, only traffic on the specified protocol AND port will be matched. */
-  @named("port") port: Option[IntOrString] = scala.None,
+  @named("port") port: Option[Int | String] = scala.None,
   /* protocol represents the protocol (TCP, UDP, or SCTP) which traffic must match. If not specified, this field defaults to TCP.  Possible enum values:  - `\"SCTP\"` is the SCTP protocol.  - `\"TCP\"` is the TCP protocol.  - `\"UDP\"` is the UDP protocol. */
-  @named("protocol") protocol: Option[NetworkPolicyPortEnums.Protocol] = scala.None
+  @named("protocol") protocol: Option[NetworkPolicyPort.Protocol] = scala.None
 )
 
-object NetworkPolicyPortEnums:
+object NetworkPolicyPort:
   enum Protocol:
     case `SCTP`
     case `TCP`
     case `UDP`
+    case `unknown_default_open_api`
 
   object Protocol:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given protocolCodec: JsonValueCodec[Protocol] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "SCTP" => "SCTP"
-            case "TCP" => "TCP"
-            case "UDP" => "UDP"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end NetworkPolicyPortEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given protocolCodec: JsonValueCodec[Protocol] = kubescala.networking.v1.EnumCodec.withUnknownCase(
+      Protocol.values,
+      Protocol.`unknown_default_open_api`,
+      "SCTP",
+      "TCP",
+      "UDP",
+      "unknown_default_open_api",
+    )
+end NetworkPolicyPort

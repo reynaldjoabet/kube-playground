@@ -53,13 +53,10 @@ import kubescala.api.v1.models.TokenRequest
 import kubescala.api.v1.models.WatchEvent
 import com.github.plokhotnyuk.jsoniter_scala.circe.JsoniterScalaCodec.*
 import kubescala.api.v1.JsonSupport.{*, given}
-import kubescala.api.v1.FormSerializable
-import kubescala.api.v1.FormStyleFormat
-import kubescala.api.v1.HeaderSerializable
+import kubescala.api.v1.ParamEncoding
+import kubescala.api.v1.ParamSerializer
 import kubescala.api.v1.ApiKeyLocation
-import kubescala.api.v1.PathStyleFormat
-import kubescala.api.v1.PathSerializable
-import kubescala.api.v1.CookieSerializable
+import kubescala.api.v1.ParamStyle
 import kubescala.api.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -101,15 +98,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1DeleteNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -125,16 +121,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1DeleteNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -149,15 +144,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1DeleteNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -173,16 +167,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1DeleteNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -196,14 +189,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1DeleteNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -218,15 +210,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1DeleteNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -245,19 +236,18 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param tty TTY if true indicates that a tty will be allocated for the attach call. This is passed through the container runtime so the tty is allocated on the worker node by the container runtime. Defaults to false.
    */
   def connectCoreV1GetNamespacedPodAttach(name: String, namespace: String, container: Option[String] = scala.None, stderr: Option[Boolean] = scala.None, stdin: Option[Boolean] = scala.None, stdout: Option[Boolean] = scala.None, tty: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/attach"
-        .addParams(FormSerializable.serialize("container", container, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stderr", stderr, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdin", stdin, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdout", stdout, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("tty", tty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "attach")
+        .addQuerySegments(ParamEncoding.query("container", container, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stderr", stderr, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdin", stdin, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdout", stdout, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("tty", tty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -277,20 +267,19 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param tty TTY if true indicates that a tty will be allocated for the exec call. Defaults to false.
    */
   def connectCoreV1GetNamespacedPodExec(name: String, namespace: String, command: Option[String] = scala.None, container: Option[String] = scala.None, stderr: Option[Boolean] = scala.None, stdin: Option[Boolean] = scala.None, stdout: Option[Boolean] = scala.None, tty: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/exec"
-        .addParams(FormSerializable.serialize("command", command, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("container", container, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stderr", stderr, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdin", stdin, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdout", stdout, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("tty", tty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "exec")
+        .addQuerySegments(ParamEncoding.query("command", command, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("container", container, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stderr", stderr, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdin", stdin, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdout", stdout, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("tty", tty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -305,15 +294,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param ports List of ports to forward Required when using WebSockets
    */
   def connectCoreV1GetNamespacedPodPortforward(name: String, namespace: String, ports: Option[Int] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/portforward"
-        .addParams(FormSerializable.serialize("ports", ports, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "portforward")
+        .addQuerySegments(ParamEncoding.query("ports", ports, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -328,15 +316,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1GetNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -352,16 +339,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1GetNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -376,15 +362,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1GetNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -400,16 +385,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1GetNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -423,14 +407,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1GetNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -445,15 +428,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1GetNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -468,15 +450,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1HeadNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.HEAD, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -492,16 +473,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1HeadNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.HEAD, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -516,15 +496,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1HeadNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.HEAD, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -540,16 +519,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1HeadNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.HEAD, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -563,14 +541,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1HeadNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.HEAD, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -585,15 +562,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1HeadNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.HEAD, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -608,15 +584,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1OptionsNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.OPTIONS, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -632,16 +607,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1OptionsNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.OPTIONS, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -656,15 +630,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1OptionsNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.OPTIONS, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -680,16 +653,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1OptionsNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.OPTIONS, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -703,14 +675,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1OptionsNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.OPTIONS, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -725,15 +696,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1OptionsNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.OPTIONS, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -748,15 +718,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1PatchNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -772,16 +741,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1PatchNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -796,15 +764,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1PatchNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -820,16 +787,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1PatchNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -843,14 +809,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1PatchNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -865,15 +830,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1PatchNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -892,19 +856,18 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param tty TTY if true indicates that a tty will be allocated for the attach call. This is passed through the container runtime so the tty is allocated on the worker node by the container runtime. Defaults to false.
    */
   def connectCoreV1PostNamespacedPodAttach(name: String, namespace: String, container: Option[String] = scala.None, stderr: Option[Boolean] = scala.None, stdin: Option[Boolean] = scala.None, stdout: Option[Boolean] = scala.None, tty: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/attach"
-        .addParams(FormSerializable.serialize("container", container, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stderr", stderr, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdin", stdin, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdout", stdout, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("tty", tty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "attach")
+        .addQuerySegments(ParamEncoding.query("container", container, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stderr", stderr, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdin", stdin, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdout", stdout, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("tty", tty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -924,20 +887,19 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param tty TTY if true indicates that a tty will be allocated for the exec call. Defaults to false.
    */
   def connectCoreV1PostNamespacedPodExec(name: String, namespace: String, command: Option[String] = scala.None, container: Option[String] = scala.None, stderr: Option[Boolean] = scala.None, stdin: Option[Boolean] = scala.None, stdout: Option[Boolean] = scala.None, tty: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/exec"
-        .addParams(FormSerializable.serialize("command", command, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("container", container, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stderr", stderr, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdin", stdin, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stdout", stdout, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("tty", tty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "exec")
+        .addQuerySegments(ParamEncoding.query("command", command, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("container", container, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stderr", stderr, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdin", stdin, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stdout", stdout, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("tty", tty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -952,15 +914,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param ports List of ports to forward Required when using WebSockets
    */
   def connectCoreV1PostNamespacedPodPortforward(name: String, namespace: String, ports: Option[Int] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/portforward"
-        .addParams(FormSerializable.serialize("ports", ports, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "portforward")
+        .addQuerySegments(ParamEncoding.query("ports", ports, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -975,15 +936,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1PostNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -999,16 +959,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1PostNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1023,15 +982,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1PostNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1047,16 +1005,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1PostNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1070,14 +1027,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1PostNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1092,15 +1048,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1PostNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1115,15 +1070,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1PutNamespacedPodProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1139,16 +1093,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to pod.
    */
   def connectCoreV1PutNamespacedPodProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1163,15 +1116,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1PutNamespacedServiceProxy(name: String, namespace: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1187,16 +1139,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the part of URLs that include service endpoints, suffixes, and parameters to use for the current proxy request to service. For example, the whole request URL is http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy. Path is _search?q=user:kimchy.
    */
   def connectCoreV1PutNamespacedServiceProxyWithPath(name: String, namespace: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1210,14 +1161,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1PutNodeProxy(name: String, path: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy"
-        .addParams(FormSerializable.serialize("path", path, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy")
+        .addQuerySegments(ParamEncoding.query("path", path, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1232,15 +1182,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param path2 Path is the URL path to use for the current proxy request to node.
    */
   def connectCoreV1PutNodeProxyWithPath(name: String, path: String, path2: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val pathPathParam = PathSerializable.serialize("path", path, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val pathPathParam = ParamEncoding.path("path", path, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/proxy/${pathPathParam}"
-        .addParams(FormSerializable.serialize("path", path2, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "proxy", pathPathParam)
+        .addQuerySegments(ParamEncoding.query("path", path2, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -1260,11 +1209,11 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def createCoreV1Namespace(namespace: Namespace, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1289,13 +1238,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def createCoreV1NamespacedBinding(namespace: String, binding: Binding, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Binding]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/bindings"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "bindings")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1320,13 +1269,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedConfigMap(namespace: String, configMap: ConfigMap, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ConfigMap]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1351,13 +1300,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedEndpoints(namespace: String, endpoints: Endpoints, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Endpoints]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1382,13 +1331,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedEvent(namespace: String, event: Event, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1413,13 +1362,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedLimitRange(namespace: String, limitRange: LimitRange, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], LimitRange]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1444,13 +1393,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedPersistentVolumeClaim(namespace: String, persistentVolumeClaim: PersistentVolumeClaim, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1475,13 +1424,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedPod(namespace: String, pod: Pod, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1507,14 +1456,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def createCoreV1NamespacedPodBinding(name: String, namespace: String, binding: Binding, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Binding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/binding"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "binding")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1540,14 +1489,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def createCoreV1NamespacedPodEviction(name: String, namespace: String, eviction: Eviction, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Eviction]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/eviction"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "eviction")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1572,13 +1521,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedPodTemplate(namespace: String, podTemplate: PodTemplate, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplate]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1603,13 +1552,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedReplicationController(namespace: String, replicationController: ReplicationController, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1634,13 +1583,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedResourceQuota(namespace: String, resourceQuota: ResourceQuota, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1665,13 +1614,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedSecret(namespace: String, secret: Secret, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Secret]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1696,13 +1645,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedService(namespace: String, service: Service, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1727,13 +1676,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createCoreV1NamespacedServiceAccount(namespace: String, serviceAccount: ServiceAccount, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccount]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1759,14 +1708,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def createCoreV1NamespacedServiceAccountToken(name: String, namespace: String, tokenRequest: TokenRequest, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], TokenRequest]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts/${namePathParam}/token"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts", namePathParam, "token")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1791,11 +1740,11 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def createCoreV1Node(node: Node, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
     val requestURL =
-      uri"$baseUrl/api/v1/nodes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1820,11 +1769,11 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def createCoreV1PersistentVolume(persistentVolume: PersistentVolume, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -1858,29 +1807,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedConfigMap(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -1909,29 +1857,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedEndpoints(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -1960,29 +1907,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedEvent(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2011,29 +1957,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedLimitRange(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2062,29 +2007,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedPersistentVolumeClaim(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2113,29 +2057,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedPod(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2164,29 +2107,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedPodTemplate(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2215,29 +2157,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedReplicationController(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2266,29 +2207,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedResourceQuota(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2317,29 +2257,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedSecret(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2368,29 +2307,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedService(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2419,29 +2357,28 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1CollectionNamespacedServiceAccount(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2470,27 +2407,26 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def deleteCoreV1CollectionNode(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/api/v1/nodes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2519,27 +2455,26 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def deleteCoreV1CollectionPersistentVolume(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2560,20 +2495,19 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1Namespace(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2595,21 +2529,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedConfigMap(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2631,21 +2564,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedEndpoints(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2667,21 +2599,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedEvent(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2703,21 +2634,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedLimitRange(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2739,21 +2669,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedPersistentVolumeClaim(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[PersistentVolumeClaim])
 
   /**
@@ -2775,21 +2704,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedPod(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Pod])
 
   /**
@@ -2811,21 +2739,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedPodTemplate(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplate]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[PodTemplate])
 
   /**
@@ -2847,21 +2774,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedReplicationController(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2883,21 +2809,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedResourceQuota(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[ResourceQuota])
 
   /**
@@ -2919,21 +2844,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedSecret(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -2955,21 +2879,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedService(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Service])
 
   /**
@@ -2991,21 +2914,20 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1NamespacedServiceAccount(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccount]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[ServiceAccount])
 
   /**
@@ -3026,20 +2948,19 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1Node(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -3060,20 +2981,19 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param deleteOptions 
    */
   def deleteCoreV1PersistentVolume(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[PersistentVolume])
 
   /**
@@ -3085,11 +3005,10 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def getCoreV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/"
+      ParamEncoding.url(baseUrl, "api", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
   /**
@@ -3114,23 +3033,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1ComponentStatus(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ComponentStatusList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/componentstatuses"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "componentstatuses")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ComponentStatusList])
 
   /**
@@ -3155,23 +3073,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1ConfigMapForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ConfigMapList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/configmaps"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "configmaps")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ConfigMapList])
 
   /**
@@ -3196,23 +3113,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1EndpointsForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], EndpointsList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/endpoints"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "endpoints")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[EndpointsList])
 
   /**
@@ -3237,23 +3153,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1EventForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], EventList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/events"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "events")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[EventList])
 
   /**
@@ -3278,23 +3193,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1LimitRangeForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], LimitRangeList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/limitranges"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "limitranges")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[LimitRangeList])
 
   /**
@@ -3319,23 +3233,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1Namespace(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], NamespaceList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[NamespaceList])
 
   /**
@@ -3360,25 +3273,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedConfigMap(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ConfigMapList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ConfigMapList])
 
   /**
@@ -3403,25 +3315,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedEndpoints(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], EndpointsList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[EndpointsList])
 
   /**
@@ -3446,25 +3357,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedEvent(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], EventList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[EventList])
 
   /**
@@ -3489,25 +3399,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedLimitRange(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], LimitRangeList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[LimitRangeList])
 
   /**
@@ -3532,25 +3441,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedPersistentVolumeClaim(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaimList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolumeClaimList])
 
   /**
@@ -3575,25 +3483,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedPod(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PodList])
 
   /**
@@ -3618,25 +3525,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedPodTemplate(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplateList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PodTemplateList])
 
   /**
@@ -3661,25 +3567,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedReplicationController(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationControllerList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ReplicationControllerList])
 
   /**
@@ -3704,25 +3609,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedResourceQuota(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuotaList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ResourceQuotaList])
 
   /**
@@ -3747,25 +3651,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedSecret(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], SecretList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[SecretList])
 
   /**
@@ -3790,25 +3693,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedService(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ServiceList])
 
   /**
@@ -3833,25 +3735,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listCoreV1NamespacedServiceAccount(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccountList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ServiceAccountList])
 
   /**
@@ -3876,23 +3777,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1Node(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], NodeList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/nodes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[NodeList])
 
   /**
@@ -3917,23 +3817,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1PersistentVolume(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolumeList])
 
   /**
@@ -3958,23 +3857,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1PersistentVolumeClaimForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaimList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumeclaims"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumeclaims")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolumeClaimList])
 
   /**
@@ -3999,23 +3897,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1PodForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/pods"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "pods")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PodList])
 
   /**
@@ -4040,23 +3937,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1PodTemplateForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplateList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/podtemplates"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "podtemplates")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PodTemplateList])
 
   /**
@@ -4081,23 +3977,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1ReplicationControllerForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationControllerList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/replicationcontrollers"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "replicationcontrollers")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ReplicationControllerList])
 
   /**
@@ -4122,23 +4017,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1ResourceQuotaForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuotaList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/resourcequotas"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "resourcequotas")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ResourceQuotaList])
 
   /**
@@ -4163,23 +4057,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1SecretForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], SecretList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/secrets"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "secrets")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[SecretList])
 
   /**
@@ -4204,23 +4097,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1ServiceAccountForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccountList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/serviceaccounts"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "serviceaccounts")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ServiceAccountList])
 
   /**
@@ -4245,23 +4137,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def listCoreV1ServiceForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceList]] =
     val requestURL =
-      uri"$baseUrl/api/v1/services"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "services")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ServiceList])
 
   /**
@@ -4281,14 +4172,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1Namespace(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4313,14 +4204,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespaceStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4346,15 +4237,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedConfigMap(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ConfigMap]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4380,15 +4271,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedEndpoints(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Endpoints]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4414,15 +4305,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedEvent(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4448,15 +4339,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedLimitRange(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], LimitRange]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4482,15 +4373,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPersistentVolumeClaim(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4516,15 +4407,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPersistentVolumeClaimStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4550,15 +4441,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPod(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4584,15 +4475,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPodEphemeralcontainers(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/ephemeralcontainers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "ephemeralcontainers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4618,15 +4509,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPodResize(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/resize"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "resize")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4652,15 +4543,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPodStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4686,15 +4577,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedPodTemplate(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplate]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4720,15 +4611,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedReplicationController(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4754,15 +4645,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedReplicationControllerScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}/scale"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam, "scale")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4788,15 +4679,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedReplicationControllerStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4822,15 +4713,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedResourceQuota(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4856,15 +4747,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedResourceQuotaStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4890,15 +4781,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedSecret(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Secret]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4924,15 +4815,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedService(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4958,15 +4849,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedServiceAccount(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccount]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -4992,15 +4883,15 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NamespacedServiceStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -5025,14 +4916,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1Node(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -5057,14 +4948,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1NodeStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -5089,14 +4980,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1PersistentVolume(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -5121,14 +5012,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchCoreV1PersistentVolumeStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -5147,14 +5038,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1ComponentStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ComponentStatus]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/componentstatuses/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "componentstatuses", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ComponentStatus])
 
   /**
@@ -5168,14 +5058,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1Namespace(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Namespace])
 
   /**
@@ -5189,14 +5078,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespaceStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Namespace])
 
   /**
@@ -5211,15 +5099,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedConfigMap(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ConfigMap]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ConfigMap])
 
   /**
@@ -5234,15 +5121,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedEndpoints(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Endpoints]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Endpoints])
 
   /**
@@ -5257,15 +5143,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedEvent(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Event])
 
   /**
@@ -5280,15 +5165,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedLimitRange(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], LimitRange]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[LimitRange])
 
   /**
@@ -5303,15 +5187,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPersistentVolumeClaim(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolumeClaim])
 
   /**
@@ -5326,15 +5209,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPersistentVolumeClaimStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolumeClaim])
 
   /**
@@ -5349,15 +5231,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPod(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Pod])
 
   /**
@@ -5372,15 +5253,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPodEphemeralcontainers(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/ephemeralcontainers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "ephemeralcontainers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Pod])
 
   /**
@@ -5404,24 +5284,23 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param timestamps If true, add an RFC3339 or RFC3339Nano timestamp at the beginning of every line of log output. Defaults to false.
    */
   def readCoreV1NamespacedPodLog(name: String, namespace: String, container: Option[String] = scala.None, follow: Option[Boolean] = scala.None, insecureSkipTLSVerifyBackend: Option[Boolean] = scala.None, limitBytes: Option[Int] = scala.None, pretty: Option[String] = scala.None, previous: Option[Boolean] = scala.None, sinceSeconds: Option[Int] = scala.None, stream: Option[String] = scala.None, tailLines: Option[Int] = scala.None, timestamps: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], String]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/log"
-        .addParams(FormSerializable.serialize("container", container, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("follow", follow, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("insecureSkipTLSVerifyBackend", insecureSkipTLSVerifyBackend, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limitBytes", limitBytes, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("previous", previous, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sinceSeconds", sinceSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("stream", stream, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("tailLines", tailLines, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timestamps", timestamps, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "log")
+        .addQuerySegments(ParamEncoding.query("container", container, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("follow", follow, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("insecureSkipTLSVerifyBackend", insecureSkipTLSVerifyBackend, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limitBytes", limitBytes, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("previous", previous, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sinceSeconds", sinceSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("stream", stream, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("tailLines", tailLines, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timestamps", timestamps, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
   /**
@@ -5436,15 +5315,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPodResize(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/resize"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "resize")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Pod])
 
   /**
@@ -5459,15 +5337,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPodStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Pod])
 
   /**
@@ -5482,15 +5359,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedPodTemplate(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplate]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PodTemplate])
 
   /**
@@ -5505,15 +5381,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedReplicationController(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ReplicationController])
 
   /**
@@ -5528,15 +5403,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedReplicationControllerScale(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}/scale"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam, "scale")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Scale])
 
   /**
@@ -5551,15 +5425,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedReplicationControllerStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ReplicationController])
 
   /**
@@ -5574,15 +5447,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedResourceQuota(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ResourceQuota])
 
   /**
@@ -5597,15 +5469,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedResourceQuotaStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ResourceQuota])
 
   /**
@@ -5620,15 +5491,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedSecret(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Secret]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Secret])
 
   /**
@@ -5643,15 +5513,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedService(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Service])
 
   /**
@@ -5666,15 +5535,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedServiceAccount(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccount]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ServiceAccount])
 
   /**
@@ -5689,15 +5557,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NamespacedServiceStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Service])
 
   /**
@@ -5711,14 +5578,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1Node(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Node])
 
   /**
@@ -5732,14 +5598,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1NodeStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Node])
 
   /**
@@ -5753,14 +5618,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1PersistentVolume(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolume])
 
   /**
@@ -5774,14 +5638,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readCoreV1PersistentVolumeStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PersistentVolume])
 
   /**
@@ -5800,13 +5663,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1Namespace(name: String, namespace: Namespace, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -5830,13 +5693,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def replaceCoreV1NamespaceFinalize(name: String, namespace: Namespace, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}/finalize"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam, "finalize")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -5860,13 +5723,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespaceStatus(name: String, namespace: Namespace, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Namespace]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -5891,14 +5754,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedConfigMap(name: String, namespace: String, configMap: ConfigMap, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ConfigMap]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/configmaps/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "configmaps", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -5923,14 +5786,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedEndpoints(name: String, namespace: String, endpoints: Endpoints, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Endpoints]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/endpoints/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "endpoints", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -5955,14 +5818,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedEvent(name: String, namespace: String, event: Event, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/events/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "events", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -5987,14 +5850,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedLimitRange(name: String, namespace: String, limitRange: LimitRange, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], LimitRange]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/limitranges/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "limitranges", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6019,14 +5882,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPersistentVolumeClaim(name: String, namespace: String, persistentVolumeClaim: PersistentVolumeClaim, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6051,14 +5914,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPersistentVolumeClaimStatus(name: String, namespace: String, persistentVolumeClaim: PersistentVolumeClaim, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolumeClaim]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6083,14 +5946,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPod(name: String, namespace: String, pod: Pod, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6115,14 +5978,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPodEphemeralcontainers(name: String, namespace: String, pod: Pod, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/ephemeralcontainers"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "ephemeralcontainers")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6147,14 +6010,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPodResize(name: String, namespace: String, pod: Pod, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/resize"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "resize")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6179,14 +6042,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPodStatus(name: String, namespace: String, pod: Pod, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Pod]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/pods/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "pods", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6211,14 +6074,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedPodTemplate(name: String, namespace: String, podTemplate: PodTemplate, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PodTemplate]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/podtemplates/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "podtemplates", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6243,14 +6106,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedReplicationController(name: String, namespace: String, replicationController: ReplicationController, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6275,14 +6138,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedReplicationControllerScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}/scale"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam, "scale")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6307,14 +6170,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedReplicationControllerStatus(name: String, namespace: String, replicationController: ReplicationController, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicationController]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6339,14 +6202,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedResourceQuota(name: String, namespace: String, resourceQuota: ResourceQuota, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6371,14 +6234,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedResourceQuotaStatus(name: String, namespace: String, resourceQuota: ResourceQuota, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ResourceQuota]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "resourcequotas", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6403,14 +6266,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedSecret(name: String, namespace: String, secret: Secret, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Secret]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/secrets/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "secrets", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6435,14 +6298,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedService(name: String, namespace: String, service: Service, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6467,14 +6330,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedServiceAccount(name: String, namespace: String, serviceAccount: ServiceAccount, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceAccount]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/serviceaccounts/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "serviceaccounts", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6499,14 +6362,14 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NamespacedServiceStatus(name: String, namespace: String, service: Service, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Service]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/namespaces/${namespacePathParam}/services/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "namespaces", namespacePathParam, "services", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6530,13 +6393,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1Node(name: String, node: Node, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6560,13 +6423,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1NodeStatus(name: String, node: Node, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Node]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/nodes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "nodes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6590,13 +6453,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1PersistentVolume(name: String, persistentVolume: PersistentVolume, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6620,13 +6483,13 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceCoreV1PersistentVolumeStatus(name: String, persistentVolume: PersistentVolume, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PersistentVolume]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/persistentvolumes/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "persistentvolumes", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -6656,23 +6519,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1ConfigMapListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/configmaps"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "configmaps")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6697,23 +6559,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1EndpointsListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/endpoints"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "endpoints")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6738,23 +6599,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1EventListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/events"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "events")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6779,23 +6639,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1LimitRangeListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/limitranges"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "limitranges")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6820,25 +6679,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1Namespace(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6863,23 +6721,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1NamespaceList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6905,26 +6762,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedConfigMap(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/configmaps/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "configmaps", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6949,25 +6805,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedConfigMapList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/configmaps"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "configmaps")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -6993,26 +6848,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedEndpoints(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/endpoints/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "endpoints", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7037,25 +6891,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedEndpointsList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/endpoints"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "endpoints")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7081,26 +6934,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedEvent(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/events/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "events", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7125,25 +6977,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedEventList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/events"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "events")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7169,26 +7020,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedLimitRange(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/limitranges/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "limitranges", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7213,25 +7063,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedLimitRangeList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/limitranges"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "limitranges")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7257,26 +7106,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedPersistentVolumeClaim(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/persistentvolumeclaims/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "persistentvolumeclaims", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7301,25 +7149,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedPersistentVolumeClaimList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/persistentvolumeclaims"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "persistentvolumeclaims")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7345,26 +7192,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedPod(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/pods/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "pods", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7389,25 +7235,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedPodList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/pods"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "pods")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7433,26 +7278,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedPodTemplate(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/podtemplates/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "podtemplates", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7477,25 +7321,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedPodTemplateList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/podtemplates"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "podtemplates")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7521,26 +7364,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedReplicationController(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/replicationcontrollers/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "replicationcontrollers", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7565,25 +7407,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedReplicationControllerList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/replicationcontrollers"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "replicationcontrollers")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7609,26 +7450,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedResourceQuota(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/resourcequotas/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "resourcequotas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7653,25 +7493,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedResourceQuotaList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/resourcequotas"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "resourcequotas")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7697,26 +7536,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedSecret(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/secrets/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "secrets", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7741,25 +7579,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedSecretList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/secrets"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "secrets")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7785,26 +7622,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedService(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/services/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "services", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7830,26 +7666,25 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedServiceAccount(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/serviceaccounts/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "serviceaccounts", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7874,25 +7709,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedServiceAccountList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/serviceaccounts"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "serviceaccounts")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7917,25 +7751,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1NamespacedServiceList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/namespaces/${namespacePathParam}/services"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "namespaces", namespacePathParam, "services")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -7960,25 +7793,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1Node(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/nodes/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "nodes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8003,23 +7835,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1NodeList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/nodes"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "nodes")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8044,25 +7875,24 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchCoreV1PersistentVolume(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/api/v1/watch/persistentvolumes/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "persistentvolumes", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8087,23 +7917,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1PersistentVolumeClaimListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/persistentvolumeclaims"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "persistentvolumeclaims")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8128,23 +7957,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1PersistentVolumeList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/persistentvolumes"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "persistentvolumes")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8169,23 +7997,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1PodListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/pods"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "pods")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8210,23 +8037,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1PodTemplateListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/podtemplates"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "podtemplates")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8251,23 +8077,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1ReplicationControllerListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/replicationcontrollers"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "replicationcontrollers")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8292,23 +8117,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1ResourceQuotaListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/resourcequotas"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "resourcequotas")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8333,23 +8157,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1SecretListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/secrets"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "secrets")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8374,23 +8197,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1ServiceAccountListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/serviceaccounts"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "serviceaccounts")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -8415,23 +8237,22 @@ case class CoreV1Api[Auth <: kubescala.api.v1.Authorization] private (baseUrl: S
    */
   def watchCoreV1ServiceListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/api/v1/watch/services"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "api", "v1", "watch", "services")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
 end CoreV1Api

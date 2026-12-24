@@ -19,7 +19,7 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class PodStatus(
   /* AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod. */
-  @named("allocatedResources") allocatedResources: Option[Map[String, Quantity]] = scala.None,
+  @named("allocatedResources") allocatedResources: Option[Map[String, String | Double]] = scala.None,
   /* Current service state of pod. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions */
   @named("conditions") conditions: Option[Seq[PodCondition]] = scala.None,
   /* Statuses of containers in this pod. Each container in the pod should have at most one status in this list, and all statuses should be for containers in the pod. However this is not enforced. If a status for a non-existent container is present in the list, or the list has duplicate names, the behavior of various Kubernetes components is not defined and those statuses might be ignored. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-and-container-status */
@@ -43,13 +43,13 @@ case class PodStatus(
   /* If set, this represents the .metadata.generation that the pod status was set based upon. The PodObservedGenerationTracking feature gate must be enabled to use this field. */
   @named("observedGeneration") observedGeneration: Option[Long] = scala.None,
   /* The phase of a Pod is a simple, high-level summary of where the Pod is in its lifecycle. The conditions array, the reason and message fields, and the individual container status arrays contain more detail about the pod's status. There are five possible phase values:  Pending: The pod has been accepted by the Kubernetes system, but one or more of the container images has not been created. This includes time before being scheduled as well as time spent downloading images over the network, which could take a while. Running: The pod has been bound to a node, and all of the containers have been created. At least one container is still running, or is in the process of starting or restarting. Succeeded: All containers in the pod have terminated in success, and will not be restarted. Failed: All containers in the pod have terminated, and at least one container has terminated in failure. The container either exited with non-zero status or was terminated by the system. Unknown: For some reason the state of the pod could not be obtained, typically due to an error in communicating with the host of the pod.  More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-phase  Possible enum values:  - `\"Failed\"` means that all containers in the pod have terminated, and at least one container has terminated in a failure (exited with a non-zero exit code or was stopped by the system).  - `\"Pending\"` means the pod has been accepted by the system, but one or more of the containers has not been started. This includes time before being bound to a node, as well as time spent pulling images onto the host.  - `\"Running\"` means the pod has been bound to a node and all of the containers have been started. At least one container is still running or is in the process of being restarted.  - `\"Succeeded\"` means that all containers in the pod have voluntarily terminated with a container exit code of 0, and the system is not going to restart any of these containers.  - `\"Unknown\"` means that for some reason the state of the pod could not be obtained, typically due to an error in communicating with the host of the pod. Deprecated: It isn't being set since 2015 (74da3b14b0c0f658b3bb8d2def5094686d0e9095) */
-  @named("phase") phase: Option[PodStatusEnums.Phase] = scala.None,
+  @named("phase") phase: Option[PodStatus.Phase] = scala.None,
   /* podIP address allocated to the pod. Routable at least within the cluster. Empty if not yet allocated. */
   @named("podIP") podIP: Option[String] = scala.None,
   /* podIPs holds the IP addresses allocated to the pod. If this field is specified, the 0th entry must match the podIP field. Pods may be allocated at most 1 value for each of IPv4 and IPv6. This list is empty if no IPs have been allocated yet. */
   @named("podIPs") podIPs: Option[Seq[PodIP]] = scala.None,
   /* The Quality of Service (QOS) classification assigned to the pod based on resource requirements See PodQOSClass type for available QOS classes More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/#quality-of-service-classes  Possible enum values:  - `\"BestEffort\"` is the BestEffort qos class.  - `\"Burstable\"` is the Burstable qos class.  - `\"Guaranteed\"` is the Guaranteed qos class. */
-  @named("qosClass") qosClass: Option[PodStatusEnums.QosClass] = scala.None,
+  @named("qosClass") qosClass: Option[PodStatus.QosClass] = scala.None,
   /* A brief CamelCase message indicating details about why the pod is in this state. e.g. 'Evicted' */
   @named("reason") reason: Option[String] = scala.None,
   /* Status of resources resize desired for pod's containers. It is empty if no resources resize is pending. Any changes to container resources will automatically set this to \"Proposed\" Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress. PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources. PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources. */
@@ -64,45 +64,43 @@ case class PodStatus(
   @named("volumeHealth") volumeHealth: Option[Seq[PodVolumeHealth]] = scala.None
 )
 
-object PodStatusEnums:
+object PodStatus:
   enum Phase:
     case `Failed`
     case `Pending`
     case `Running`
     case `Succeeded`
     case `Unknown`
+    case `unknown_default_open_api`
 
   object Phase:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given phaseCodec: JsonValueCodec[Phase] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Failed" => "Failed"
-            case "Pending" => "Pending"
-            case "Running" => "Running"
-            case "Succeeded" => "Succeeded"
-            case "Unknown" => "Unknown"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given phaseCodec: JsonValueCodec[Phase] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Phase.values,
+      Phase.`unknown_default_open_api`,
+      "Failed",
+      "Pending",
+      "Running",
+      "Succeeded",
+      "Unknown",
+      "unknown_default_open_api",
+    )
   enum QosClass:
     case `BestEffort`
     case `Burstable`
     case `Guaranteed`
+    case `unknown_default_open_api`
 
   object QosClass:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given qosClassCodec: JsonValueCodec[QosClass] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "BestEffort" => "BestEffort"
-            case "Burstable" => "Burstable"
-            case "Guaranteed" => "Guaranteed"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PodStatusEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given qosClassCodec: JsonValueCodec[QosClass] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      QosClass.values,
+      QosClass.`unknown_default_open_api`,
+      "BestEffort",
+      "Burstable",
+      "Guaranteed",
+      "unknown_default_open_api",
+    )
+end PodStatus

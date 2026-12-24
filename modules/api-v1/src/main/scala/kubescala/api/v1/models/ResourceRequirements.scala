@@ -20,8 +20,8 @@ case class ResourceRequirements(
   /* Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.  This field depends on the DynamicResourceAllocation feature gate.  This field is immutable. It can only be set for containers. */
   @named("claims") claims: Option[Seq[ResourceClaim]] = scala.None,
   /* Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ */
-  @named("limits") limits: Option[Map[String, Quantity]] = scala.None,
+  @named("limits") limits: Option[Map[String, String | Double]] = scala.None,
   /* Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ */
-  @named("requests") requests: Option[Map[String, Quantity]] = scala.None
+  @named("requests") requests: Option[Map[String, String | Double]] = scala.None
 )
 

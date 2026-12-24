@@ -15,13 +15,10 @@ import kubescala.authentication.v1.models.APIResourceList
 import kubescala.authentication.v1.models.SelfSubjectReview
 import kubescala.authentication.v1.models.TokenReview
 import kubescala.authentication.v1.JsonSupport.{*, given}
-import kubescala.authentication.v1.FormSerializable
-import kubescala.authentication.v1.FormStyleFormat
-import kubescala.authentication.v1.HeaderSerializable
+import kubescala.authentication.v1.ParamEncoding
+import kubescala.authentication.v1.ParamSerializer
 import kubescala.authentication.v1.ApiKeyLocation
-import kubescala.authentication.v1.PathStyleFormat
-import kubescala.authentication.v1.PathSerializable
-import kubescala.authentication.v1.CookieSerializable
+import kubescala.authentication.v1.ParamStyle
 import kubescala.authentication.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -68,11 +65,11 @@ case class AuthenticationV1Api[Auth <: kubescala.authentication.v1.Authorization
    */
   def createAuthenticationV1SelfSubjectReview(selfSubjectReview: SelfSubjectReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SelfSubjectReview]] =
     val requestURL =
-      uri"$baseUrl/apis/authentication.k8s.io/v1/selfsubjectreviews"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "authentication.k8s.io", "v1", "selfsubjectreviews")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -97,11 +94,11 @@ case class AuthenticationV1Api[Auth <: kubescala.authentication.v1.Authorization
    */
   def createAuthenticationV1TokenReview(tokenReview: TokenReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], TokenReview]] =
     val requestURL =
-      uri"$baseUrl/apis/authentication.k8s.io/v1/tokenreviews"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "authentication.k8s.io", "v1", "tokenreviews")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -118,11 +115,10 @@ case class AuthenticationV1Api[Auth <: kubescala.authentication.v1.Authorization
    */
   def getAuthenticationV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/apis/authentication.k8s.io/v1/"
+      ParamEncoding.url(baseUrl, "apis", "authentication.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
 end AuthenticationV1Api

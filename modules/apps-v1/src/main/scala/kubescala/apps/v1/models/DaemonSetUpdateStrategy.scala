@@ -20,24 +20,23 @@ case class DaemonSetUpdateStrategy(
   /* Rolling update config params. Present only if type = \"RollingUpdate\". */
   @named("rollingUpdate") rollingUpdate: Option[RollingUpdateDaemonSet] = scala.None,
   /* Type of daemon set update. Can be \"RollingUpdate\" or \"OnDelete\". Default is RollingUpdate.  Possible enum values:  - `\"OnDelete\"` Replace the old daemons only when it's killed  - `\"RollingUpdate\"` Replace the old daemons by new ones using rolling update i.e replace them on each node one after the other. */
-  @named("type") `type`: Option[DaemonSetUpdateStrategyEnums.Type] = scala.None
+  @named("type") `type`: Option[DaemonSetUpdateStrategy.Type] = scala.None
 )
 
-object DaemonSetUpdateStrategyEnums:
+object DaemonSetUpdateStrategy:
   enum Type:
     case `OnDelete`
     case `RollingUpdate`
+    case `unknown_default_open_api`
 
   object Type:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given typeCodec: JsonValueCodec[Type] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "OnDelete" => "OnDelete"
-            case "RollingUpdate" => "RollingUpdate"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end DaemonSetUpdateStrategyEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given typeCodec: JsonValueCodec[Type] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Type.values,
+      Type.`unknown_default_open_api`,
+      "OnDelete",
+      "RollingUpdate",
+      "unknown_default_open_api",
+    )
+end DaemonSetUpdateStrategy

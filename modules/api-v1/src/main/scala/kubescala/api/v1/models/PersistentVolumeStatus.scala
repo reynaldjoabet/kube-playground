@@ -23,32 +23,31 @@ case class PersistentVolumeStatus(
   /* message is a human-readable message indicating details about why the volume is in this state. */
   @named("message") message: Option[String] = scala.None,
   /* phase indicates if a volume is available, bound to a claim, or released by a claim. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#phase  Possible enum values:  - `\"Available\"` used for PersistentVolumes that are not yet bound Available volumes are held by the binder and matched to PersistentVolumeClaims  - `\"Bound\"` used for PersistentVolumes that are bound  - `\"Failed\"` used for PersistentVolumes that failed to be correctly recycled or deleted after being released from a claim  - `\"Pending\"` used for PersistentVolumes that are not available  - `\"Released\"` used for PersistentVolumes where the bound PersistentVolumeClaim was deleted released volumes must be recycled before becoming available again this phase is used by the persistent volume claim binder to signal to another process to reclaim the resource */
-  @named("phase") phase: Option[PersistentVolumeStatusEnums.Phase] = scala.None,
+  @named("phase") phase: Option[PersistentVolumeStatus.Phase] = scala.None,
   /* reason is a brief CamelCase string that describes any failure and is meant for machine parsing and tidy display in the CLI. */
   @named("reason") reason: Option[String] = scala.None
 )
 
-object PersistentVolumeStatusEnums:
+object PersistentVolumeStatus:
   enum Phase:
     case `Available`
     case `Bound`
     case `Failed`
     case `Pending`
     case `Released`
+    case `unknown_default_open_api`
 
   object Phase:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given phaseCodec: JsonValueCodec[Phase] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Available" => "Available"
-            case "Bound" => "Bound"
-            case "Failed" => "Failed"
-            case "Pending" => "Pending"
-            case "Released" => "Released"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PersistentVolumeStatusEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given phaseCodec: JsonValueCodec[Phase] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Phase.values,
+      Phase.`unknown_default_open_api`,
+      "Available",
+      "Bound",
+      "Failed",
+      "Pending",
+      "Released",
+      "unknown_default_open_api",
+    )
+end PersistentVolumeStatus

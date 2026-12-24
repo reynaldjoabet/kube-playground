@@ -24,7 +24,7 @@ case class VolumeMount(
   /* bindMountOptions is the list of additional bind mount options to apply when mounting this volume into the container. Allowed values are noexec, nodev, and nosuid. These are Linux mount options and have no effect on Windows nodes. This field is not supported with image volumes. This is an alpha field and requires enabling the VolumeBindMountOptions feature gate. */
   @named("bindMountOptions") bindMountOptions: Option[Seq[String]] = scala.None,
   /* mountPropagation determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used. This field is beta in 1.10. When RecursiveReadOnly is set to IfPossible or to Enabled, MountPropagation must be None or unspecified (which defaults to None).  Possible enum values:  - `\"Bidirectional\"` means that the volume in a container will receive new mounts from the host or other containers, and its own mounts will be propagated from the container to the host or other containers. Note that this mode is recursively applied to all mounts in the volume (\"rshared\" in Linux terminology).  - `\"HostToContainer\"` means that the volume in a container will receive new mounts from the host or other containers, but filesystems mounted inside the container won't be propagated to the host or other containers. Note that this mode is recursively applied to all mounts in the volume (\"rslave\" in Linux terminology).  - `\"None\"` means that the volume in a container will not receive new mounts from the host or other containers, and filesystems mounted inside the container won't be propagated to the host or other containers. Note that this mode corresponds to \"private\" in Linux terminology. */
-  @named("mountPropagation") mountPropagation: Option[VolumeMountEnums.MountPropagation] = scala.None,
+  @named("mountPropagation") mountPropagation: Option[VolumeMount.MountPropagation] = scala.None,
   /* Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false. */
   @named("readOnly") readOnly: Option[Boolean] = scala.None,
   /* RecursiveReadOnly specifies whether read-only mounts should be handled recursively.  If ReadOnly is false, this field has no meaning and must be unspecified.  If ReadOnly is true, and this field is set to Disabled, the mount is not made recursively read-only.  If this field is set to IfPossible, the mount is made recursively read-only, if it is supported by the container runtime.  If this field is set to Enabled, the mount is made recursively read-only if it is supported by the container runtime, otherwise the pod will not be started and an error will be generated to indicate the reason.  If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).  If this field is not specified, it is treated as an equivalent of Disabled. */
@@ -35,23 +35,22 @@ case class VolumeMount(
   @named("subPathExpr") subPathExpr: Option[String] = scala.None
 )
 
-object VolumeMountEnums:
+object VolumeMount:
   enum MountPropagation:
     case `Bidirectional`
     case `HostToContainer`
     case `None`
+    case `unknown_default_open_api`
 
   object MountPropagation:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given mountPropagationCodec: JsonValueCodec[MountPropagation] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Bidirectional" => "Bidirectional"
-            case "HostToContainer" => "HostToContainer"
-            case "None" => "None"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end VolumeMountEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given mountPropagationCodec: JsonValueCodec[MountPropagation] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      MountPropagation.values,
+      MountPropagation.`unknown_default_open_api`,
+      "Bidirectional",
+      "HostToContainer",
+      "None",
+      "unknown_default_open_api",
+    )
+end VolumeMount

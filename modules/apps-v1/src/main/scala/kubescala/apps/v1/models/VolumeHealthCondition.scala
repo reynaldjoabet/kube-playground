@@ -20,28 +20,27 @@ case class VolumeHealthCondition(
   /* reason is a brief CamelCase machine-parseable reason. Together with status it forms the unique identity of a condition entry. Maximum permitted length of a reason is 256 bytes. */
   @named("reason") reason: String,
   /* status is the machine-parseable health category. Possible values: - \"Inaccessible\": the volume cannot be accessed. - \"DataLoss\": data loss has been detected on the volume. - \"Degraded\": the volume is functioning with reduced capability.  Possible enum values:  - `\"DataLoss\"` indicates data loss has been detected on the volume.  - `\"Degraded\"` indicates the volume is functioning but with reduced capability.  - `\"Inaccessible\"` indicates the volume cannot be accessed. */
-  @named("status") status: VolumeHealthConditionEnums.Status,
+  @named("status") status: VolumeHealthCondition.Status,
   /* message is a human-readable description. Maximum permitted length of a message is 1024 bytes. */
   @named("message") message: Option[String] = scala.None
 )
 
-object VolumeHealthConditionEnums:
+object VolumeHealthCondition:
   enum Status:
     case `DataLoss`
     case `Degraded`
     case `Inaccessible`
+    case `unknown_default_open_api`
 
   object Status:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given statusCodec: JsonValueCodec[Status] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "DataLoss" => "DataLoss"
-            case "Degraded" => "Degraded"
-            case "Inaccessible" => "Inaccessible"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end VolumeHealthConditionEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given statusCodec: JsonValueCodec[Status] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Status.values,
+      Status.`unknown_default_open_api`,
+      "DataLoss",
+      "Degraded",
+      "Inaccessible",
+      "unknown_default_open_api",
+    )
+end VolumeHealthCondition

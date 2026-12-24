@@ -20,12 +20,12 @@ case class NodeSelectorRequirement(
   /* The label key that the selector applies to. */
   @named("key") key: String,
   /* Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.  Possible enum values:  - `\"DoesNotExist\"`  - `\"Exists\"`  - `\"Gt\"`  - `\"In\"`  - `\"Lt\"`  - `\"NotIn\"` */
-  @named("operator") operator: NodeSelectorRequirementEnums.Operator,
+  @named("operator") operator: NodeSelectorRequirement.Operator,
   /* An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch. */
   @named("values") values: Option[Seq[String]] = scala.None
 )
 
-object NodeSelectorRequirementEnums:
+object NodeSelectorRequirement:
   enum Operator:
     case `DoesNotExist`
     case `Exists`
@@ -33,21 +33,20 @@ object NodeSelectorRequirementEnums:
     case `In`
     case `Lt`
     case `NotIn`
+    case `unknown_default_open_api`
 
   object Operator:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given operatorCodec: JsonValueCodec[Operator] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "DoesNotExist" => "DoesNotExist"
-            case "Exists" => "Exists"
-            case "Gt" => "Gt"
-            case "In" => "In"
-            case "Lt" => "Lt"
-            case "NotIn" => "NotIn"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end NodeSelectorRequirementEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given operatorCodec: JsonValueCodec[Operator] = kubescala.storage.v1.EnumCodec.withUnknownCase(
+      Operator.values,
+      Operator.`unknown_default_open_api`,
+      "DoesNotExist",
+      "Exists",
+      "Gt",
+      "In",
+      "Lt",
+      "NotIn",
+      "unknown_default_open_api",
+    )
+end NodeSelectorRequirement

@@ -18,7 +18,7 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class EndpointSlice(
   /* addressType specifies the type of address carried by this EndpointSlice. All addresses in this slice must be the same type. This field is immutable after creation. The following address types are currently supported: * IPv4: Represents an IPv4 Address. * IPv6: Represents an IPv6 Address. * FQDN: Represents a Fully Qualified Domain Name. (Deprecated) The EndpointSlice controller only generates, and kube-proxy only processes, slices of addressType \"IPv4\" and \"IPv6\". No semantics are defined for the \"FQDN\" type.  Possible enum values:  - `\"FQDN\"` represents a FQDN.  - `\"IPv4\"` represents an IPv4 Address.  - `\"IPv6\"` represents an IPv6 Address. */
-  @named("addressType") addressType: EndpointSliceEnums.AddressType,
+  @named("addressType") addressType: EndpointSlice.AddressType,
   /* APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   @named("apiVersion") apiVersion: Option[String] = scala.None,
   /* endpoints is a list of unique endpoints in this slice. Each slice may include a maximum of 1000 endpoints. */
@@ -31,23 +31,22 @@ case class EndpointSlice(
   @named("ports") ports: Option[Seq[EndpointPort]] = scala.None
 )
 
-object EndpointSliceEnums:
+object EndpointSlice:
   enum AddressType:
     case `FQDN`
     case `IPv4`
     case `IPv6`
+    case `unknown_default_open_api`
 
   object AddressType:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given addressTypeCodec: JsonValueCodec[AddressType] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "FQDN" => "FQDN"
-            case "IPv4" => "IPv4"
-            case "IPv6" => "IPv6"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end EndpointSliceEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given addressTypeCodec: JsonValueCodec[AddressType] = kubescala.discovery.v1.EnumCodec.withUnknownCase(
+      AddressType.values,
+      AddressType.`unknown_default_open_api`,
+      "FQDN",
+      "IPv4",
+      "IPv6",
+      "unknown_default_open_api",
+    )
+end EndpointSlice

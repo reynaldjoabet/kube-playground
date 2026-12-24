@@ -18,28 +18,27 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class SeccompProfile(
   /* type indicates which kind of seccomp profile will be applied. Valid options are:  Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.  Possible enum values:  - `\"Localhost\"` indicates a profile defined in a file on the node should be used. The file's location relative to <kubelet-root-dir>/seccomp.  - `\"RuntimeDefault\"` represents the default container runtime seccomp profile.  - `\"Unconfined\"` indicates no seccomp profile is applied (A.K.A. unconfined). */
-  @named("type") `type`: SeccompProfileEnums.Type,
+  @named("type") `type`: SeccompProfile.Type,
   /* localhostProfile indicates a profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a descending path, relative to the kubelet's configured seccomp profile location. Must be set if type is \"Localhost\". Must NOT be set for any other type. */
   @named("localhostProfile") localhostProfile: Option[String] = scala.None
 )
 
-object SeccompProfileEnums:
+object SeccompProfile:
   enum Type:
     case `Localhost`
     case `RuntimeDefault`
     case `Unconfined`
+    case `unknown_default_open_api`
 
   object Type:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given typeCodec: JsonValueCodec[Type] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Localhost" => "Localhost"
-            case "RuntimeDefault" => "RuntimeDefault"
-            case "Unconfined" => "Unconfined"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end SeccompProfileEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given typeCodec: JsonValueCodec[Type] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Type.values,
+      Type.`unknown_default_open_api`,
+      "Localhost",
+      "RuntimeDefault",
+      "Unconfined",
+      "unknown_default_open_api",
+    )
+end SeccompProfile

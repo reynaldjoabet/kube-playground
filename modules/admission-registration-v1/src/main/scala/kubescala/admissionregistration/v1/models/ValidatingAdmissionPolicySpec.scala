@@ -20,7 +20,7 @@ case class ValidatingAdmissionPolicySpec(
   /* auditAnnotations contains CEL expressions which are used to produce audit annotations for the audit event of the API request. validations and auditAnnotations may not both be empty; a least one of validations or auditAnnotations is required. */
   @named("auditAnnotations") auditAnnotations: Option[Seq[AuditAnnotation]] = scala.None,
   /* failurePolicy defines how to handle failures for the admission policy. Failures can occur from CEL expression parse errors, type check errors, runtime errors and invalid or mis-configured policy definitions or bindings.  A policy is invalid if spec.paramKind refers to a non-existent Kind. A binding is invalid if spec.paramRef.name refers to a non-existent resource.  failurePolicy does not define how validations that evaluate to false are handled.  When failurePolicy is set to Fail, ValidatingAdmissionPolicyBinding validationActions define how failures are enforced.  Allowed values are Ignore or Fail. Defaults to Fail.  Possible enum values:  - `\"Fail\"` means that an error calling the webhook causes the admission to fail.  - `\"Ignore\"` means that an error calling the webhook is ignored. */
-  @named("failurePolicy") failurePolicy: Option[ValidatingAdmissionPolicySpecEnums.FailurePolicy] = scala.None,
+  @named("failurePolicy") failurePolicy: Option[ValidatingAdmissionPolicySpec.FailurePolicy] = scala.None,
   /* matchConditions is a list of conditions that must be met for a request to be validated. Match conditions filter requests that have already been matched by the rules, namespaceSelector, and objectSelector. An empty list of matchConditions matches all requests. There are a maximum of 64 match conditions allowed.  If a parameter object is provided, it can be accessed via the `params` handle in the same manner as validation expressions.  The exact matching logic is (in order):   1. If ANY matchCondition evaluates to FALSE, the policy is skipped.   2. If ALL matchConditions evaluate to TRUE, the policy is evaluated.   3. If any matchCondition evaluates to an error (but none are FALSE):      - If failurePolicy=Fail, reject the request      - If failurePolicy=Ignore, the policy is skipped */
   @named("matchConditions") matchConditions: Option[Seq[MatchCondition]] = scala.None,
   /* matchConstraints specifies what resources this policy is designed to validate. The AdmissionPolicy cares about a request if it matches _all_ Constraints. However, in order to prevent clusters from being put into an unstable state that cannot be recovered from via the API ValidatingAdmissionPolicy cannot match ValidatingAdmissionPolicy and ValidatingAdmissionPolicyBinding. Required. */
@@ -33,21 +33,20 @@ case class ValidatingAdmissionPolicySpec(
   @named("variables") variables: Option[Seq[Variable]] = scala.None
 )
 
-object ValidatingAdmissionPolicySpecEnums:
+object ValidatingAdmissionPolicySpec:
   enum FailurePolicy:
     case `Fail`
     case `Ignore`
+    case `unknown_default_open_api`
 
   object FailurePolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given failurePolicyCodec: JsonValueCodec[FailurePolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Fail" => "Fail"
-            case "Ignore" => "Ignore"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ValidatingAdmissionPolicySpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given failurePolicyCodec: JsonValueCodec[FailurePolicy] = kubescala.admissionregistration.v1.EnumCodec.withUnknownCase(
+      FailurePolicy.values,
+      FailurePolicy.`unknown_default_open_api`,
+      "Fail",
+      "Ignore",
+      "unknown_default_open_api",
+    )
+end ValidatingAdmissionPolicySpec

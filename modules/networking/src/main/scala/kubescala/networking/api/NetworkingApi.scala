@@ -13,13 +13,10 @@ package kubescala.networking.api
 
 import kubescala.networking.models.APIGroup
 import kubescala.networking.JsonSupport.{*, given}
-import kubescala.networking.FormSerializable
-import kubescala.networking.FormStyleFormat
-import kubescala.networking.HeaderSerializable
+import kubescala.networking.ParamEncoding
+import kubescala.networking.ParamSerializer
 import kubescala.networking.ApiKeyLocation
-import kubescala.networking.PathStyleFormat
-import kubescala.networking.PathSerializable
-import kubescala.networking.CookieSerializable
+import kubescala.networking.ParamStyle
 import kubescala.networking.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class NetworkingApi[Auth <: kubescala.networking.Authorization] private (ba
    */
   def getNetworkingAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/networking.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end NetworkingApi

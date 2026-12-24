@@ -13,13 +13,10 @@ package kubescala.api.api
 
 import kubescala.api.models.APIVersions
 import kubescala.api.JsonSupport.{*, given}
-import kubescala.api.FormSerializable
-import kubescala.api.FormStyleFormat
-import kubescala.api.HeaderSerializable
+import kubescala.api.ParamEncoding
+import kubescala.api.ParamSerializer
 import kubescala.api.ApiKeyLocation
-import kubescala.api.PathStyleFormat
-import kubescala.api.PathSerializable
-import kubescala.api.CookieSerializable
+import kubescala.api.ParamStyle
 import kubescala.api.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class CoreApi[Auth <: kubescala.api.Authorization] private (baseUrl: String
    */
   def getCoreAPIVersions: sttp.client4.Request[Either[ResponseException[String], APIVersions]] =
     val requestURL =
-      uri"$baseUrl/api/"
+      ParamEncoding.url(baseUrl, "api", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIVersions])
 
 end CoreApi

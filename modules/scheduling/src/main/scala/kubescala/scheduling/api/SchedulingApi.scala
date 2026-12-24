@@ -13,13 +13,10 @@ package kubescala.scheduling.api
 
 import kubescala.scheduling.models.APIGroup
 import kubescala.scheduling.JsonSupport.{*, given}
-import kubescala.scheduling.FormSerializable
-import kubescala.scheduling.FormStyleFormat
-import kubescala.scheduling.HeaderSerializable
+import kubescala.scheduling.ParamEncoding
+import kubescala.scheduling.ParamSerializer
 import kubescala.scheduling.ApiKeyLocation
-import kubescala.scheduling.PathStyleFormat
-import kubescala.scheduling.PathSerializable
-import kubescala.scheduling.CookieSerializable
+import kubescala.scheduling.ParamStyle
 import kubescala.scheduling.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class SchedulingApi[Auth <: kubescala.scheduling.Authorization] private (ba
    */
   def getSchedulingAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/scheduling.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "scheduling.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end SchedulingApi

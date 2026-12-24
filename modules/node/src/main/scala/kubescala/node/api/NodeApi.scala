@@ -13,13 +13,10 @@ package kubescala.node.api
 
 import kubescala.node.models.APIGroup
 import kubescala.node.JsonSupport.{*, given}
-import kubescala.node.FormSerializable
-import kubescala.node.FormStyleFormat
-import kubescala.node.HeaderSerializable
+import kubescala.node.ParamEncoding
+import kubescala.node.ParamSerializer
 import kubescala.node.ApiKeyLocation
-import kubescala.node.PathStyleFormat
-import kubescala.node.PathSerializable
-import kubescala.node.CookieSerializable
+import kubescala.node.ParamStyle
 import kubescala.node.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class NodeApi[Auth <: kubescala.node.Authorization] private (baseUrl: Strin
    */
   def getNodeAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/node.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "node.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end NodeApi

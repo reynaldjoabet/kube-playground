@@ -13,13 +13,10 @@ package kubescala.admissionregistration.api
 
 import kubescala.admissionregistration.models.APIGroup
 import kubescala.admissionregistration.JsonSupport.{*, given}
-import kubescala.admissionregistration.FormSerializable
-import kubescala.admissionregistration.FormStyleFormat
-import kubescala.admissionregistration.HeaderSerializable
+import kubescala.admissionregistration.ParamEncoding
+import kubescala.admissionregistration.ParamSerializer
 import kubescala.admissionregistration.ApiKeyLocation
-import kubescala.admissionregistration.PathStyleFormat
-import kubescala.admissionregistration.PathSerializable
-import kubescala.admissionregistration.CookieSerializable
+import kubescala.admissionregistration.ParamStyle
 import kubescala.admissionregistration.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class AdmissionregistrationApi[Auth <: kubescala.admissionregistration.Auth
    */
   def getAdmissionregistrationAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end AdmissionregistrationApi

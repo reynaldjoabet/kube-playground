@@ -28,15 +28,15 @@ case class ServiceSpec(
   /* externalName is the external reference that discovery mechanisms will return as an alias for this service (e.g. a DNS CNAME record). No proxying will be involved.  Must be a lowercase RFC-1123 hostname (https://tools.ietf.org/html/rfc1123) and requires `type` to be \"ExternalName\". */
   @named("externalName") externalName: Option[String] = scala.None,
   /* externalTrafficPolicy describes how nodes distribute service traffic they receive on one of the Service's \"externally-facing\" addresses (NodePorts, ExternalIPs, and LoadBalancer IPs). If set to \"Local\", the proxy will configure the service in a way that assumes that external load balancers will take care of balancing the service traffic between nodes, and so each node will deliver traffic only to the node-local endpoints of the service, without masquerading the client source IP. (Traffic mistakenly sent to a node with no endpoints will be dropped.) The default value, \"Cluster\", uses the standard behavior of routing to all endpoints evenly (possibly modified by topology and other features). Note that traffic sent to an External IP or LoadBalancer IP from within the cluster will always get \"Cluster\" semantics, but clients sending to a NodePort from within the cluster may need to take traffic policy into account when picking a node.  Possible enum values:  - `\"Cluster\"` routes traffic to all endpoints.  - `\"Local\"` preserves the source IP of the traffic by routing only to endpoints on the same node as the traffic was received on (dropping the traffic if there are no local endpoints). */
-  @named("externalTrafficPolicy") externalTrafficPolicy: Option[ServiceSpecEnums.ExternalTrafficPolicy] = scala.None,
+  @named("externalTrafficPolicy") externalTrafficPolicy: Option[ServiceSpec.ExternalTrafficPolicy] = scala.None,
   /* healthCheckNodePort specifies the healthcheck nodePort for the service. This only applies when type is set to LoadBalancer and externalTrafficPolicy is set to Local. If a value is specified, is in-range, and is not in use, it will be used.  If not specified, a value will be automatically allocated.  External systems (e.g. load-balancers) can use this port to determine if a given node holds endpoints for this service or not.  If this field is specified when creating a Service which does not need it, creation will fail. This field will be wiped when updating a Service to no longer need it (e.g. changing type). This field cannot be updated once set. */
   @named("healthCheckNodePort") healthCheckNodePort: Option[Int] = scala.None,
   /* InternalTrafficPolicy describes how nodes distribute service traffic they receive on the ClusterIP. If set to \"Local\", the proxy will assume that pods only want to talk to endpoints of the service on the same node as the pod, dropping the traffic if there are no local endpoints. The default value, \"Cluster\", uses the standard behavior of routing to all endpoints evenly (possibly modified by topology and other features).  Possible enum values:  - `\"Cluster\"` routes traffic to all endpoints.  - `\"Local\"` routes traffic only to endpoints on the same node as the client pod (dropping the traffic if there are no local endpoints). */
-  @named("internalTrafficPolicy") internalTrafficPolicy: Option[ServiceSpecEnums.InternalTrafficPolicy] = scala.None,
+  @named("internalTrafficPolicy") internalTrafficPolicy: Option[ServiceSpec.InternalTrafficPolicy] = scala.None,
   /* IPFamilies is a list of IP families (e.g. IPv4, IPv6) assigned to this service. This field is usually assigned automatically based on cluster configuration and the ipFamilyPolicy field. If this field is specified manually, the requested family is available in the cluster, and ipFamilyPolicy allows it, it will be used; otherwise creation of the service will fail. This field is conditionally mutable: it allows for adding or removing a secondary IP family, but it does not allow changing the primary IP family of the Service. Valid values are \"IPv4\" and \"IPv6\".  This field only applies to Services of types ClusterIP, NodePort, and LoadBalancer, and does apply to \"headless\" services. This field will be wiped when updating a Service to type ExternalName.  This field may hold a maximum of two entries (dual-stack families, in either order).  These families must correspond to the values of the clusterIPs field, if specified. Both clusterIPs and ipFamilies are governed by the ipFamilyPolicy field. */
-  @named("ipFamilies") ipFamilies: Option[Seq[ServiceSpecEnums.IpFamilies]] = scala.None,
+  @named("ipFamilies") ipFamilies: Option[Seq[ServiceSpec.IpFamilies]] = scala.None,
   /* IPFamilyPolicy represents the dual-stack-ness requested or required by this Service. If there is no value provided, then this field will be set to SingleStack. Services can be \"SingleStack\" (a single IP family), \"PreferDualStack\" (two IP families on dual-stack configured clusters or a single IP family on single-stack clusters), or \"RequireDualStack\" (two IP families on dual-stack configured clusters, otherwise fail). The ipFamilies and clusterIPs fields depend on the value of this field. This field will be wiped when updating a service to type ExternalName.  Possible enum values:  - `\"PreferDualStack\"` indicates that this service prefers dual-stack when the cluster is configured for dual-stack. If the cluster is not configured for dual-stack the service will be assigned a single IPFamily. If the IPFamily is not set in service.spec.ipFamilies then the service will be assigned the default IPFamily configured on the cluster  - `\"RequireDualStack\"` indicates that this service requires dual-stack. Using IPFamilyPolicyRequireDualStack on a single stack cluster will result in validation errors. The IPFamilies (and their order) assigned to this service is based on service.spec.ipFamilies. If service.spec.ipFamilies was not provided then it will be assigned according to how they are configured on the cluster. If service.spec.ipFamilies has only one entry then the alternative IPFamily will be added by apiserver  - `\"SingleStack\"` indicates that this service is required to have a single IPFamily. The IPFamily assigned is based on the default IPFamily used by the cluster or as identified by service.spec.ipFamilies field */
-  @named("ipFamilyPolicy") ipFamilyPolicy: Option[ServiceSpecEnums.IpFamilyPolicy] = scala.None,
+  @named("ipFamilyPolicy") ipFamilyPolicy: Option[ServiceSpec.IpFamilyPolicy] = scala.None,
   /* loadBalancerClass is the class of the load balancer implementation this Service belongs to. If specified, the value of this field must be a label-style identifier, with an optional prefix, e.g. \"internal-vip\" or \"example.com/internal-vip\". Unprefixed names are reserved for end-users. This field can only be set when the Service type is 'LoadBalancer'. If not set, the default load balancer implementation is used, today this is typically done through the cloud provider integration, but should apply for any default implementation. If set, it is assumed that a load balancer implementation is watching for Services with a matching class. Any default load balancer implementation (e.g. cloud providers) should ignore Services that set this field. This field can only be set when creating or updating a Service to type 'LoadBalancer'. Once set, it can not be changed. This field will be wiped when a service is updated to a non 'LoadBalancer' type. */
   @named("loadBalancerClass") loadBalancerClass: Option[String] = scala.None,
   /* Only applies to Service Type: LoadBalancer. This feature depends on whether the underlying cloud-provider supports specifying the loadBalancerIP when a load balancer is created. This field will be ignored if the cloud-provider does not support the feature. Deprecated: This field was under-specified and its meaning varies across implementations. Using it is non-portable and it may not support dual-stack. Users are encouraged to use implementation-specific annotations when available. */
@@ -50,108 +50,112 @@ case class ServiceSpec(
   /* Route service traffic to pods with label keys and values matching this selector. If empty or not present, the service is assumed to have an external process managing its endpoints, which Kubernetes will not modify. Only applies to types ClusterIP, NodePort, and LoadBalancer. Ignored if type is ExternalName. More info: https://kubernetes.io/docs/concepts/services-networking/service/ */
   @named("selector") selector: Option[Map[String, String]] = scala.None,
   /* Supports \"ClientIP\" and \"None\". Used to maintain session affinity. Enable client IP based session affinity. Must be ClientIP or None. Defaults to None. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies  Possible enum values:  - `\"ClientIP\"` is the Client IP based.  - `\"None\"` - no session affinity. */
-  @named("sessionAffinity") sessionAffinity: Option[ServiceSpecEnums.SessionAffinity] = scala.None,
+  @named("sessionAffinity") sessionAffinity: Option[ServiceSpec.SessionAffinity] = scala.None,
   /* sessionAffinityConfig contains the configurations of session affinity. */
   @named("sessionAffinityConfig") sessionAffinityConfig: Option[SessionAffinityConfig] = scala.None,
   /* TrafficDistribution offers a way to express preferences for how traffic is distributed to Service endpoints. Implementations can use this field as a hint, but are not required to guarantee strict adherence. If the field is not set, the implementation will apply its default routing strategy. If set to \"PreferClose\", implementations should prioritize endpoints that are in the same zone. */
   @named("trafficDistribution") trafficDistribution: Option[String] = scala.None,
   /* type determines how the Service is exposed. Defaults to ClusterIP. Valid options are ExternalName, ClusterIP, NodePort, and LoadBalancer. \"ClusterIP\" allocates a cluster-internal IP address for load-balancing to endpoints. Endpoints are determined by the selector or if that is not specified, by manual construction of an Endpoints object or EndpointSlice objects. If clusterIP is \"None\", no virtual IP is allocated and the endpoints are published as a set of endpoints rather than a virtual IP. \"NodePort\" builds on ClusterIP and allocates a port on every node which routes to the same endpoints as the clusterIP. \"LoadBalancer\" builds on NodePort and creates an external load-balancer (if supported in the current cloud) which routes to the same endpoints as the clusterIP. \"ExternalName\" aliases this service to the specified externalName. Several other fields do not apply to ExternalName services. More info: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types  Possible enum values:  - `\"ClusterIP\"` means a service will only be accessible inside the cluster, via the cluster IP.  - `\"ExternalName\"` means a service consists of only a reference to an external name that kubedns or equivalent will return as a CNAME record, with no exposing or proxying of any pods involved.  - `\"LoadBalancer\"` means a service will be exposed via an external load balancer (if the cloud provider supports it), in addition to 'NodePort' type.  - `\"NodePort\"` means a service will be exposed on one port of every node, in addition to 'ClusterIP' type. */
-  @named("type") `type`: Option[ServiceSpecEnums.Type] = scala.None
+  @named("type") `type`: Option[ServiceSpec.Type] = scala.None
 )
 
-object ServiceSpecEnums:
+object ServiceSpec:
   enum ExternalTrafficPolicy:
     case `Cluster`
     case `Local`
+    case `unknown_default_open_api`
 
   object ExternalTrafficPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given externalTrafficPolicyCodec: JsonValueCodec[ExternalTrafficPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Cluster" => "Cluster"
-            case "Local" => "Local"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given externalTrafficPolicyCodec: JsonValueCodec[ExternalTrafficPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      ExternalTrafficPolicy.values,
+      ExternalTrafficPolicy.`unknown_default_open_api`,
+      "Cluster",
+      "Local",
+      "unknown_default_open_api",
+    )
   enum InternalTrafficPolicy:
     case `Cluster`
     case `Local`
+    case `unknown_default_open_api`
 
   object InternalTrafficPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given internalTrafficPolicyCodec: JsonValueCodec[InternalTrafficPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Cluster" => "Cluster"
-            case "Local" => "Local"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given internalTrafficPolicyCodec: JsonValueCodec[InternalTrafficPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      InternalTrafficPolicy.values,
+      InternalTrafficPolicy.`unknown_default_open_api`,
+      "Cluster",
+      "Local",
+      "unknown_default_open_api",
+    )
   enum IpFamilies:
     case NotPresent
     case `IPv4`
     case `IPv6`
+    case `unknown_default_open_api`
 
   object IpFamilies:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given ipFamiliesCodec: JsonValueCodec[IpFamilies] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      IpFamilies.values,
+      IpFamilies.`unknown_default_open_api`,
+      "",
+      "IPv4",
+      "IPv6",
+      "unknown_default_open_api",
+    )
   enum IpFamilyPolicy:
     case `PreferDualStack`
     case `RequireDualStack`
     case `SingleStack`
+    case `unknown_default_open_api`
 
   object IpFamilyPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given ipFamilyPolicyCodec: JsonValueCodec[IpFamilyPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "PreferDualStack" => "PreferDualStack"
-            case "RequireDualStack" => "RequireDualStack"
-            case "SingleStack" => "SingleStack"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given ipFamilyPolicyCodec: JsonValueCodec[IpFamilyPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      IpFamilyPolicy.values,
+      IpFamilyPolicy.`unknown_default_open_api`,
+      "PreferDualStack",
+      "RequireDualStack",
+      "SingleStack",
+      "unknown_default_open_api",
+    )
   enum SessionAffinity:
     case `ClientIP`
     case `None`
+    case `unknown_default_open_api`
 
   object SessionAffinity:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given sessionAffinityCodec: JsonValueCodec[SessionAffinity] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "ClientIP" => "ClientIP"
-            case "None" => "None"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given sessionAffinityCodec: JsonValueCodec[SessionAffinity] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      SessionAffinity.values,
+      SessionAffinity.`unknown_default_open_api`,
+      "ClientIP",
+      "None",
+      "unknown_default_open_api",
+    )
   enum Type:
     case `ClusterIP`
     case `ExternalName`
     case `LoadBalancer`
     case `NodePort`
+    case `unknown_default_open_api`
 
   object Type:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given typeCodec: JsonValueCodec[Type] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "ClusterIP" => "ClusterIP"
-            case "ExternalName" => "ExternalName"
-            case "LoadBalancer" => "LoadBalancer"
-            case "NodePort" => "NodePort"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ServiceSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given typeCodec: JsonValueCodec[Type] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Type.values,
+      Type.`unknown_default_open_api`,
+      "ClusterIP",
+      "ExternalName",
+      "LoadBalancer",
+      "NodePort",
+      "unknown_default_open_api",
+    )
+end ServiceSpec

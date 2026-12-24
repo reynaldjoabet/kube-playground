@@ -13,13 +13,10 @@ package kubescala.apiserver.api
 
 import kubescala.apiserver.models.APIGroup
 import kubescala.apiserver.JsonSupport.{*, given}
-import kubescala.apiserver.FormSerializable
-import kubescala.apiserver.FormStyleFormat
-import kubescala.apiserver.HeaderSerializable
+import kubescala.apiserver.ParamEncoding
+import kubescala.apiserver.ParamSerializer
 import kubescala.apiserver.ApiKeyLocation
-import kubescala.apiserver.PathStyleFormat
-import kubescala.apiserver.PathSerializable
-import kubescala.apiserver.CookieSerializable
+import kubescala.apiserver.ParamStyle
 import kubescala.apiserver.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class FlowcontrolApiserverApi[Auth <: kubescala.apiserver.Authorization] pr
    */
   def getFlowcontrolApiserverAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end FlowcontrolApiserverApi

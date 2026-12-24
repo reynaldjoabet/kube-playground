@@ -17,13 +17,10 @@ import kubescala.authorization.v1.models.SelfSubjectAccessReview
 import kubescala.authorization.v1.models.SelfSubjectRulesReview
 import kubescala.authorization.v1.models.SubjectAccessReview
 import kubescala.authorization.v1.JsonSupport.{*, given}
-import kubescala.authorization.v1.FormSerializable
-import kubescala.authorization.v1.FormStyleFormat
-import kubescala.authorization.v1.HeaderSerializable
+import kubescala.authorization.v1.ParamEncoding
+import kubescala.authorization.v1.ParamSerializer
 import kubescala.authorization.v1.ApiKeyLocation
-import kubescala.authorization.v1.PathStyleFormat
-import kubescala.authorization.v1.PathSerializable
-import kubescala.authorization.v1.CookieSerializable
+import kubescala.authorization.v1.ParamStyle
 import kubescala.authorization.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -70,13 +67,13 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def createAuthorizationV1NamespacedLocalSubjectAccessReview(namespace: String, localSubjectAccessReview: LocalSubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], LocalSubjectAccessReview]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/authorization.k8s.io/v1/namespaces/${namespacePathParam}/localsubjectaccessreviews"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "namespaces", namespacePathParam, "localsubjectaccessreviews")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -101,11 +98,11 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    */
   def createAuthorizationV1SelfSubjectAccessReview(selfSubjectAccessReview: SelfSubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SelfSubjectAccessReview]] =
     val requestURL =
-      uri"$baseUrl/apis/authorization.k8s.io/v1/selfsubjectaccessreviews"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "selfsubjectaccessreviews")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -130,11 +127,11 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    */
   def createAuthorizationV1SelfSubjectRulesReview(selfSubjectRulesReview: SelfSubjectRulesReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SelfSubjectRulesReview]] =
     val requestURL =
-      uri"$baseUrl/apis/authorization.k8s.io/v1/selfsubjectrulesreviews"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "selfsubjectrulesreviews")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -159,11 +156,11 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    */
   def createAuthorizationV1SubjectAccessReview(subjectAccessReview: SubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SubjectAccessReview]] =
     val requestURL =
-      uri"$baseUrl/apis/authorization.k8s.io/v1/subjectaccessreviews"
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "subjectaccessreviews")
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -180,11 +177,10 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    */
   def getAuthorizationV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/apis/authorization.k8s.io/v1/"
+      ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
 end AuthorizationV1Api

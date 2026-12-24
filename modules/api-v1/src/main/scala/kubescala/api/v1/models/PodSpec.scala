@@ -28,7 +28,7 @@ case class PodSpec(
   /* Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy. */
   @named("dnsConfig") dnsConfig: Option[PodDNSConfig] = scala.None,
   /* Set DNS policy for the pod. Defaults to \"ClusterFirst\". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.  Possible enum values:  - `\"ClusterFirst\"` indicates that the pod should use cluster DNS first unless hostNetwork is true, if it is available, then fall back on the default (as determined by kubelet) DNS settings.  - `\"ClusterFirstWithHostNet\"` indicates that the pod should use cluster DNS first, if it is available, then fall back on the default (as determined by kubelet) DNS settings.  - `\"Default\"` indicates that the pod should use the default (as determined by kubelet) DNS settings.  - `\"None\"` indicates that the pod should use empty DNS settings. DNS parameters such as nameservers and search paths should be defined via DNSConfig. */
-  @named("dnsPolicy") dnsPolicy: Option[PodSpecEnums.DnsPolicy] = scala.None,
+  @named("dnsPolicy") dnsPolicy: Option[PodSpec.DnsPolicy] = scala.None,
   /* EnableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true. */
   @named("enableServiceLinks") enableServiceLinks: Option[Boolean] = scala.None,
   /* List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource. */
@@ -60,9 +60,9 @@ case class PodSpec(
   /* Specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.  If the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions  If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup */
   @named("os") os: Option[PodOS] = scala.None,
   /* Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md */
-  @named("overhead") overhead: Option[Map[String, Quantity]] = scala.None,
+  @named("overhead") overhead: Option[Map[String, String | Double]] = scala.None,
   /* PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.  Possible enum values:  - `\"Never\"` means that pod never preempts other pods with lower priority.  - `\"PreemptLowerPriority\"` means that pod can preempt other pods with lower priority. */
-  @named("preemptionPolicy") preemptionPolicy: Option[PodSpecEnums.PreemptionPolicy] = scala.None,
+  @named("preemptionPolicy") preemptionPolicy: Option[PodSpec.PreemptionPolicy] = scala.None,
   /* The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. */
   @named("priority") priority: Option[Int] = scala.None,
   /* If specified, indicates the pod's priority. \"system-node-critical\" and \"system-cluster-critical\" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default. */
@@ -74,7 +74,7 @@ case class PodSpec(
   /* Resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for \"cpu\", \"memory\" and \"hugepages-\" resource names only. ResourceClaims are not supported.  This field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.  This is an alpha field and requires enabling the PodLevelResources feature gate. */
   @named("resources") resources: Option[ResourceRequirements] = scala.None,
   /* Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy  Possible enum values:  - `\"Always\"`  - `\"Never\"`  - `\"OnFailure\"` */
-  @named("restartPolicy") restartPolicy: Option[PodSpecEnums.RestartPolicy] = scala.None,
+  @named("restartPolicy") restartPolicy: Option[PodSpec.RestartPolicy] = scala.None,
   /* RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the \"legacy\" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class */
   @named("runtimeClassName") runtimeClassName: Option[String] = scala.None,
   /* If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler. */
@@ -105,59 +105,56 @@ case class PodSpec(
   @named("volumes") volumes: Option[Seq[Volume]] = scala.None
 )
 
-object PodSpecEnums:
+object PodSpec:
   enum DnsPolicy:
     case `ClusterFirst`
     case `ClusterFirstWithHostNet`
     case `Default`
     case `None`
+    case `unknown_default_open_api`
 
   object DnsPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given dnsPolicyCodec: JsonValueCodec[DnsPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "ClusterFirst" => "ClusterFirst"
-            case "ClusterFirstWithHostNet" => "ClusterFirstWithHostNet"
-            case "Default" => "Default"
-            case "None" => "None"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given dnsPolicyCodec: JsonValueCodec[DnsPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      DnsPolicy.values,
+      DnsPolicy.`unknown_default_open_api`,
+      "ClusterFirst",
+      "ClusterFirstWithHostNet",
+      "Default",
+      "None",
+      "unknown_default_open_api",
+    )
   enum PreemptionPolicy:
     case `Never`
     case `PreemptLowerPriority`
+    case `unknown_default_open_api`
 
   object PreemptionPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given preemptionPolicyCodec: JsonValueCodec[PreemptionPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Never" => "Never"
-            case "PreemptLowerPriority" => "PreemptLowerPriority"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given preemptionPolicyCodec: JsonValueCodec[PreemptionPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      PreemptionPolicy.values,
+      PreemptionPolicy.`unknown_default_open_api`,
+      "Never",
+      "PreemptLowerPriority",
+      "unknown_default_open_api",
+    )
   enum RestartPolicy:
     case `Always`
     case `Never`
     case `OnFailure`
+    case `unknown_default_open_api`
 
   object RestartPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given restartPolicyCodec: JsonValueCodec[RestartPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Always" => "Always"
-            case "Never" => "Never"
-            case "OnFailure" => "OnFailure"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PodSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given restartPolicyCodec: JsonValueCodec[RestartPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      RestartPolicy.values,
+      RestartPolicy.`unknown_default_open_api`,
+      "Always",
+      "Never",
+      "OnFailure",
+      "unknown_default_open_api",
+    )
+end PodSpec

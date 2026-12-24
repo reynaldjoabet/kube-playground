@@ -13,13 +13,10 @@ package kubescala.certificates.api
 
 import kubescala.certificates.models.APIGroup
 import kubescala.certificates.JsonSupport.{*, given}
-import kubescala.certificates.FormSerializable
-import kubescala.certificates.FormStyleFormat
-import kubescala.certificates.HeaderSerializable
+import kubescala.certificates.ParamEncoding
+import kubescala.certificates.ParamSerializer
 import kubescala.certificates.ApiKeyLocation
-import kubescala.certificates.PathStyleFormat
-import kubescala.certificates.PathSerializable
-import kubescala.certificates.CookieSerializable
+import kubescala.certificates.ParamStyle
 import kubescala.certificates.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class CertificatesApi[Auth <: kubescala.certificates.Authorization] private
    */
   def getCertificatesAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/certificates.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "certificates.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end CertificatesApi

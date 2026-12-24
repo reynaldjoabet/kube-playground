@@ -13,13 +13,10 @@ package kubescala.rbac.api
 
 import kubescala.rbac.models.APIGroup
 import kubescala.rbac.JsonSupport.{*, given}
-import kubescala.rbac.FormSerializable
-import kubescala.rbac.FormStyleFormat
-import kubescala.rbac.HeaderSerializable
+import kubescala.rbac.ParamEncoding
+import kubescala.rbac.ParamSerializer
 import kubescala.rbac.ApiKeyLocation
-import kubescala.rbac.PathStyleFormat
-import kubescala.rbac.PathSerializable
-import kubescala.rbac.CookieSerializable
+import kubescala.rbac.ParamStyle
 import kubescala.rbac.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class RbacAuthorizationApi[Auth <: kubescala.rbac.Authorization] private (b
    */
   def getRbacAuthorizationAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/rbac.authorization.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "rbac.authorization.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end RbacAuthorizationApi

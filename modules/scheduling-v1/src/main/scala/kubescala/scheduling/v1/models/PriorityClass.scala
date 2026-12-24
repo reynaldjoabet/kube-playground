@@ -28,26 +28,25 @@ case class PriorityClass(
   /* metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata */
   @named("metadata") metadata: Option[ObjectMeta] = scala.None,
   /* preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset.  Possible enum values:  - `\"Never\"` means that pod never preempts other pods with lower priority.  - `\"PreemptLowerPriority\"` means that pod can preempt other pods with lower priority. */
-  @named("preemptionPolicy") preemptionPolicy: Option[PriorityClassEnums.PreemptionPolicy] = scala.None,
+  @named("preemptionPolicy") preemptionPolicy: Option[PriorityClass.PreemptionPolicy] = scala.None,
   /* value represents the integer value of this priority class. This is the actual priority that pods receive when they have the name of this class in their pod spec. */
   @named("value") value: Option[Int] = scala.None
 )
 
-object PriorityClassEnums:
+object PriorityClass:
   enum PreemptionPolicy:
     case `Never`
     case `PreemptLowerPriority`
+    case `unknown_default_open_api`
 
   object PreemptionPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given preemptionPolicyCodec: JsonValueCodec[PreemptionPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Never" => "Never"
-            case "PreemptLowerPriority" => "PreemptLowerPriority"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PriorityClassEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given preemptionPolicyCodec: JsonValueCodec[PreemptionPolicy] = kubescala.scheduling.v1.EnumCodec.withUnknownCase(
+      PreemptionPolicy.values,
+      PreemptionPolicy.`unknown_default_open_api`,
+      "Never",
+      "PreemptLowerPriority",
+      "unknown_default_open_api",
+    )
+end PriorityClass

@@ -19,7 +19,7 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class Taint(
   /* Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.  Possible enum values:  - `\"NoExecute\"` Evict any already-running pods that do not tolerate the taint. Currently enforced by NodeController.  - `\"NoSchedule\"` Do not allow new pods to schedule onto the node unless they tolerate the taint, but allow all pods submitted to Kubelet without going through the scheduler to start, and allow all already-running pods to continue running. Enforced by the scheduler.  - `\"PreferNoSchedule\"` Like TaintEffectNoSchedule, but the scheduler tries not to schedule new pods onto the node, rather than prohibiting new pods from scheduling onto the node entirely. Enforced by the scheduler. */
-  @named("effect") effect: TaintEnums.Effect,
+  @named("effect") effect: Taint.Effect,
   /* Required. The taint key to be applied to a node. */
   @named("key") key: String,
   /* TimeAdded represents the time at which the taint was added. */
@@ -28,23 +28,22 @@ case class Taint(
   @named("value") value: Option[String] = scala.None
 )
 
-object TaintEnums:
+object Taint:
   enum Effect:
     case `NoExecute`
     case `NoSchedule`
     case `PreferNoSchedule`
+    case `unknown_default_open_api`
 
   object Effect:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given effectCodec: JsonValueCodec[Effect] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "NoExecute" => "NoExecute"
-            case "NoSchedule" => "NoSchedule"
-            case "PreferNoSchedule" => "PreferNoSchedule"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end TaintEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given effectCodec: JsonValueCodec[Effect] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Effect.values,
+      Effect.`unknown_default_open_api`,
+      "NoExecute",
+      "NoSchedule",
+      "PreferNoSchedule",
+      "unknown_default_open_api",
+    )
+end Taint

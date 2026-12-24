@@ -18,7 +18,7 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class PersistentVolumeSpec(
   /* accessModes contains all ways the volume can be mounted. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes */
-  @named("accessModes") accessModes: Option[Seq[PersistentVolumeSpecEnums.AccessModes]] = scala.None,
+  @named("accessModes") accessModes: Option[Seq[PersistentVolumeSpec.AccessModes]] = scala.None,
   /* awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore */
   @named("awsElasticBlockStore") awsElasticBlockStore: Option[AWSElasticBlockStoreVolumeSource] = scala.None,
   /* azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver. */
@@ -26,7 +26,7 @@ case class PersistentVolumeSpec(
   /* azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver. */
   @named("azureFile") azureFile: Option[AzureFilePersistentVolumeSource] = scala.None,
   /* capacity is the description of the persistent volume's resources and capacity. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#capacity */
-  @named("capacity") capacity: Option[Map[String, Quantity]] = scala.None,
+  @named("capacity") capacity: Option[Map[String, String | Double]] = scala.None,
   /* cephFS represents a Ceph FS mount on the host that shares a pod's lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported. */
   @named("cephfs") cephfs: Option[CephFSPersistentVolumeSource] = scala.None,
   /* cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md */
@@ -58,7 +58,7 @@ case class PersistentVolumeSpec(
   /* nodeAffinity defines constraints that limit what nodes this volume can be accessed from. This field influences the scheduling of pods that use this volume. This field is mutable if MutablePVNodeAffinity feature gate is enabled. */
   @named("nodeAffinity") nodeAffinity: Option[VolumeNodeAffinity] = scala.None,
   /* persistentVolumeReclaimPolicy defines what happens to a persistent volume when released from its claim. Valid options are Retain (default for manually created PersistentVolumes), Delete (default for dynamically provisioned PersistentVolumes), and Recycle (deprecated). Recycle must be supported by the volume plugin underlying this PersistentVolume. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#reclaiming  Possible enum values:  - `\"Delete\"` means the volume will be deleted from Kubernetes on release from its claim. The volume plugin must support Deletion.  - `\"Recycle\"` means the volume will be recycled back into the pool of unbound persistent volumes on release from its claim. The volume plugin must support Recycling.  - `\"Retain\"` means the volume will be left in its current phase (Released) for manual reclamation by the administrator. The default policy is Retain. */
-  @named("persistentVolumeReclaimPolicy") persistentVolumeReclaimPolicy: Option[PersistentVolumeSpecEnums.PersistentVolumeReclaimPolicy] = scala.None,
+  @named("persistentVolumeReclaimPolicy") persistentVolumeReclaimPolicy: Option[PersistentVolumeSpec.PersistentVolumeReclaimPolicy] = scala.None,
   /* photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported. */
   @named("photonPersistentDisk") photonPersistentDisk: Option[PhotonPersistentDiskVolumeSource] = scala.None,
   /* portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver. */
@@ -76,53 +76,61 @@ case class PersistentVolumeSpec(
   /* Name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process. */
   @named("volumeAttributesClassName") volumeAttributesClassName: Option[String] = scala.None,
   /* volumeMode defines if a volume is intended to be used with a formatted filesystem or to remain in raw block state. Value of Filesystem is implied when not included in spec.  Possible enum values:  - `\"Block\"` means the volume will not be formatted with a filesystem and will remain a raw block device.  - `\"Filesystem\"` means the volume will be or is formatted with a filesystem. */
-  @named("volumeMode") volumeMode: Option[PersistentVolumeSpecEnums.VolumeMode] = scala.None,
+  @named("volumeMode") volumeMode: Option[PersistentVolumeSpec.VolumeMode] = scala.None,
   /* vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver. */
   @named("vsphereVolume") vsphereVolume: Option[VsphereVirtualDiskVolumeSource] = scala.None
 )
 
-object PersistentVolumeSpecEnums:
+object PersistentVolumeSpec:
   enum AccessModes:
     case `ReadOnlyMany`
     case `ReadWriteMany`
     case `ReadWriteOnce`
     case `ReadWriteOncePod`
+    case `unknown_default_open_api`
 
   object AccessModes:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given accessModesCodec: JsonValueCodec[AccessModes] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      AccessModes.values,
+      AccessModes.`unknown_default_open_api`,
+      "ReadOnlyMany",
+      "ReadWriteMany",
+      "ReadWriteOnce",
+      "ReadWriteOncePod",
+      "unknown_default_open_api",
+    )
   enum PersistentVolumeReclaimPolicy:
     case `Delete`
     case `Recycle`
     case `Retain`
+    case `unknown_default_open_api`
 
   object PersistentVolumeReclaimPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given persistentVolumeReclaimPolicyCodec: JsonValueCodec[PersistentVolumeReclaimPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Delete" => "Delete"
-            case "Recycle" => "Recycle"
-            case "Retain" => "Retain"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given persistentVolumeReclaimPolicyCodec: JsonValueCodec[PersistentVolumeReclaimPolicy] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      PersistentVolumeReclaimPolicy.values,
+      PersistentVolumeReclaimPolicy.`unknown_default_open_api`,
+      "Delete",
+      "Recycle",
+      "Retain",
+      "unknown_default_open_api",
+    )
   enum VolumeMode:
     case `Block`
     case `Filesystem`
+    case `unknown_default_open_api`
 
   object VolumeMode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given volumeModeCodec: JsonValueCodec[VolumeMode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Block" => "Block"
-            case "Filesystem" => "Filesystem"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PersistentVolumeSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given volumeModeCodec: JsonValueCodec[VolumeMode] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      VolumeMode.values,
+      VolumeMode.`unknown_default_open_api`,
+      "Block",
+      "Filesystem",
+      "unknown_default_open_api",
+    )
+end PersistentVolumeSpec

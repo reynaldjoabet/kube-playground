@@ -28,7 +28,7 @@ case class StatefulSetSpec(
   /* persistentVolumeClaimRetentionPolicy describes the lifecycle of persistent volume claims created from volumeClaimTemplates. By default, all persistent volume claims are created as needed and retained until manually deleted. This policy allows the lifecycle to be altered, for example by deleting persistent volume claims when their stateful set is deleted, or when their pod is scaled down. */
   @named("persistentVolumeClaimRetentionPolicy") persistentVolumeClaimRetentionPolicy: Option[StatefulSetPersistentVolumeClaimRetentionPolicy] = scala.None,
   /* podManagementPolicy controls how pods are created during initial scale up, when replacing pods on nodes, or when scaling down. The default policy is `OrderedReady`, where pods are created in increasing order (pod-0, then pod-1, etc) and the controller will wait until each pod is ready before continuing. When scaling down, the pods are removed in the opposite order. The alternative policy is `Parallel` which will create pods in parallel to match the desired scale without waiting, and on scale down will delete all pods at once.  Possible enum values:  - `\"OrderedReady\"` will create pods in strictly increasing order on scale up and strictly decreasing order on scale down, progressing only when the previous pod is ready or terminated. At most one pod will be changed at any time.  - `\"Parallel\"` will create and delete pods as soon as the stateful set replica count is changed, and will not wait for pods to be ready or complete termination. */
-  @named("podManagementPolicy") podManagementPolicy: Option[StatefulSetSpecEnums.PodManagementPolicy] = scala.None,
+  @named("podManagementPolicy") podManagementPolicy: Option[StatefulSetSpec.PodManagementPolicy] = scala.None,
   /* replicas is the desired number of replicas of the given Template. These are replicas in the sense that they are instantiations of the same Template, but individual replicas also have a consistent identity. If unspecified, defaults to 1. */
   @named("replicas") replicas: Option[Int] = scala.None,
   /* revisionHistoryLimit is the maximum number of revisions that will be maintained in the StatefulSet's revision history. The revision history consists of all revisions not represented by a currently applied StatefulSetSpec version. The default value is 10. */
@@ -41,21 +41,20 @@ case class StatefulSetSpec(
   @named("volumeClaimTemplates") volumeClaimTemplates: Option[Seq[PersistentVolumeClaim]] = scala.None
 )
 
-object StatefulSetSpecEnums:
+object StatefulSetSpec:
   enum PodManagementPolicy:
     case `OrderedReady`
     case `Parallel`
+    case `unknown_default_open_api`
 
   object PodManagementPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given podManagementPolicyCodec: JsonValueCodec[PodManagementPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "OrderedReady" => "OrderedReady"
-            case "Parallel" => "Parallel"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end StatefulSetSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given podManagementPolicyCodec: JsonValueCodec[PodManagementPolicy] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      PodManagementPolicy.values,
+      PodManagementPolicy.`unknown_default_open_api`,
+      "OrderedReady",
+      "Parallel",
+      "unknown_default_open_api",
+    )
+end StatefulSetSpec

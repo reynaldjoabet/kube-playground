@@ -13,13 +13,10 @@ package kubescala.authorization.api
 
 import kubescala.authorization.models.APIGroup
 import kubescala.authorization.JsonSupport.{*, given}
-import kubescala.authorization.FormSerializable
-import kubescala.authorization.FormStyleFormat
-import kubescala.authorization.HeaderSerializable
+import kubescala.authorization.ParamEncoding
+import kubescala.authorization.ParamSerializer
 import kubescala.authorization.ApiKeyLocation
-import kubescala.authorization.PathStyleFormat
-import kubescala.authorization.PathSerializable
-import kubescala.authorization.CookieSerializable
+import kubescala.authorization.ParamStyle
 import kubescala.authorization.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class AuthorizationApi[Auth <: kubescala.authorization.Authorization] priva
    */
   def getAuthorizationAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/authorization.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end AuthorizationApi

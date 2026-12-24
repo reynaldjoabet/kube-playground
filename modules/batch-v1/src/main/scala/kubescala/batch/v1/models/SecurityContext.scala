@@ -26,7 +26,7 @@ case class SecurityContext(
   /* Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows. */
   @named("privileged") privileged: Option[Boolean] = scala.None,
   /* procMount denotes the type of proc mount to use for the containers. The default value is Default which uses the container runtime defaults for readonly paths and masked paths. Note that this field cannot be set when spec.os.name is windows.  Possible enum values:  - `\"Default\"` uses the container runtime defaults for readonly and masked paths for /proc. Most container runtimes mask certain paths in /proc to avoid accidental security exposure of special devices or information.  - `\"Unmasked\"` bypasses the default masking behavior of the container runtime and ensures the newly created /proc the container stays in tact with no modifications. */
-  @named("procMount") procMount: Option[SecurityContextEnums.ProcMount] = scala.None,
+  @named("procMount") procMount: Option[SecurityContext.ProcMount] = scala.None,
   /* Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows. */
   @named("readOnlyRootFilesystem") readOnlyRootFilesystem: Option[Boolean] = scala.None,
   /* The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows. */
@@ -43,21 +43,20 @@ case class SecurityContext(
   @named("windowsOptions") windowsOptions: Option[WindowsSecurityContextOptions] = scala.None
 )
 
-object SecurityContextEnums:
+object SecurityContext:
   enum ProcMount:
     case `Default`
     case `Unmasked`
+    case `unknown_default_open_api`
 
   object ProcMount:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given procMountCodec: JsonValueCodec[ProcMount] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Default" => "Default"
-            case "Unmasked" => "Unmasked"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end SecurityContextEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given procMountCodec: JsonValueCodec[ProcMount] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      ProcMount.values,
+      ProcMount.`unknown_default_open_api`,
+      "Default",
+      "Unmasked",
+      "unknown_default_open_api",
+    )
+end SecurityContext

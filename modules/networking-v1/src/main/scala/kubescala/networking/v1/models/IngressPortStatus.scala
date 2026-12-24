@@ -20,28 +20,27 @@ case class IngressPortStatus(
   /* port is the port number of the ingress port. */
   @named("port") port: Int,
   /* protocol is the protocol of the ingress port. The supported values are: \"TCP\", \"UDP\", \"SCTP\"  Possible enum values:  - `\"SCTP\"` is the SCTP protocol.  - `\"TCP\"` is the TCP protocol.  - `\"UDP\"` is the UDP protocol. */
-  @named("protocol") protocol: IngressPortStatusEnums.Protocol,
+  @named("protocol") protocol: IngressPortStatus.Protocol,
   /* error is to record the problem with the service port The format of the error shall comply with the following rules: - built-in error values shall be specified in this file and those shall use   CamelCase names - cloud provider specific error values must have names that comply with the   format foo.example.com/CamelCase. */
   @named("error") error: Option[String] = scala.None
 )
 
-object IngressPortStatusEnums:
+object IngressPortStatus:
   enum Protocol:
     case `SCTP`
     case `TCP`
     case `UDP`
+    case `unknown_default_open_api`
 
   object Protocol:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given protocolCodec: JsonValueCodec[Protocol] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "SCTP" => "SCTP"
-            case "TCP" => "TCP"
-            case "UDP" => "UDP"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end IngressPortStatusEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given protocolCodec: JsonValueCodec[Protocol] = kubescala.networking.v1.EnumCodec.withUnknownCase(
+      Protocol.values,
+      Protocol.`unknown_default_open_api`,
+      "SCTP",
+      "TCP",
+      "UDP",
+      "unknown_default_open_api",
+    )
+end IngressPortStatus

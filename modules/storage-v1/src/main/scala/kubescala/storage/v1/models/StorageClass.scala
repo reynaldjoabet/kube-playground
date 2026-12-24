@@ -34,44 +34,42 @@ case class StorageClass(
   /* parameters holds the parameters for the provisioner that should create volumes of this storage class. */
   @named("parameters") parameters: Option[Map[String, String]] = scala.None,
   /* reclaimPolicy controls the reclaimPolicy for dynamically provisioned PersistentVolumes of this storage class. Defaults to Delete.  Possible enum values:  - `\"Delete\"` means the volume will be deleted from Kubernetes on release from its claim. The volume plugin must support Deletion.  - `\"Recycle\"` means the volume will be recycled back into the pool of unbound persistent volumes on release from its claim. The volume plugin must support Recycling.  - `\"Retain\"` means the volume will be left in its current phase (Released) for manual reclamation by the administrator. The default policy is Retain. */
-  @named("reclaimPolicy") reclaimPolicy: Option[StorageClassEnums.ReclaimPolicy] = scala.None,
+  @named("reclaimPolicy") reclaimPolicy: Option[StorageClass.ReclaimPolicy] = scala.None,
   /* volumeBindingMode indicates how PersistentVolumeClaims should be provisioned and bound.  When unset, VolumeBindingImmediate is used. This field is only honored by servers that enable the VolumeScheduling feature.  Possible enum values:  - `\"Immediate\"` indicates that PersistentVolumeClaims should be immediately provisioned and bound. This is the default mode.  - `\"WaitForFirstConsumer\"` indicates that PersistentVolumeClaims should not be provisioned and bound until the first Pod is created that references the PeristentVolumeClaim. The volume provisioning and binding will occur during Pod scheduing. */
-  @named("volumeBindingMode") volumeBindingMode: Option[StorageClassEnums.VolumeBindingMode] = scala.None
+  @named("volumeBindingMode") volumeBindingMode: Option[StorageClass.VolumeBindingMode] = scala.None
 )
 
-object StorageClassEnums:
+object StorageClass:
   enum ReclaimPolicy:
     case `Delete`
     case `Recycle`
     case `Retain`
+    case `unknown_default_open_api`
 
   object ReclaimPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given reclaimPolicyCodec: JsonValueCodec[ReclaimPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Delete" => "Delete"
-            case "Recycle" => "Recycle"
-            case "Retain" => "Retain"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given reclaimPolicyCodec: JsonValueCodec[ReclaimPolicy] = kubescala.storage.v1.EnumCodec.withUnknownCase(
+      ReclaimPolicy.values,
+      ReclaimPolicy.`unknown_default_open_api`,
+      "Delete",
+      "Recycle",
+      "Retain",
+      "unknown_default_open_api",
+    )
   enum VolumeBindingMode:
     case `Immediate`
     case `WaitForFirstConsumer`
+    case `unknown_default_open_api`
 
   object VolumeBindingMode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given volumeBindingModeCodec: JsonValueCodec[VolumeBindingMode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Immediate" => "Immediate"
-            case "WaitForFirstConsumer" => "WaitForFirstConsumer"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end StorageClassEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given volumeBindingModeCodec: JsonValueCodec[VolumeBindingMode] = kubescala.storage.v1.EnumCodec.withUnknownCase(
+      VolumeBindingMode.values,
+      VolumeBindingMode.`unknown_default_open_api`,
+      "Immediate",
+      "WaitForFirstConsumer",
+      "unknown_default_open_api",
+    )
+end StorageClass

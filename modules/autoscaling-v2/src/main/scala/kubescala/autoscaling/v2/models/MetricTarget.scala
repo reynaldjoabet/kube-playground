@@ -22,8 +22,8 @@ case class MetricTarget(
   /* averageUtilization is the target value of the average of the resource metric across all relevant pods, represented as a percentage of the requested value of the resource for the pods. Currently only valid for Resource metric source type */
   @named("averageUtilization") averageUtilization: Option[Int] = scala.None,
   /* averageValue is the target value of the average of the metric across all relevant pods (as a quantity) */
-  @named("averageValue") averageValue: Option[Quantity] = scala.None,
+  @named("averageValue") averageValue: Option[String | Double] = scala.None,
   /* value is the target value of the metric (as a quantity). */
-  @named("value") value: Option[Quantity] = scala.None
+  @named("value") value: Option[String | Double] = scala.None
 )
 

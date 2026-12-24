@@ -20,24 +20,23 @@ case class DeploymentStrategy(
   /* Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate. */
   @named("rollingUpdate") rollingUpdate: Option[RollingUpdateDeployment] = scala.None,
   /* Type of deployment. Can be \"Recreate\" or \"RollingUpdate\". Default is RollingUpdate.  Possible enum values:  - `\"Recreate\"` Kill all existing pods before creating new ones.  - `\"RollingUpdate\"` Replace the old ReplicaSets by new one using rolling update i.e gradually scale down the old ReplicaSets and scale up the new one. */
-  @named("type") `type`: Option[DeploymentStrategyEnums.Type] = scala.None
+  @named("type") `type`: Option[DeploymentStrategy.Type] = scala.None
 )
 
-object DeploymentStrategyEnums:
+object DeploymentStrategy:
   enum Type:
     case `Recreate`
     case `RollingUpdate`
+    case `unknown_default_open_api`
 
   object Type:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given typeCodec: JsonValueCodec[Type] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Recreate" => "Recreate"
-            case "RollingUpdate" => "RollingUpdate"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end DeploymentStrategyEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given typeCodec: JsonValueCodec[Type] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Type.values,
+      Type.`unknown_default_open_api`,
+      "Recreate",
+      "RollingUpdate",
+      "unknown_default_open_api",
+    )
+end DeploymentStrategy

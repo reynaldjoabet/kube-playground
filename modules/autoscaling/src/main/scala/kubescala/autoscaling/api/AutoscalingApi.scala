@@ -13,13 +13,10 @@ package kubescala.autoscaling.api
 
 import kubescala.autoscaling.models.APIGroup
 import kubescala.autoscaling.JsonSupport.{*, given}
-import kubescala.autoscaling.FormSerializable
-import kubescala.autoscaling.FormStyleFormat
-import kubescala.autoscaling.HeaderSerializable
+import kubescala.autoscaling.ParamEncoding
+import kubescala.autoscaling.ParamSerializer
 import kubescala.autoscaling.ApiKeyLocation
-import kubescala.autoscaling.PathStyleFormat
-import kubescala.autoscaling.PathSerializable
-import kubescala.autoscaling.CookieSerializable
+import kubescala.autoscaling.ParamStyle
 import kubescala.autoscaling.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class AutoscalingApi[Auth <: kubescala.autoscaling.Authorization] private (
    */
   def getAutoscalingAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/autoscaling/"
+      ParamEncoding.url(baseUrl, "apis", "autoscaling", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end AutoscalingApi

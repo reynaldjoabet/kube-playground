@@ -18,7 +18,7 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class HTTPGetAction(
   /* Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. */
-  @named("port") port: IntOrString,
+  @named("port") port: Int | String,
   /* Host name to connect to, defaults to the pod IP. You probably want to set \"Host\" in httpHeaders instead. */
   @named("host") host: Option[String] = scala.None,
   /* Custom headers to set in the request. HTTP allows repeated headers. */
@@ -26,42 +26,40 @@ case class HTTPGetAction(
   /* Path to access on the HTTP server. */
   @named("path") path: Option[String] = scala.None,
   /* Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.  Possible enum values:  - `\"HTTP1\"` uses HTTP/1.1 (the existing default).  - `\"HTTP2\"` uses HTTP/2. Currently, only cleartext with prior knowledge (h2c) is supported, and must be used with scheme HTTP. */
-  @named("protocol") protocol: Option[HTTPGetActionEnums.Protocol] = scala.None,
+  @named("protocol") protocol: Option[HTTPGetAction.Protocol] = scala.None,
   /* Scheme to use for connecting to the host. Defaults to HTTP.  Possible enum values:  - `\"HTTP\"` means that the scheme used will be http://  - `\"HTTPS\"` means that the scheme used will be https:// */
-  @named("scheme") scheme: Option[HTTPGetActionEnums.Scheme] = scala.None
+  @named("scheme") scheme: Option[HTTPGetAction.Scheme] = scala.None
 )
 
-object HTTPGetActionEnums:
+object HTTPGetAction:
   enum Protocol:
     case `HTTP1`
     case `HTTP2`
+    case `unknown_default_open_api`
 
   object Protocol:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given protocolCodec: JsonValueCodec[Protocol] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "HTTP1" => "HTTP1"
-            case "HTTP2" => "HTTP2"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given protocolCodec: JsonValueCodec[Protocol] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Protocol.values,
+      Protocol.`unknown_default_open_api`,
+      "HTTP1",
+      "HTTP2",
+      "unknown_default_open_api",
+    )
   enum Scheme:
     case `HTTP`
     case `HTTPS`
+    case `unknown_default_open_api`
 
   object Scheme:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given schemeCodec: JsonValueCodec[Scheme] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "HTTP" => "HTTP"
-            case "HTTPS" => "HTTPS"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end HTTPGetActionEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given schemeCodec: JsonValueCodec[Scheme] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Scheme.values,
+      Scheme.`unknown_default_open_api`,
+      "HTTP",
+      "HTTPS",
+      "unknown_default_open_api",
+    )
+end HTTPGetAction

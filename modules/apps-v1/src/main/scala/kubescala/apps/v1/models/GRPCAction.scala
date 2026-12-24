@@ -20,26 +20,25 @@ case class GRPCAction(
   /* Port number of the gRPC service. Number must be in the range 1 to 65535. */
   @named("port") port: Int,
   /* mode specifies the connection mode for the gRPC health probe. Set to \"TLS\" to use TLS without certificate verification. Set to \"Plaintext\" to use a plaintext (insecure) connection explicitly. If not specified, the probe uses a plaintext (insecure) connection.  Possible enum values:  - `\"Plaintext\"` indicates that the probe should use a plaintext (insecure) gRPC connection.  - `\"TLS\"` indicates that the probe should connect using TLS without certificate verification. */
-  @named("mode") mode: Option[GRPCActionEnums.Mode] = scala.None,
+  @named("mode") mode: Option[GRPCAction.Mode] = scala.None,
   /* Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).  If this is not specified, the default behavior is defined by gRPC. */
   @named("service") service: Option[String] = scala.None
 )
 
-object GRPCActionEnums:
+object GRPCAction:
   enum Mode:
     case `Plaintext`
     case `TLS`
+    case `unknown_default_open_api`
 
   object Mode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given modeCodec: JsonValueCodec[Mode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Plaintext" => "Plaintext"
-            case "TLS" => "TLS"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end GRPCActionEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given modeCodec: JsonValueCodec[Mode] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Mode.values,
+      Mode.`unknown_default_open_api`,
+      "Plaintext",
+      "TLS",
+      "unknown_default_open_api",
+    )
+end GRPCAction

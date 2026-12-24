@@ -22,6 +22,6 @@ case class ResourceFieldSelector(
   /* Container name: required for volumes, optional for env vars */
   @named("containerName") containerName: Option[String] = scala.None,
   /* Specifies the output format of the exposed resources, defaults to \"1\" */
-  @named("divisor") divisor: Option[Quantity] = scala.None
+  @named("divisor") divisor: Option[String | Double] = scala.None
 )
 

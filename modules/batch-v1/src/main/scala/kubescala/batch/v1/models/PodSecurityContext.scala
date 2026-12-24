@@ -22,7 +22,7 @@ case class PodSecurityContext(
   /* A special supplemental group that applies to all containers in a pod. Some volume types allow the Kubelet to change the ownership of that volume to be owned by the pod:  1. The owning GID will be the FSGroup 2. The setgid bit is set (new files created in the volume will be owned by FSGroup) 3. The permission bits are OR'd with rw-rw----  If unset, the Kubelet will not modify the ownership and permissions of any volume. Note that this field cannot be set when spec.os.name is windows. */
   @named("fsGroup") fsGroup: Option[Long] = scala.None,
   /* fsGroupChangePolicy defines behavior of changing ownership and permission of the volume before being exposed inside Pod. This field will only apply to volume types which support fsGroup based ownership(and permissions). It will have no effect on ephemeral volume types such as: secret, configmaps and emptydir. Valid values are \"OnRootMismatch\" and \"Always\". If not specified, \"Always\" is used. Note that this field cannot be set when spec.os.name is windows.  Possible enum values:  - `\"Always\"` indicates that volume's ownership and permissions should always be changed whenever volume is mounted inside a Pod. This the default behavior.  - `\"OnRootMismatch\"` indicates that volume's ownership and permissions will be changed only when permission and ownership of root directory does not match with expected permissions on the volume. This can help shorten the time it takes to change ownership and permissions of a volume. */
-  @named("fsGroupChangePolicy") fsGroupChangePolicy: Option[PodSecurityContextEnums.FsGroupChangePolicy] = scala.None,
+  @named("fsGroupChangePolicy") fsGroupChangePolicy: Option[PodSecurityContext.FsGroupChangePolicy] = scala.None,
   /* The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows. */
   @named("runAsGroup") runAsGroup: Option[Long] = scala.None,
   /* Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. */
@@ -38,44 +38,42 @@ case class PodSecurityContext(
   /* A list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified).  If the SupplementalGroupsPolicy feature is enabled, the supplementalGroupsPolicy field determines whether these are in addition to or instead of any group memberships defined in the container image. If unspecified, no additional groups are added, though group memberships defined in the container image may still be used, depending on the supplementalGroupsPolicy field. Note that this field cannot be set when spec.os.name is windows. */
   @named("supplementalGroups") supplementalGroups: Option[Seq[Long]] = scala.None,
   /* Defines how supplemental groups of the first container processes are calculated. Valid values are \"Merge\" and \"Strict\". If not specified, \"Merge\" is used. (Alpha) Using the field requires the SupplementalGroupsPolicy feature gate to be enabled and the container runtime must implement support for this feature. Note that this field cannot be set when spec.os.name is windows.  Possible enum values:  - `\"Merge\"` means that the container's provided SupplementalGroups and FsGroup (specified in SecurityContext) will be merged with the primary user's groups as defined in the container image (in /etc/group).  - `\"Strict\"` means that the container's provided SupplementalGroups and FsGroup (specified in SecurityContext) will be used instead of any groups defined in the container image. */
-  @named("supplementalGroupsPolicy") supplementalGroupsPolicy: Option[PodSecurityContextEnums.SupplementalGroupsPolicy] = scala.None,
+  @named("supplementalGroupsPolicy") supplementalGroupsPolicy: Option[PodSecurityContext.SupplementalGroupsPolicy] = scala.None,
   /* Sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported sysctls (by the container runtime) might fail to launch. Note that this field cannot be set when spec.os.name is windows. */
   @named("sysctls") sysctls: Option[Seq[Sysctl]] = scala.None,
   /* The Windows specific settings applied to all containers. If unspecified, the options within a container's SecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux. */
   @named("windowsOptions") windowsOptions: Option[WindowsSecurityContextOptions] = scala.None
 )
 
-object PodSecurityContextEnums:
+object PodSecurityContext:
   enum FsGroupChangePolicy:
     case `Always`
     case `OnRootMismatch`
+    case `unknown_default_open_api`
 
   object FsGroupChangePolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given fsGroupChangePolicyCodec: JsonValueCodec[FsGroupChangePolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Always" => "Always"
-            case "OnRootMismatch" => "OnRootMismatch"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given fsGroupChangePolicyCodec: JsonValueCodec[FsGroupChangePolicy] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      FsGroupChangePolicy.values,
+      FsGroupChangePolicy.`unknown_default_open_api`,
+      "Always",
+      "OnRootMismatch",
+      "unknown_default_open_api",
+    )
   enum SupplementalGroupsPolicy:
     case `Merge`
     case `Strict`
+    case `unknown_default_open_api`
 
   object SupplementalGroupsPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given supplementalGroupsPolicyCodec: JsonValueCodec[SupplementalGroupsPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Merge" => "Merge"
-            case "Strict" => "Strict"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PodSecurityContextEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given supplementalGroupsPolicyCodec: JsonValueCodec[SupplementalGroupsPolicy] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      SupplementalGroupsPolicy.values,
+      SupplementalGroupsPolicy.`unknown_default_open_api`,
+      "Merge",
+      "Strict",
+      "unknown_default_open_api",
+    )
+end PodSecurityContext

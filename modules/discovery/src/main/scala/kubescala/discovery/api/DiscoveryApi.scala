@@ -13,13 +13,10 @@ package kubescala.discovery.api
 
 import kubescala.discovery.models.APIGroup
 import kubescala.discovery.JsonSupport.{*, given}
-import kubescala.discovery.FormSerializable
-import kubescala.discovery.FormStyleFormat
-import kubescala.discovery.HeaderSerializable
+import kubescala.discovery.ParamEncoding
+import kubescala.discovery.ParamSerializer
 import kubescala.discovery.ApiKeyLocation
-import kubescala.discovery.PathStyleFormat
-import kubescala.discovery.PathSerializable
-import kubescala.discovery.CookieSerializable
+import kubescala.discovery.ParamStyle
 import kubescala.discovery.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class DiscoveryApi[Auth <: kubescala.discovery.Authorization] private (base
    */
   def getDiscoveryAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/discovery.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "discovery.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end DiscoveryApi

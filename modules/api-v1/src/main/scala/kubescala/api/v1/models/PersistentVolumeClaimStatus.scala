@@ -18,13 +18,13 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class PersistentVolumeClaimStatus(
   /* accessModes contains the actual access modes the volume backing the PVC has. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1 */
-  @named("accessModes") accessModes: Option[Seq[PersistentVolumeClaimStatusEnums.AccessModes]] = scala.None,
+  @named("accessModes") accessModes: Option[Seq[PersistentVolumeClaimStatus.AccessModes]] = scala.None,
   /* allocatedResourceStatuses stores status of resource being resized for the given PVC. Key names follow standard Kubernetes label syntax. Valid values are either:  * Un-prefixed keys:   - storage - the capacity of the volume.  * Custom resources must use implementation-defined prefixed names such as \"example.com/my-custom-resource\" Apart from above values - keys that are unprefixed or have kubernetes.io prefix are considered reserved and hence may not be used.  ClaimResourceStatus can be in any of following states:  - ControllerResizeInProgress:   State set when resize controller starts resizing the volume in control-plane.  - ControllerResizeFailed:   State set when resize has failed in resize controller with a terminal error.  - NodeResizePending:   State set when resize controller has finished resizing the volume but further resizing of   volume is needed on the node.  - NodeResizeInProgress:   State set when kubelet starts resizing the volume.  - NodeResizeFailed:   State set when resizing has failed in kubelet with a terminal error. Transient errors don't set   NodeResizeFailed. For example: if expanding a PVC for more capacity - this field can be one of the following states:  - pvc.status.allocatedResourceStatus['storage'] = \"ControllerResizeInProgress\"      - pvc.status.allocatedResourceStatus['storage'] = \"ControllerResizeFailed\"      - pvc.status.allocatedResourceStatus['storage'] = \"NodeResizePending\"      - pvc.status.allocatedResourceStatus['storage'] = \"NodeResizeInProgress\"      - pvc.status.allocatedResourceStatus['storage'] = \"NodeResizeFailed\" When this field is not set, it means that no resize operation is in progress for the given PVC.  A controller that receives PVC update with previously unknown resourceName or ClaimResourceStatus should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC. */
-  @named("allocatedResourceStatuses") allocatedResourceStatuses: Option[PersistentVolumeClaimStatusEnums.Map[String, String]] = scala.None,
+  @named("allocatedResourceStatuses") allocatedResourceStatuses: Option[Map[String, PersistentVolumeClaimStatus.AllocatedResourceStatuses]] = scala.None,
   /* allocatedResources tracks the resources allocated to a PVC including its capacity. Key names follow standard Kubernetes label syntax. Valid values are either:  * Un-prefixed keys:   - storage - the capacity of the volume.  * Custom resources must use implementation-defined prefixed names such as \"example.com/my-custom-resource\" Apart from above values - keys that are unprefixed or have kubernetes.io prefix are considered reserved and hence may not be used.  Capacity reported here may be larger than the actual capacity when a volume expansion operation is requested. For storage quota, the larger value from allocatedResources and PVC.spec.resources is used. If allocatedResources is not set, PVC.spec.resources alone is used for quota calculation. If a volume expansion capacity request is lowered, allocatedResources is only lowered if there are no expansion operations in progress and if the actual volume capacity is equal or lower than the requested capacity.  A controller that receives PVC update with previously unknown resourceName should ignore the update for the purpose it was designed. For example - a controller that only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid resources associated with PVC. */
-  @named("allocatedResources") allocatedResources: Option[Map[String, Quantity]] = scala.None,
+  @named("allocatedResources") allocatedResources: Option[Map[String, String | Double]] = scala.None,
   /* capacity represents the actual resources of the underlying volume. */
-  @named("capacity") capacity: Option[Map[String, Quantity]] = scala.None,
+  @named("capacity") capacity: Option[Map[String, String | Double]] = scala.None,
   /* conditions is the current Condition of persistent volume claim. If underlying persistent volume is being resized then the Condition will be set to 'Resizing'. */
   @named("conditions") conditions: Option[Seq[PersistentVolumeClaimCondition]] = scala.None,
   /* currentVolumeAttributesClassName is the current name of the VolumeAttributesClass the PVC is using. When unset, there is no VolumeAttributeClass applied to this PersistentVolumeClaim */
@@ -34,40 +34,65 @@ case class PersistentVolumeClaimStatus(
   /* ModifyVolumeStatus represents the status object of ControllerModifyVolume operation. When this is unset, there is no ModifyVolume operation being attempted. */
   @named("modifyVolumeStatus") modifyVolumeStatus: Option[ModifyVolumeStatus] = scala.None,
   /* phase represents the current phase of PersistentVolumeClaim.  Possible enum values:  - `\"Bound\"` used for PersistentVolumeClaims that are bound  - `\"Lost\"` used for PersistentVolumeClaims that lost their underlying PersistentVolume. The claim was bound to a PersistentVolume and this volume does not exist any longer and all data on it was lost.  - `\"Pending\"` used for PersistentVolumeClaims that are not yet bound */
-  @named("phase") phase: Option[PersistentVolumeClaimStatusEnums.Phase] = scala.None
+  @named("phase") phase: Option[PersistentVolumeClaimStatus.Phase] = scala.None
 )
 
-object PersistentVolumeClaimStatusEnums:
+object PersistentVolumeClaimStatus:
   enum AccessModes:
     case `ReadOnlyMany`
     case `ReadWriteMany`
     case `ReadWriteOnce`
     case `ReadWriteOncePod`
+    case `unknown_default_open_api`
 
   object AccessModes:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-  enum Map[String, String]:
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given accessModesCodec: JsonValueCodec[AccessModes] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      AccessModes.values,
+      AccessModes.`unknown_default_open_api`,
+      "ReadOnlyMany",
+      "ReadWriteMany",
+      "ReadWriteOnce",
+      "ReadWriteOncePod",
+      "unknown_default_open_api",
+    )
+  enum AllocatedResourceStatuses:
+    case `ControllerResizeInProgress`
+    case `ControllerResizeInfeasible`
+    case `NodeResizeInProgress`
+    case `NodeResizeInfeasible`
+    case `NodeResizePending`
+    case `unknown_default_open_api`
 
-  object Map[String, String]:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
+  object AllocatedResourceStatuses:
     import com.github.plokhotnyuk.jsoniter_scala.core.*
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given allocatedResourceStatusesCodec: JsonValueCodec[AllocatedResourceStatuses] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      AllocatedResourceStatuses.values,
+      AllocatedResourceStatuses.`unknown_default_open_api`,
+      "ControllerResizeInProgress",
+      "ControllerResizeInfeasible",
+      "NodeResizeInProgress",
+      "NodeResizeInfeasible",
+      "NodeResizePending",
+      "unknown_default_open_api",
+    )
   enum Phase:
     case `Bound`
     case `Lost`
     case `Pending`
+    case `unknown_default_open_api`
 
   object Phase:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given phaseCodec: JsonValueCodec[Phase] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Bound" => "Bound"
-            case "Lost" => "Lost"
-            case "Pending" => "Pending"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end PersistentVolumeClaimStatusEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given phaseCodec: JsonValueCodec[Phase] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Phase.values,
+      Phase.`unknown_default_open_api`,
+      "Bound",
+      "Lost",
+      "Pending",
+      "unknown_default_open_api",
+    )
+end PersistentVolumeClaimStatus

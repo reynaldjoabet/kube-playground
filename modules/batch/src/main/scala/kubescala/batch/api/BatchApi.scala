@@ -13,13 +13,10 @@ package kubescala.batch.api
 
 import kubescala.batch.models.APIGroup
 import kubescala.batch.JsonSupport.{*, given}
-import kubescala.batch.FormSerializable
-import kubescala.batch.FormStyleFormat
-import kubescala.batch.HeaderSerializable
+import kubescala.batch.ParamEncoding
+import kubescala.batch.ParamSerializer
 import kubescala.batch.ApiKeyLocation
-import kubescala.batch.PathStyleFormat
-import kubescala.batch.PathSerializable
-import kubescala.batch.CookieSerializable
+import kubescala.batch.ParamStyle
 import kubescala.batch.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class BatchApi[Auth <: kubescala.batch.Authorization] private (baseUrl: Str
    */
   def getBatchAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/batch/"
+      ParamEncoding.url(baseUrl, "apis", "batch", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end BatchApi

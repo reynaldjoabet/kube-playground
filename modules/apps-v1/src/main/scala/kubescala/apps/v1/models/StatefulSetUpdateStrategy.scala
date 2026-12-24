@@ -20,26 +20,25 @@ case class StatefulSetUpdateStrategy(
   /* RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType. */
   @named("rollingUpdate") rollingUpdate: Option[RollingUpdateStatefulSetStrategy] = scala.None,
   /* Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.  Possible enum values:  - `\"OnDelete\"` disables ordered rolling restarts. Version tracking is done on a best-effort basis - the controller will try to eventually converge StatefulSet's currentRevision with updateRevision. Pods are recreated from the StatefulSetSpec when they are manually deleted. When a scale operation is performed with this strategy, new Pods will be created from the specification version indicated by the StatefulSet's updateRevision.  - `\"Recreate\"` indicates that all existing pods will be deleted and fully terminated before any new-revision pods are created. This ensures that old and new revision Pods never run at the same time. This is an alpha type and requires enabling StatefulSetRecreateStrategy feature gate. Switching to the Recreate strategy is allowed when the feature gate is enabled, and switching away from it to a different update strategy is also allowed. +featureGate=StatefulSetRecreateStrategy  - `\"RollingUpdate\"` indicates that update will be applied to all Pods in the StatefulSet with respect to the StatefulSet ordering constraints. When a scale operation is performed with this strategy, new Pods will be created from the specification version indicated by the StatefulSet's updateRevision. */
-  @named("type") `type`: Option[StatefulSetUpdateStrategyEnums.Type] = scala.None
+  @named("type") `type`: Option[StatefulSetUpdateStrategy.Type] = scala.None
 )
 
-object StatefulSetUpdateStrategyEnums:
+object StatefulSetUpdateStrategy:
   enum Type:
     case `OnDelete`
     case `Recreate`
     case `RollingUpdate`
+    case `unknown_default_open_api`
 
   object Type:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given typeCodec: JsonValueCodec[Type] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "OnDelete" => "OnDelete"
-            case "Recreate" => "Recreate"
-            case "RollingUpdate" => "RollingUpdate"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end StatefulSetUpdateStrategyEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given typeCodec: JsonValueCodec[Type] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Type.values,
+      Type.`unknown_default_open_api`,
+      "OnDelete",
+      "Recreate",
+      "RollingUpdate",
+      "unknown_default_open_api",
+    )
+end StatefulSetUpdateStrategy

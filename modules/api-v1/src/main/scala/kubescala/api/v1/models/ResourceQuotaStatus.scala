@@ -18,8 +18,8 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class ResourceQuotaStatus(
   /* Hard is the set of enforced hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/ */
-  @named("hard") hard: Option[Map[String, Quantity]] = scala.None,
+  @named("hard") hard: Option[Map[String, String | Double]] = scala.None,
   /* Used is the current observed total usage of the resource in the namespace. */
-  @named("used") used: Option[Map[String, Quantity]] = scala.None
+  @named("used") used: Option[Map[String, String | Double]] = scala.None
 )
 

@@ -21,13 +21,10 @@ import kubescala.apiserver.v1.models.Status
 import kubescala.apiserver.v1.models.WatchEvent
 import com.github.plokhotnyuk.jsoniter_scala.circe.JsoniterScalaCodec.*
 import kubescala.apiserver.v1.JsonSupport.{*, given}
-import kubescala.apiserver.v1.FormSerializable
-import kubescala.apiserver.v1.FormStyleFormat
-import kubescala.apiserver.v1.HeaderSerializable
+import kubescala.apiserver.v1.ParamEncoding
+import kubescala.apiserver.v1.ParamSerializer
 import kubescala.apiserver.v1.ApiKeyLocation
-import kubescala.apiserver.v1.PathStyleFormat
-import kubescala.apiserver.v1.PathSerializable
-import kubescala.apiserver.v1.CookieSerializable
+import kubescala.apiserver.v1.ParamStyle
 import kubescala.apiserver.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -74,11 +71,11 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def createFlowcontrolApiserverV1FlowSchema(flowSchema: FlowSchema, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -103,11 +100,11 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def createFlowcontrolApiserverV1PriorityLevelConfiguration(priorityLevelConfiguration: PriorityLevelConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -141,27 +138,26 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def deleteFlowcontrolApiserverV1CollectionFlowSchema(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -190,27 +186,26 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def deleteFlowcontrolApiserverV1CollectionPriorityLevelConfiguration(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -231,20 +226,19 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param deleteOptions 
    */
   def deleteFlowcontrolApiserverV1FlowSchema(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -265,20 +259,19 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param deleteOptions 
    */
   def deleteFlowcontrolApiserverV1PriorityLevelConfiguration(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -290,11 +283,10 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def getFlowcontrolApiserverV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/"
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
   /**
@@ -319,23 +311,22 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def listFlowcontrolApiserverV1FlowSchema(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchemaList]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[FlowSchemaList])
 
   /**
@@ -360,23 +351,22 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def listFlowcontrolApiserverV1PriorityLevelConfiguration(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfigurationList]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PriorityLevelConfigurationList])
 
   /**
@@ -396,14 +386,14 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchFlowcontrolApiserverV1FlowSchema(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -428,14 +418,14 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchFlowcontrolApiserverV1FlowSchemaStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -460,14 +450,14 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchFlowcontrolApiserverV1PriorityLevelConfiguration(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -492,14 +482,14 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchFlowcontrolApiserverV1PriorityLevelConfigurationStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -518,14 +508,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readFlowcontrolApiserverV1FlowSchema(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[FlowSchema])
 
   /**
@@ -539,14 +528,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readFlowcontrolApiserverV1FlowSchemaStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[FlowSchema])
 
   /**
@@ -560,14 +548,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readFlowcontrolApiserverV1PriorityLevelConfiguration(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PriorityLevelConfiguration])
 
   /**
@@ -581,14 +568,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readFlowcontrolApiserverV1PriorityLevelConfigurationStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[PriorityLevelConfiguration])
 
   /**
@@ -607,13 +593,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceFlowcontrolApiserverV1FlowSchema(name: String, flowSchema: FlowSchema, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -637,13 +623,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceFlowcontrolApiserverV1FlowSchemaStatus(name: String, flowSchema: FlowSchema, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], FlowSchema]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "flowschemas", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -667,13 +653,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceFlowcontrolApiserverV1PriorityLevelConfiguration(name: String, priorityLevelConfiguration: PriorityLevelConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -697,13 +683,13 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceFlowcontrolApiserverV1PriorityLevelConfigurationStatus(name: String, priorityLevelConfiguration: PriorityLevelConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], PriorityLevelConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "prioritylevelconfigurations", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -733,25 +719,24 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchFlowcontrolApiserverV1FlowSchema(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "watch", "flowschemas", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -776,23 +761,22 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def watchFlowcontrolApiserverV1FlowSchemaList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "watch", "flowschemas")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -817,25 +801,24 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchFlowcontrolApiserverV1PriorityLevelConfiguration(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/watch/prioritylevelconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "watch", "prioritylevelconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -860,23 +843,22 @@ case class FlowcontrolApiserverV1Api[Auth <: kubescala.apiserver.v1.Authorizatio
    */
   def watchFlowcontrolApiserverV1PriorityLevelConfigurationList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/flowcontrol.apiserver.k8s.io/v1/watch/prioritylevelconfigurations"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "flowcontrol.apiserver.k8s.io", "v1", "watch", "prioritylevelconfigurations")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
 end FlowcontrolApiserverV1Api

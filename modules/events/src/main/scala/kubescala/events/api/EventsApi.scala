@@ -13,13 +13,10 @@ package kubescala.events.api
 
 import kubescala.events.models.APIGroup
 import kubescala.events.JsonSupport.{*, given}
-import kubescala.events.FormSerializable
-import kubescala.events.FormStyleFormat
-import kubescala.events.HeaderSerializable
+import kubescala.events.ParamEncoding
+import kubescala.events.ParamSerializer
 import kubescala.events.ApiKeyLocation
-import kubescala.events.PathStyleFormat
-import kubescala.events.PathSerializable
-import kubescala.events.CookieSerializable
+import kubescala.events.ParamStyle
 import kubescala.events.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class EventsApi[Auth <: kubescala.events.Authorization] private (baseUrl: S
    */
   def getEventsAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/events.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end EventsApi

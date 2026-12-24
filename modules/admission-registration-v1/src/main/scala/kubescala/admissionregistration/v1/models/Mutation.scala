@@ -18,28 +18,27 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class Mutation(
   /* patchType indicates the patch strategy used. Allowed values are \"ApplyConfiguration\" and \"JSONPatch\". Required.   Possible enum values:  - `\"ApplyConfiguration\"` ApplyConfiguration indicates that the mutation is using apply configuration to mutate the object.  - `\"JSONPatch\"` JSONPatch indicates that the object is mutated through JSON Patch. */
-  @named("patchType") patchType: MutationEnums.PatchType,
+  @named("patchType") patchType: Mutation.PatchType,
   /* applyConfiguration defines the desired configuration values of an object. The configuration is applied to the admission object using [structured merge diff](https://github.com/kubernetes-sigs/structured-merge-diff). A CEL expression is used to create apply configuration. */
   @named("applyConfiguration") applyConfiguration: Option[ApplyConfiguration] = scala.None,
   /* jsonPatch defines a [JSON patch](https://jsonpatch.com/) operation to perform a mutation to the object. A CEL expression is used to create the JSON patch. */
   @named("jsonPatch") jsonPatch: Option[JSONPatch] = scala.None
 )
 
-object MutationEnums:
+object Mutation:
   enum PatchType:
     case `ApplyConfiguration`
     case `JSONPatch`
+    case `unknown_default_open_api`
 
   object PatchType:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given patchTypeCodec: JsonValueCodec[PatchType] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "ApplyConfiguration" => "ApplyConfiguration"
-            case "JSONPatch" => "JSONPatch"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end MutationEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given patchTypeCodec: JsonValueCodec[PatchType] = kubescala.admissionregistration.v1.EnumCodec.withUnknownCase(
+      PatchType.values,
+      PatchType.`unknown_default_open_api`,
+      "ApplyConfiguration",
+      "JSONPatch",
+      "unknown_default_open_api",
+    )
+end Mutation

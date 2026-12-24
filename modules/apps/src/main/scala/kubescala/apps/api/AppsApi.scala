@@ -13,13 +13,10 @@ package kubescala.apps.api
 
 import kubescala.apps.models.APIGroup
 import kubescala.apps.JsonSupport.{*, given}
-import kubescala.apps.FormSerializable
-import kubescala.apps.FormStyleFormat
-import kubescala.apps.HeaderSerializable
+import kubescala.apps.ParamEncoding
+import kubescala.apps.ParamSerializer
 import kubescala.apps.ApiKeyLocation
-import kubescala.apps.PathStyleFormat
-import kubescala.apps.PathSerializable
-import kubescala.apps.CookieSerializable
+import kubescala.apps.ParamStyle
 import kubescala.apps.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class AppsApi[Auth <: kubescala.apps.Authorization] private (baseUrl: Strin
    */
   def getAppsAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/apps/"
+      ParamEncoding.url(baseUrl, "apis", "apps", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end AppsApi

@@ -24,26 +24,25 @@ case class EndpointPort(
   /* port represents the port number of the endpoint. If the EndpointSlice is derived from a Kubernetes service, this must be set to the service's target port. EndpointSlices used for other purposes may have a nil port. */
   @named("port") port: Option[Int] = scala.None,
   /* protocol represents the IP protocol for this port. Must be UDP, TCP, or SCTP. Default is TCP.  Possible enum values:  - `\"SCTP\"` is the SCTP protocol.  - `\"TCP\"` is the TCP protocol.  - `\"UDP\"` is the UDP protocol. */
-  @named("protocol") protocol: Option[EndpointPortEnums.Protocol] = scala.None
+  @named("protocol") protocol: Option[EndpointPort.Protocol] = scala.None
 )
 
-object EndpointPortEnums:
+object EndpointPort:
   enum Protocol:
     case `SCTP`
     case `TCP`
     case `UDP`
+    case `unknown_default_open_api`
 
   object Protocol:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given protocolCodec: JsonValueCodec[Protocol] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "SCTP" => "SCTP"
-            case "TCP" => "TCP"
-            case "UDP" => "UDP"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end EndpointPortEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given protocolCodec: JsonValueCodec[Protocol] = kubescala.discovery.v1.EnumCodec.withUnknownCase(
+      Protocol.values,
+      Protocol.`unknown_default_open_api`,
+      "SCTP",
+      "TCP",
+      "UDP",
+      "unknown_default_open_api",
+    )
+end EndpointPort

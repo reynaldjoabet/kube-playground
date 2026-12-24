@@ -22,50 +22,48 @@ case class AzureDiskVolumeSource(
   /* diskURI is the URI of data disk in the blob storage */
   @named("diskURI") diskURI: String,
   /* cachingMode is the Host Caching mode: None, Read Only, Read Write.  Possible enum values:  - `\"None\"`  - `\"ReadOnly\"`  - `\"ReadWrite\"` */
-  @named("cachingMode") cachingMode: Option[AzureDiskVolumeSourceEnums.CachingMode] = scala.None,
+  @named("cachingMode") cachingMode: Option[AzureDiskVolumeSource.CachingMode] = scala.None,
   /* fsType is Filesystem type to mount. Must be a filesystem type supported by the host operating system. Ex. \"ext4\", \"xfs\", \"ntfs\". Implicitly inferred to be \"ext4\" if unspecified. */
   @named("fsType") fsType: Option[String] = scala.None,
   /* kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared  Possible enum values:  - `\"Dedicated\"`  - `\"Managed\"`  - `\"Shared\"` */
-  @named("kind") kind: Option[AzureDiskVolumeSourceEnums.Kind] = scala.None,
+  @named("kind") kind: Option[AzureDiskVolumeSource.Kind] = scala.None,
   /* readOnly Defaults to false (read/write). ReadOnly here will force the ReadOnly setting in VolumeMounts. */
   @named("readOnly") readOnly: Option[Boolean] = scala.None
 )
 
-object AzureDiskVolumeSourceEnums:
+object AzureDiskVolumeSource:
   enum CachingMode:
     case `None`
     case `ReadOnly`
     case `ReadWrite`
+    case `unknown_default_open_api`
 
   object CachingMode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given cachingModeCodec: JsonValueCodec[CachingMode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "None" => "None"
-            case "ReadOnly" => "ReadOnly"
-            case "ReadWrite" => "ReadWrite"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given cachingModeCodec: JsonValueCodec[CachingMode] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      CachingMode.values,
+      CachingMode.`unknown_default_open_api`,
+      "None",
+      "ReadOnly",
+      "ReadWrite",
+      "unknown_default_open_api",
+    )
   enum Kind:
     case `Dedicated`
     case `Managed`
     case `Shared`
+    case `unknown_default_open_api`
 
   object Kind:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given kindCodec: JsonValueCodec[Kind] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Dedicated" => "Dedicated"
-            case "Managed" => "Managed"
-            case "Shared" => "Shared"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end AzureDiskVolumeSourceEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given kindCodec: JsonValueCodec[Kind] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      Kind.values,
+      Kind.`unknown_default_open_api`,
+      "Dedicated",
+      "Managed",
+      "Shared",
+      "unknown_default_open_api",
+    )
+end AzureDiskVolumeSource

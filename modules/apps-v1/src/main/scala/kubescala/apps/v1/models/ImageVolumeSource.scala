@@ -18,28 +18,27 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class ImageVolumeSource(
   /* Policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.  Possible enum values:  - `\"Always\"` means that kubelet always attempts to pull the latest image. Container will fail If the pull fails.  - `\"IfNotPresent\"` means that kubelet pulls if the image isn't present on disk. Container will fail if the image isn't present and the pull fails.  - `\"Never\"` means that kubelet never pulls an image, but only uses a local image. Container will fail if the image isn't present */
-  @named("pullPolicy") pullPolicy: Option[ImageVolumeSourceEnums.PullPolicy] = scala.None,
+  @named("pullPolicy") pullPolicy: Option[ImageVolumeSource.PullPolicy] = scala.None,
   /* Required: Image or artifact reference to be used. Behaves in the same way as pod.spec.containers[*].image. Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets. */
   @named("reference") reference: Option[String] = scala.None
 )
 
-object ImageVolumeSourceEnums:
+object ImageVolumeSource:
   enum PullPolicy:
     case `Always`
     case `IfNotPresent`
     case `Never`
+    case `unknown_default_open_api`
 
   object PullPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given pullPolicyCodec: JsonValueCodec[PullPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Always" => "Always"
-            case "IfNotPresent" => "IfNotPresent"
-            case "Never" => "Never"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ImageVolumeSourceEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given pullPolicyCodec: JsonValueCodec[PullPolicy] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      PullPolicy.values,
+      PullPolicy.`unknown_default_open_api`,
+      "Always",
+      "IfNotPresent",
+      "Never",
+      "unknown_default_open_api",
+    )
+end ImageVolumeSource

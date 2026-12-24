@@ -18,28 +18,27 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class ModifyVolumeStatus(
   /* status is the status of the ControllerModifyVolume operation. It can be in any of following states:  - Pending    Pending indicates that the PersistentVolumeClaim cannot be modified due to unmet requirements, such as    the specified VolumeAttributesClass not existing.  - InProgress    InProgress indicates that the volume is being modified.  - Infeasible   Infeasible indicates that the request has been rejected as invalid by the CSI driver. To    resolve the error, a valid VolumeAttributesClass needs to be specified. Note: New statuses can be added in the future. Consumers should check for unknown statuses and fail appropriately.  Possible enum values:  - `\"InProgress\"` InProgress indicates that the volume is being modified  - `\"Infeasible\"` Infeasible indicates that the request has been rejected as invalid by the CSI driver. To resolve the error, a valid VolumeAttributesClass needs to be specified  - `\"Pending\"` Pending indicates that the PersistentVolumeClaim cannot be modified due to unmet requirements, such as the specified VolumeAttributesClass not existing */
-  @named("status") status: ModifyVolumeStatusEnums.Status,
+  @named("status") status: ModifyVolumeStatus.Status,
   /* targetVolumeAttributesClassName is the name of the VolumeAttributesClass the PVC currently being reconciled */
   @named("targetVolumeAttributesClassName") targetVolumeAttributesClassName: Option[String] = scala.None
 )
 
-object ModifyVolumeStatusEnums:
+object ModifyVolumeStatus:
   enum Status:
     case `InProgress`
     case `Infeasible`
     case `Pending`
+    case `unknown_default_open_api`
 
   object Status:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given statusCodec: JsonValueCodec[Status] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "InProgress" => "InProgress"
-            case "Infeasible" => "Infeasible"
-            case "Pending" => "Pending"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ModifyVolumeStatusEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given statusCodec: JsonValueCodec[Status] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Status.values,
+      Status.`unknown_default_open_api`,
+      "InProgress",
+      "Infeasible",
+      "Pending",
+      "unknown_default_open_api",
+    )
+end ModifyVolumeStatus

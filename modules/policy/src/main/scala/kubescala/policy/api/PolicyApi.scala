@@ -13,13 +13,10 @@ package kubescala.policy.api
 
 import kubescala.policy.models.APIGroup
 import kubescala.policy.JsonSupport.{*, given}
-import kubescala.policy.FormSerializable
-import kubescala.policy.FormStyleFormat
-import kubescala.policy.HeaderSerializable
+import kubescala.policy.ParamEncoding
+import kubescala.policy.ParamSerializer
 import kubescala.policy.ApiKeyLocation
-import kubescala.policy.PathStyleFormat
-import kubescala.policy.PathSerializable
-import kubescala.policy.CookieSerializable
+import kubescala.policy.ParamStyle
 import kubescala.policy.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class PolicyApi[Auth <: kubescala.policy.Authorization] private (baseUrl: S
    */
   def getPolicyAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/policy/"
+      ParamEncoding.url(baseUrl, "apis", "policy", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end PolicyApi

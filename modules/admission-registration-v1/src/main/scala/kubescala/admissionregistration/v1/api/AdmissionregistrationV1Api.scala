@@ -29,13 +29,10 @@ import kubescala.admissionregistration.v1.models.ValidatingWebhookConfigurationL
 import kubescala.admissionregistration.v1.models.WatchEvent
 import com.github.plokhotnyuk.jsoniter_scala.circe.JsoniterScalaCodec.*
 import kubescala.admissionregistration.v1.JsonSupport.{*, given}
-import kubescala.admissionregistration.v1.FormSerializable
-import kubescala.admissionregistration.v1.FormStyleFormat
-import kubescala.admissionregistration.v1.HeaderSerializable
+import kubescala.admissionregistration.v1.ParamEncoding
+import kubescala.admissionregistration.v1.ParamSerializer
 import kubescala.admissionregistration.v1.ApiKeyLocation
-import kubescala.admissionregistration.v1.PathStyleFormat
-import kubescala.admissionregistration.v1.PathSerializable
-import kubescala.admissionregistration.v1.CookieSerializable
+import kubescala.admissionregistration.v1.ParamStyle
 import kubescala.admissionregistration.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -82,11 +79,11 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def createAdmissionregistrationV1MutatingAdmissionPolicy(mutatingAdmissionPolicy: MutatingAdmissionPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicy]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -111,11 +108,11 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def createAdmissionregistrationV1MutatingAdmissionPolicyBinding(mutatingAdmissionPolicyBinding: MutatingAdmissionPolicyBinding, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicyBinding]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -140,11 +137,11 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def createAdmissionregistrationV1MutatingWebhookConfiguration(mutatingWebhookConfiguration: MutatingWebhookConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingWebhookConfiguration]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -169,11 +166,11 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def createAdmissionregistrationV1ValidatingAdmissionPolicy(validatingAdmissionPolicy: ValidatingAdmissionPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -198,11 +195,11 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def createAdmissionregistrationV1ValidatingAdmissionPolicyBinding(validatingAdmissionPolicyBinding: ValidatingAdmissionPolicyBinding, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicyBinding]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -227,11 +224,11 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def createAdmissionregistrationV1ValidatingWebhookConfiguration(validatingWebhookConfiguration: ValidatingWebhookConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingWebhookConfiguration]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -265,27 +262,26 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def deleteAdmissionregistrationV1CollectionMutatingAdmissionPolicy(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -314,27 +310,26 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def deleteAdmissionregistrationV1CollectionMutatingAdmissionPolicyBinding(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -363,27 +358,26 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def deleteAdmissionregistrationV1CollectionMutatingWebhookConfiguration(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -412,27 +406,26 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def deleteAdmissionregistrationV1CollectionValidatingAdmissionPolicy(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -461,27 +454,26 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def deleteAdmissionregistrationV1CollectionValidatingAdmissionPolicyBinding(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -510,27 +502,26 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def deleteAdmissionregistrationV1CollectionValidatingWebhookConfiguration(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -551,20 +542,19 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param deleteOptions 
    */
   def deleteAdmissionregistrationV1MutatingAdmissionPolicy(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -585,20 +575,19 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param deleteOptions 
    */
   def deleteAdmissionregistrationV1MutatingAdmissionPolicyBinding(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -619,20 +608,19 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param deleteOptions 
    */
   def deleteAdmissionregistrationV1MutatingWebhookConfiguration(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -653,20 +641,19 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param deleteOptions 
    */
   def deleteAdmissionregistrationV1ValidatingAdmissionPolicy(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -687,20 +674,19 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param deleteOptions 
    */
   def deleteAdmissionregistrationV1ValidatingAdmissionPolicyBinding(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -721,20 +707,19 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param deleteOptions 
    */
   def deleteAdmissionregistrationV1ValidatingWebhookConfiguration(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -746,11 +731,10 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def getAdmissionregistrationV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/"
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
   /**
@@ -775,23 +759,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def listAdmissionregistrationV1MutatingAdmissionPolicy(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicyList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[MutatingAdmissionPolicyList])
 
   /**
@@ -816,23 +799,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def listAdmissionregistrationV1MutatingAdmissionPolicyBinding(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicyBindingList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[MutatingAdmissionPolicyBindingList])
 
   /**
@@ -857,23 +839,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def listAdmissionregistrationV1MutatingWebhookConfiguration(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingWebhookConfigurationList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[MutatingWebhookConfigurationList])
 
   /**
@@ -898,23 +879,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def listAdmissionregistrationV1ValidatingAdmissionPolicy(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicyList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingAdmissionPolicyList])
 
   /**
@@ -939,23 +919,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def listAdmissionregistrationV1ValidatingAdmissionPolicyBinding(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicyBindingList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingAdmissionPolicyBindingList])
 
   /**
@@ -980,23 +959,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def listAdmissionregistrationV1ValidatingWebhookConfiguration(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingWebhookConfigurationList]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingWebhookConfigurationList])
 
   /**
@@ -1016,14 +994,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1MutatingAdmissionPolicy(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1048,14 +1026,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1MutatingAdmissionPolicyBinding(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicyBinding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1080,14 +1058,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1MutatingWebhookConfiguration(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingWebhookConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1112,14 +1090,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1ValidatingAdmissionPolicy(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1144,14 +1122,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1ValidatingAdmissionPolicyBinding(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicyBinding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1176,14 +1154,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1ValidatingAdmissionPolicyStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1208,14 +1186,14 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchAdmissionregistrationV1ValidatingWebhookConfiguration(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingWebhookConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -1234,14 +1212,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1MutatingAdmissionPolicy(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[MutatingAdmissionPolicy])
 
   /**
@@ -1255,14 +1232,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1MutatingAdmissionPolicyBinding(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicyBinding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[MutatingAdmissionPolicyBinding])
 
   /**
@@ -1276,14 +1252,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1MutatingWebhookConfiguration(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingWebhookConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[MutatingWebhookConfiguration])
 
   /**
@@ -1297,14 +1272,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1ValidatingAdmissionPolicy(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingAdmissionPolicy])
 
   /**
@@ -1318,14 +1292,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1ValidatingAdmissionPolicyBinding(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicyBinding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingAdmissionPolicyBinding])
 
   /**
@@ -1339,14 +1312,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1ValidatingAdmissionPolicyStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingAdmissionPolicy])
 
   /**
@@ -1360,14 +1332,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readAdmissionregistrationV1ValidatingWebhookConfiguration(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingWebhookConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[ValidatingWebhookConfiguration])
 
   /**
@@ -1386,13 +1357,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1MutatingAdmissionPolicy(name: String, mutatingAdmissionPolicy: MutatingAdmissionPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1416,13 +1387,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1MutatingAdmissionPolicyBinding(name: String, mutatingAdmissionPolicyBinding: MutatingAdmissionPolicyBinding, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingAdmissionPolicyBinding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1446,13 +1417,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1MutatingWebhookConfiguration(name: String, mutatingWebhookConfiguration: MutatingWebhookConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], MutatingWebhookConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "mutatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1476,13 +1447,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1ValidatingAdmissionPolicy(name: String, validatingAdmissionPolicy: ValidatingAdmissionPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1506,13 +1477,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1ValidatingAdmissionPolicyBinding(name: String, validatingAdmissionPolicyBinding: ValidatingAdmissionPolicyBinding, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicyBinding]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1536,13 +1507,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1ValidatingAdmissionPolicyStatus(name: String, validatingAdmissionPolicy: ValidatingAdmissionPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingAdmissionPolicy]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingadmissionpolicies", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1566,13 +1537,13 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceAdmissionregistrationV1ValidatingWebhookConfiguration(name: String, validatingWebhookConfiguration: ValidatingWebhookConfiguration, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ValidatingWebhookConfiguration]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "validatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -1602,25 +1573,24 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchAdmissionregistrationV1MutatingAdmissionPolicy(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "mutatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1645,25 +1615,24 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchAdmissionregistrationV1MutatingAdmissionPolicyBinding(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "mutatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1688,23 +1657,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def watchAdmissionregistrationV1MutatingAdmissionPolicyBindingList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "mutatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1729,23 +1697,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def watchAdmissionregistrationV1MutatingAdmissionPolicyList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "mutatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1770,25 +1737,24 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchAdmissionregistrationV1MutatingWebhookConfiguration(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "mutatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1813,23 +1779,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def watchAdmissionregistrationV1MutatingWebhookConfigurationList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "mutatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1854,25 +1819,24 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchAdmissionregistrationV1ValidatingAdmissionPolicy(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicies/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "validatingadmissionpolicies", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1897,25 +1861,24 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchAdmissionregistrationV1ValidatingAdmissionPolicyBinding(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "validatingadmissionpolicybindings", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1940,23 +1903,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def watchAdmissionregistrationV1ValidatingAdmissionPolicyBindingList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "validatingadmissionpolicybindings")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1981,23 +1943,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def watchAdmissionregistrationV1ValidatingAdmissionPolicyList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicies"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "validatingadmissionpolicies")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2022,25 +1983,24 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchAdmissionregistrationV1ValidatingWebhookConfiguration(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/validatingwebhookconfigurations/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "validatingwebhookconfigurations", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -2065,23 +2025,22 @@ case class AdmissionregistrationV1Api[Auth <: kubescala.admissionregistration.v1
    */
   def watchAdmissionregistrationV1ValidatingWebhookConfigurationList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/admissionregistration.k8s.io/v1/watch/validatingwebhookconfigurations"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "v1", "watch", "validatingwebhookconfigurations")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
 end AdmissionregistrationV1Api

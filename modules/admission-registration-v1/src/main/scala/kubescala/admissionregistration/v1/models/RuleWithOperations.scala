@@ -22,40 +22,50 @@ case class RuleWithOperations(
   /* apiVersions is the API versions the resources belong to. '*' is all versions. If '*' is present, the length of the slice must be one. Required. */
   @named("apiVersions") apiVersions: Option[Seq[String]] = scala.None,
   /* operations is the operations the admission hook cares about - CREATE, UPDATE, DELETE, CONNECT or * for all of those operations and any future admission operations that are added. If '*' is present, the length of the slice must be one. Required. */
-  @named("operations") operations: Option[Seq[RuleWithOperationsEnums.Operations]] = scala.None,
+  @named("operations") operations: Option[Seq[RuleWithOperations.Operations]] = scala.None,
   /* resources is a list of resources this rule applies to.  For example: 'pods' means pods. 'pods/log' means the log subresource of pods. '*' means all resources, but not subresources. 'pods/_*' means all subresources of pods. '*_/scale' means all scale subresources. '*_/_*' means all resources and their subresources.  If wildcard is present, the validation rule will ensure resources do not overlap with each other.  Depending on the enclosing object, subresources might not be allowed. Required. */
   @named("resources") resources: Option[Seq[String]] = scala.None,
   /* scope specifies the scope of this rule. Valid values are \"Cluster\", \"Namespaced\", and \"*\" \"Cluster\" means that only cluster-scoped resources will match this rule. Namespace API objects are cluster-scoped. \"Namespaced\" means that only namespaced resources will match this rule. \"*\" means that there are no scope restrictions. Subresources match the scope of their parent resource. Default is \"*\".   Possible enum values:  - `\"*\"` means that all scopes are included.  - `\"Cluster\"` means that scope is limited to cluster-scoped objects. Namespace objects are cluster-scoped.  - `\"Namespaced\"` means that scope is limited to namespaced objects. */
-  @named("scope") scope: Option[RuleWithOperationsEnums.Scope] = scala.None
+  @named("scope") scope: Option[RuleWithOperations.Scope] = scala.None
 )
 
-object RuleWithOperationsEnums:
+object RuleWithOperations:
   enum Operations:
     case `*`
     case `CONNECT`
     case `CREATE`
     case `DELETE`
     case `UPDATE`
+    case `unknown_default_open_api`
 
   object Operations:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given operationsCodec: JsonValueCodec[Operations] = kubescala.admissionregistration.v1.EnumCodec.withUnknownCase(
+      Operations.values,
+      Operations.`unknown_default_open_api`,
+      "*",
+      "CONNECT",
+      "CREATE",
+      "DELETE",
+      "UPDATE",
+      "unknown_default_open_api",
+    )
   enum Scope:
     case `*`
     case `Cluster`
     case `Namespaced`
+    case `unknown_default_open_api`
 
   object Scope:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given scopeCodec: JsonValueCodec[Scope] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "*" => "*"
-            case "Cluster" => "Cluster"
-            case "Namespaced" => "Namespaced"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end RuleWithOperationsEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given scopeCodec: JsonValueCodec[Scope] = kubescala.admissionregistration.v1.EnumCodec.withUnknownCase(
+      Scope.values,
+      Scope.`unknown_default_open_api`,
+      "*",
+      "Cluster",
+      "Namespaced",
+      "unknown_default_open_api",
+    )
+end RuleWithOperations

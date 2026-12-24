@@ -26,28 +26,27 @@ case class ServicePort(
   /* The port on each node on which this service is exposed when type is NodePort or LoadBalancer.  Usually assigned by the system. If a value is specified, in-range, and not in use it will be used, otherwise the operation will fail.  If not specified, a port will be allocated if this Service requires one.  If this field is specified when creating a Service which does not need it, creation will fail. This field will be wiped when updating a Service to no longer need it (e.g. changing type from NodePort to ClusterIP). More info: https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport */
   @named("nodePort") nodePort: Option[Int] = scala.None,
   /* The IP protocol for this port. Supports \"TCP\", \"UDP\", and \"SCTP\". Default is TCP.  Possible enum values:  - `\"SCTP\"` is the SCTP protocol.  - `\"TCP\"` is the TCP protocol.  - `\"UDP\"` is the UDP protocol. */
-  @named("protocol") protocol: Option[ServicePortEnums.Protocol] = scala.None,
+  @named("protocol") protocol: Option[ServicePort.Protocol] = scala.None,
   /* Number or name of the port to access on the pods targeted by the service. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. If this is a string, it will be looked up as a named port in the target Pod's container ports. If this is not specified, the value of the 'port' field is used (an identity map). This field is ignored for services with clusterIP=None, and should be omitted or set equal to the 'port' field. More info: https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-service */
-  @named("targetPort") targetPort: Option[IntOrString] = scala.None
+  @named("targetPort") targetPort: Option[Int | String] = scala.None
 )
 
-object ServicePortEnums:
+object ServicePort:
   enum Protocol:
     case `SCTP`
     case `TCP`
     case `UDP`
+    case `unknown_default_open_api`
 
   object Protocol:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given protocolCodec: JsonValueCodec[Protocol] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "SCTP" => "SCTP"
-            case "TCP" => "TCP"
-            case "UDP" => "UDP"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ServicePortEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given protocolCodec: JsonValueCodec[Protocol] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Protocol.values,
+      Protocol.`unknown_default_open_api`,
+      "SCTP",
+      "TCP",
+      "UDP",
+      "unknown_default_open_api",
+    )
+end ServicePort

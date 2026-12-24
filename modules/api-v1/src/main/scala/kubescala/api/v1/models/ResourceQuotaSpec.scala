@@ -18,14 +18,14 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class ResourceQuotaSpec(
   /* hard is the set of desired hard limits for each named resource. More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/ */
-  @named("hard") hard: Option[Map[String, Quantity]] = scala.None,
+  @named("hard") hard: Option[Map[String, String | Double]] = scala.None,
   /* scopeSelector is also a collection of filters like scopes that must match each object tracked by a quota but expressed using ScopeSelectorOperator in combination with possible values. For a resource to match, both scopes AND scopeSelector (if specified in spec), must be matched. */
   @named("scopeSelector") scopeSelector: Option[ScopeSelector] = scala.None,
   /* A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects. */
-  @named("scopes") scopes: Option[Seq[ResourceQuotaSpecEnums.Scopes]] = scala.None
+  @named("scopes") scopes: Option[Seq[ResourceQuotaSpec.Scopes]] = scala.None
 )
 
-object ResourceQuotaSpecEnums:
+object ResourceQuotaSpec:
   enum Scopes:
     case `BestEffort`
     case `CrossNamespacePodAffinity`
@@ -34,8 +34,21 @@ object ResourceQuotaSpecEnums:
     case `PriorityClass`
     case `Terminating`
     case `VolumeAttributesClass`
+    case `unknown_default_open_api`
 
   object Scopes:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-end ResourceQuotaSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given scopesCodec: JsonValueCodec[Scopes] = kubescala.api.v1.EnumCodec.withUnknownCase(
+      Scopes.values,
+      Scopes.`unknown_default_open_api`,
+      "BestEffort",
+      "CrossNamespacePodAffinity",
+      "NotBestEffort",
+      "NotTerminating",
+      "PriorityClass",
+      "Terminating",
+      "VolumeAttributesClass",
+      "unknown_default_open_api",
+    )
+end ResourceQuotaSpec

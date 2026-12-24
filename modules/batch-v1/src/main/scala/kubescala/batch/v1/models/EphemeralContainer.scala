@@ -30,7 +30,7 @@ case class EphemeralContainer(
   /* Container image name. More info: https://kubernetes.io/docs/concepts/containers/images */
   @named("image") image: Option[String] = scala.None,
   /* Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images  Possible enum values:  - `\"Always\"` means that kubelet always attempts to pull the latest image. Container will fail If the pull fails.  - `\"IfNotPresent\"` means that kubelet pulls if the image isn't present on disk. Container will fail if the image isn't present and the pull fails.  - `\"Never\"` means that kubelet never pulls an image, but only uses a local image. Container will fail if the image isn't present */
-  @named("imagePullPolicy") imagePullPolicy: Option[EphemeralContainerEnums.ImagePullPolicy] = scala.None,
+  @named("imagePullPolicy") imagePullPolicy: Option[EphemeralContainer.ImagePullPolicy] = scala.None,
   /* Lifecycle is not allowed for ephemeral containers. */
   @named("lifecycle") lifecycle: Option[Lifecycle] = scala.None,
   /* Probes are not allowed for ephemeral containers. */
@@ -60,7 +60,7 @@ case class EphemeralContainer(
   /* Optional: Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated. */
   @named("terminationMessagePath") terminationMessagePath: Option[String] = scala.None,
   /* Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.  Possible enum values:  - `\"FallbackToLogsOnError\"` will read the most recent contents of the container logs for the container status message when the container exits with an error and the terminationMessagePath has no contents.  - `\"File\"` is the default behavior and will set the container status message to the contents of the container's terminationMessagePath when the container exits. */
-  @named("terminationMessagePolicy") terminationMessagePolicy: Option[EphemeralContainerEnums.TerminationMessagePolicy] = scala.None,
+  @named("terminationMessagePolicy") terminationMessagePolicy: Option[EphemeralContainer.TerminationMessagePolicy] = scala.None,
   /* Whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false. */
   @named("tty") tty: Option[Boolean] = scala.None,
   /* volumeDevices is the list of block devices to be used by the container. */
@@ -71,39 +71,37 @@ case class EphemeralContainer(
   @named("workingDir") workingDir: Option[String] = scala.None
 )
 
-object EphemeralContainerEnums:
+object EphemeralContainer:
   enum ImagePullPolicy:
     case `Always`
     case `IfNotPresent`
     case `Never`
+    case `unknown_default_open_api`
 
   object ImagePullPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given imagePullPolicyCodec: JsonValueCodec[ImagePullPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Always" => "Always"
-            case "IfNotPresent" => "IfNotPresent"
-            case "Never" => "Never"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given imagePullPolicyCodec: JsonValueCodec[ImagePullPolicy] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      ImagePullPolicy.values,
+      ImagePullPolicy.`unknown_default_open_api`,
+      "Always",
+      "IfNotPresent",
+      "Never",
+      "unknown_default_open_api",
+    )
   enum TerminationMessagePolicy:
     case `FallbackToLogsOnError`
     case `File`
+    case `unknown_default_open_api`
 
   object TerminationMessagePolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given terminationMessagePolicyCodec: JsonValueCodec[TerminationMessagePolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "FallbackToLogsOnError" => "FallbackToLogsOnError"
-            case "File" => "File"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end EphemeralContainerEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given terminationMessagePolicyCodec: JsonValueCodec[TerminationMessagePolicy] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      TerminationMessagePolicy.values,
+      TerminationMessagePolicy.`unknown_default_open_api`,
+      "FallbackToLogsOnError",
+      "File",
+      "unknown_default_open_api",
+    )
+end EphemeralContainer

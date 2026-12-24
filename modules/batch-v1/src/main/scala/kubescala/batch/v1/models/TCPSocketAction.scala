@@ -18,7 +18,7 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class TCPSocketAction(
   /* Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. */
-  @named("port") port: IntOrString,
+  @named("port") port: Int | String,
   /* Optional: Host name to connect to, defaults to the pod IP. */
   @named("host") host: Option[String] = scala.None
 )

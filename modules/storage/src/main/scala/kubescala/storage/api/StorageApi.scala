@@ -13,13 +13,10 @@ package kubescala.storage.api
 
 import kubescala.storage.models.APIGroup
 import kubescala.storage.JsonSupport.{*, given}
-import kubescala.storage.FormSerializable
-import kubescala.storage.FormStyleFormat
-import kubescala.storage.HeaderSerializable
+import kubescala.storage.ParamEncoding
+import kubescala.storage.ParamSerializer
 import kubescala.storage.ApiKeyLocation
-import kubescala.storage.PathStyleFormat
-import kubescala.storage.PathSerializable
-import kubescala.storage.CookieSerializable
+import kubescala.storage.ParamStyle
 import kubescala.storage.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -58,11 +55,10 @@ case class StorageApi[Auth <: kubescala.storage.Authorization] private (baseUrl:
    */
   def getStorageAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
-      uri"$baseUrl/apis/storage.k8s.io/"
+      ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIGroup])
 
 end StorageApi

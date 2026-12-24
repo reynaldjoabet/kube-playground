@@ -26,7 +26,7 @@ case class JobSpec(
   /* Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable. */
   @named("backoffLimitPerIndex") backoffLimitPerIndex: Option[Int] = scala.None,
   /* completionMode specifies how Pod completions are tracked. It can be `NonIndexed` (default) or `Indexed`.  `NonIndexed` means that the Job is considered complete when there have been .spec.completions successfully completed Pods. Each Pod completion is homologous to each other.  `Indexed` means that the Pods of a Job get an associated completion index from 0 to (.spec.completions - 1), available in the annotation batch.kubernetes.io/job-completion-index. The Job is considered complete when there is one successfully completed Pod for each index. When value is `Indexed`, .spec.completions must be specified and `.spec.parallelism` must be less than or equal to 10^5. In addition, The Pod name takes the form `$(job-name)-$(index)-$(random-string)`, the Pod hostname takes the form `$(job-name)-$(index)`.  More completion modes can be added in the future. If the Job controller observes a mode that it doesn't recognize, which is possible during upgrades due to version skew, the controller skips updates for the Job.  Possible enum values:  - `\"Indexed\"` is a Job completion mode. In this mode, the Pods of a Job get an associated completion index from 0 to (.spec.completions - 1). The Job is considered complete when a Pod completes for each completion index.  - `\"NonIndexed\"` is a Job completion mode. In this mode, the Job is considered complete when there have been .spec.completions successfully completed Pods. Pod completions are homologous to each other. */
-  @named("completionMode") completionMode: Option[JobSpecEnums.CompletionMode] = scala.None,
+  @named("completionMode") completionMode: Option[JobSpec.CompletionMode] = scala.None,
   /* Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/ */
   @named("completions") completions: Option[Int] = scala.None,
   /* ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first \"/\" must be a valid subdomain as defined by RFC 1123. All characters trailing the first \"/\" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable. */
@@ -40,7 +40,7 @@ case class JobSpec(
   /* Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure. */
   @named("podFailurePolicy") podFailurePolicy: Option[PodFailurePolicy] = scala.None,
   /* podReplacementPolicy specifies when to create replacement Pods. Possible values are: - TerminatingOrFailed means that we recreate pods   when they are terminating (has a metadata.deletionTimestamp) or failed. - Failed means to wait until a previously created Pod is fully terminated (has phase   Failed or Succeeded) before creating a replacement Pod.  When using podFailurePolicy, Failed is the the only allowed value. TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.  Possible enum values:  - `\"Failed\"` means to wait until a previously created Pod is fully terminated (has phase Failed or Succeeded) before creating a replacement Pod.  - `\"TerminatingOrFailed\"` means that we recreate pods when they are terminating (has a metadata.deletionTimestamp) or failed. */
-  @named("podReplacementPolicy") podReplacementPolicy: Option[JobSpecEnums.PodReplacementPolicy] = scala.None,
+  @named("podReplacementPolicy") podReplacementPolicy: Option[JobSpec.PodReplacementPolicy] = scala.None,
   /* scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation. */
   @named("scheduling") scheduling: Option[JobSchedulingConfiguration] = scala.None,
   /* A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors */
@@ -53,37 +53,35 @@ case class JobSpec(
   @named("ttlSecondsAfterFinished") ttlSecondsAfterFinished: Option[Int] = scala.None
 )
 
-object JobSpecEnums:
+object JobSpec:
   enum CompletionMode:
     case `Indexed`
     case `NonIndexed`
+    case `unknown_default_open_api`
 
   object CompletionMode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given completionModeCodec: JsonValueCodec[CompletionMode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Indexed" => "Indexed"
-            case "NonIndexed" => "NonIndexed"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given completionModeCodec: JsonValueCodec[CompletionMode] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      CompletionMode.values,
+      CompletionMode.`unknown_default_open_api`,
+      "Indexed",
+      "NonIndexed",
+      "unknown_default_open_api",
+    )
   enum PodReplacementPolicy:
     case `Failed`
     case `TerminatingOrFailed`
+    case `unknown_default_open_api`
 
   object PodReplacementPolicy:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given podReplacementPolicyCodec: JsonValueCodec[PodReplacementPolicy] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Failed" => "Failed"
-            case "TerminatingOrFailed" => "TerminatingOrFailed"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end JobSpecEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given podReplacementPolicyCodec: JsonValueCodec[PodReplacementPolicy] = kubescala.batch.v1.EnumCodec.withUnknownCase(
+      PodReplacementPolicy.values,
+      PodReplacementPolicy.`unknown_default_open_api`,
+      "Failed",
+      "TerminatingOrFailed",
+      "unknown_default_open_api",
+    )
+end JobSpec

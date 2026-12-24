@@ -21,68 +21,65 @@ case class StorageHealthCondition(
   /* reason is a brief CamelCase machine-parseable reason. Maximum permitted length of a reason is 256 characters. */
   @named("reason") reason: String,
   /* status is the health status category. One of \"StorageUnreachable\", \"StorageDegraded\".  Possible enum values:  - `\"StorageDegraded\"` indicates the storage backend is functioning with reduced capability.  - `\"StorageUnreachable\"` indicates the storage backend is unreachable. */
-  @named("status") status: StorageHealthConditionEnums.Status,
+  @named("status") status: StorageHealthCondition.Status,
   /* accessMode is the access mode affected. Nil means all access modes are affected.  Possible enum values:  - `\"ReadOnlyMany\"` can be mounted in read-only mode to many hosts  - `\"ReadWriteMany\"` can be mounted in read/write mode to many hosts  - `\"ReadWriteOnce\"` can be mounted in read/write mode to exactly 1 host  - `\"ReadWriteOncePod\"` can be mounted in read/write mode to exactly 1 pod cannot be used in combination with other access modes */
-  @named("accessMode") accessMode: Option[StorageHealthConditionEnums.AccessMode] = scala.None,
+  @named("accessMode") accessMode: Option[StorageHealthCondition.AccessMode] = scala.None,
   /* lastTransitionTime is when this condition first appeared at its current state. */
   @named("lastTransitionTime") lastTransitionTime: Option[OffsetDateTime] = scala.None,
   /* message is a human-readable description. Maximum permitted length of a message is 1024 characters. */
   @named("message") message: Option[String] = scala.None,
   /* volumeMode is the volume mode affected. Nil means both are affected.  Possible enum values:  - `\"Block\"` means the volume will not be formatted with a filesystem and will remain a raw block device.  - `\"Filesystem\"` means the volume will be or is formatted with a filesystem. */
-  @named("volumeMode") volumeMode: Option[StorageHealthConditionEnums.VolumeMode] = scala.None
+  @named("volumeMode") volumeMode: Option[StorageHealthCondition.VolumeMode] = scala.None
 )
 
-object StorageHealthConditionEnums:
+object StorageHealthCondition:
   enum Status:
     case `StorageDegraded`
     case `StorageUnreachable`
+    case `unknown_default_open_api`
 
   object Status:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given statusCodec: JsonValueCodec[Status] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "StorageDegraded" => "StorageDegraded"
-            case "StorageUnreachable" => "StorageUnreachable"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given statusCodec: JsonValueCodec[Status] = kubescala.storage.v1.EnumCodec.withUnknownCase(
+      Status.values,
+      Status.`unknown_default_open_api`,
+      "StorageDegraded",
+      "StorageUnreachable",
+      "unknown_default_open_api",
+    )
   enum AccessMode:
     case `ReadOnlyMany`
     case `ReadWriteMany`
     case `ReadWriteOnce`
     case `ReadWriteOncePod`
+    case `unknown_default_open_api`
 
   object AccessMode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given accessModeCodec: JsonValueCodec[AccessMode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "ReadOnlyMany" => "ReadOnlyMany"
-            case "ReadWriteMany" => "ReadWriteMany"
-            case "ReadWriteOnce" => "ReadWriteOnce"
-            case "ReadWriteOncePod" => "ReadWriteOncePod"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given accessModeCodec: JsonValueCodec[AccessMode] = kubescala.storage.v1.EnumCodec.withUnknownCase(
+      AccessMode.values,
+      AccessMode.`unknown_default_open_api`,
+      "ReadOnlyMany",
+      "ReadWriteMany",
+      "ReadWriteOnce",
+      "ReadWriteOncePod",
+      "unknown_default_open_api",
+    )
   enum VolumeMode:
     case `Block`
     case `Filesystem`
+    case `unknown_default_open_api`
 
   object VolumeMode:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given volumeModeCodec: JsonValueCodec[VolumeMode] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "Block" => "Block"
-            case "Filesystem" => "Filesystem"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end StorageHealthConditionEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given volumeModeCodec: JsonValueCodec[VolumeMode] = kubescala.storage.v1.EnumCodec.withUnknownCase(
+      VolumeMode.values,
+      VolumeMode.`unknown_default_open_api`,
+      "Block",
+      "Filesystem",
+      "unknown_default_open_api",
+    )
+end StorageHealthCondition

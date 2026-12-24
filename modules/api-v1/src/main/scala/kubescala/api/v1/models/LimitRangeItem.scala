@@ -20,14 +20,14 @@ case class LimitRangeItem(
   /* Type of resource that this limit applies to. */
   @named("type") `type`: String,
   /* Default resource requirement limit value by resource name if resource limit is omitted. */
-  @named("default") default: Option[Map[String, Quantity]] = scala.None,
+  @named("default") default: Option[Map[String, String | Double]] = scala.None,
   /* DefaultRequest is the default resource requirement request value by resource name if resource request is omitted. */
-  @named("defaultRequest") defaultRequest: Option[Map[String, Quantity]] = scala.None,
+  @named("defaultRequest") defaultRequest: Option[Map[String, String | Double]] = scala.None,
   /* Max usage constraints on this kind by resource name. */
-  @named("max") max: Option[Map[String, Quantity]] = scala.None,
+  @named("max") max: Option[Map[String, String | Double]] = scala.None,
   /* MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource. */
-  @named("maxLimitRequestRatio") maxLimitRequestRatio: Option[Map[String, Quantity]] = scala.None,
+  @named("maxLimitRequestRatio") maxLimitRequestRatio: Option[Map[String, String | Double]] = scala.None,
   /* Min usage constraints on this kind by resource name. */
-  @named("min") min: Option[Map[String, Quantity]] = scala.None
+  @named("min") min: Option[Map[String, String | Double]] = scala.None
 )
 

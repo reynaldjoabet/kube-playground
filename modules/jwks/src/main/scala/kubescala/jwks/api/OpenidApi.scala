@@ -12,13 +12,10 @@
 package kubescala.jwks.api
 
 import kubescala.jwks.JsonSupport.{*, given}
-import kubescala.jwks.FormSerializable
-import kubescala.jwks.FormStyleFormat
-import kubescala.jwks.HeaderSerializable
+import kubescala.jwks.ParamEncoding
+import kubescala.jwks.ParamSerializer
 import kubescala.jwks.ApiKeyLocation
-import kubescala.jwks.PathStyleFormat
-import kubescala.jwks.PathSerializable
-import kubescala.jwks.CookieSerializable
+import kubescala.jwks.ParamStyle
 import kubescala.jwks.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -57,11 +54,10 @@ case class OpenidApi[Auth <: kubescala.jwks.Authorization] private (baseUrl: Str
    */
   def getServiceAccountIssuerOpenIDKeyset: sttp.client4.Request[Either[ResponseException[String], String]] =
     val requestURL =
-      uri"$baseUrl/openid/v1/jwks/"
+      ParamEncoding.url(baseUrl, "openid", "v1", "jwks", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[String])
 
 end OpenidApi

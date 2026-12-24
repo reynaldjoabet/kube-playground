@@ -18,6 +18,6 @@ import com.github.plokhotnyuk.jsoniter_scala.macros.named
    */
 case class Overhead(
   /* podFixed represents the fixed resource overhead associated with running a pod. */
-  @named("podFixed") podFixed: Option[Map[String, Quantity]] = scala.None
+  @named("podFixed") podFixed: Option[Map[String, String | Double]] = scala.None
 )
 

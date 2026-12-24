@@ -21,13 +21,10 @@ import kubescala.batch.v1.models.Status
 import kubescala.batch.v1.models.WatchEvent
 import com.github.plokhotnyuk.jsoniter_scala.circe.JsoniterScalaCodec.*
 import kubescala.batch.v1.JsonSupport.{*, given}
-import kubescala.batch.v1.FormSerializable
-import kubescala.batch.v1.FormStyleFormat
-import kubescala.batch.v1.HeaderSerializable
+import kubescala.batch.v1.ParamEncoding
+import kubescala.batch.v1.ParamSerializer
 import kubescala.batch.v1.ApiKeyLocation
-import kubescala.batch.v1.PathStyleFormat
-import kubescala.batch.v1.PathSerializable
-import kubescala.batch.v1.CookieSerializable
+import kubescala.batch.v1.ParamStyle
 import kubescala.batch.v1.Helpers.*
 import sttp.client4.jsoniter.*
 import sttp.client4.*
@@ -74,13 +71,13 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createBatchV1NamespacedCronJob(namespace: String, cronJob: CronJob, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -105,13 +102,13 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def createBatchV1NamespacedJob(namespace: String, job: Job, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.POST, requestURL)
@@ -145,29 +142,28 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param deleteOptions 
    */
   def deleteBatchV1CollectionNamespacedCronJob(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -196,29 +192,28 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param deleteOptions 
    */
   def deleteBatchV1CollectionNamespacedJob(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -240,21 +235,20 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param deleteOptions 
    */
   def deleteBatchV1NamespacedCronJob(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -276,21 +270,20 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param deleteOptions 
    */
   def deleteBatchV1NamespacedJob(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("gracePeriodSeconds", gracePeriodSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("orphanDependents", orphanDependents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("propagationPolicy", propagationPolicy, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("gracePeriodSeconds", gracePeriodSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("ignoreStoreReadErrorWithClusterBreakingPotential", ignoreStoreReadErrorWithClusterBreakingPotential, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("orphanDependents", orphanDependents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("propagationPolicy", propagationPolicy, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.DELETE, requestURL)
-      .contentType("application/json")
-      .body(asJson(deleteOptions))
+      .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
   /**
@@ -302,11 +295,10 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    */
   def getBatchV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/"
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[APIResourceList])
 
   /**
@@ -331,23 +323,22 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    */
   def listBatchV1CronJobForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJobList]] =
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/cronjobs"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "cronjobs")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CronJobList])
 
   /**
@@ -372,23 +363,22 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    */
   def listBatchV1JobForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], JobList]] =
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/jobs"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "jobs")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[JobList])
 
   /**
@@ -413,25 +403,24 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listBatchV1NamespacedCronJob(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJobList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CronJobList])
 
   /**
@@ -456,25 +445,24 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def listBatchV1NamespacedJob(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], JobList]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[JobList])
 
   /**
@@ -495,15 +483,15 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchBatchV1NamespacedCronJob(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -529,15 +517,15 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchBatchV1NamespacedCronJobStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -563,15 +551,15 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchBatchV1NamespacedJob(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -597,15 +585,15 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
   def patchBatchV1NamespacedJobStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("force", force, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("force", force, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PATCH, requestURL)
@@ -625,15 +613,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readBatchV1NamespacedCronJob(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CronJob])
 
   /**
@@ -648,15 +635,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readBatchV1NamespacedCronJobStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[CronJob])
 
   /**
@@ -671,15 +657,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readBatchV1NamespacedJob(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Job])
 
   /**
@@ -694,15 +679,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
   def readBatchV1NamespacedJobStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[Job])
 
   /**
@@ -722,14 +706,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceBatchV1NamespacedCronJob(name: String, namespace: String, cronJob: CronJob, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -754,14 +738,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceBatchV1NamespacedCronJobStatus(name: String, namespace: String, cronJob: CronJob, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], CronJob]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/cronjobs/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "cronjobs", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -786,14 +770,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceBatchV1NamespacedJob(name: String, namespace: String, job: Job, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -818,14 +802,14 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
   def replaceBatchV1NamespacedJobStatus(name: String, namespace: String, job: Job, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Job]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/namespaces/${namespacePathParam}/jobs/${namePathParam}/status"
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("dryRun", dryRun, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldManager", fieldManager, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldValidation", fieldValidation, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "namespaces", namespacePathParam, "jobs", namePathParam, "status")
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldManager", fieldManager, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldValidation", fieldValidation, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.PUT, requestURL)
@@ -855,23 +839,22 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    */
   def watchBatchV1CronJobListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/watch/cronjobs"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "watch", "cronjobs")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -896,23 +879,22 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    */
   def watchBatchV1JobListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/watch/jobs"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "watch", "jobs")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -938,26 +920,25 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchBatchV1NamespacedCronJob(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/watch/namespaces/${namespacePathParam}/cronjobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "watch", "namespaces", namespacePathParam, "cronjobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -982,25 +963,24 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchBatchV1NamespacedCronJobList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/watch/namespaces/${namespacePathParam}/cronjobs"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "watch", "namespaces", namespacePathParam, "cronjobs")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1026,26 +1006,25 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchBatchV1NamespacedJob(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namePathParam = PathSerializable.serialize("name", name, PathStyleFormat.SIMPLE, false)
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/watch/namespaces/${namespacePathParam}/jobs/${namePathParam}"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "watch", "namespaces", namespacePathParam, "jobs", namePathParam)
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
   /**
@@ -1070,25 +1049,24 @@ case class BatchV1Api[Auth <: kubescala.batch.v1.Authorization] private (baseUrl
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
   def watchBatchV1NamespacedJobList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
-    val namespacePathParam = PathSerializable.serialize("namespace", namespace, PathStyleFormat.SIMPLE, false)
+    val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
-      uri"$baseUrl/apis/batch/v1/watch/namespaces/${namespacePathParam}/jobs"
-        .addParams(FormSerializable.serialize("allowWatchBookmarks", allowWatchBookmarks, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("continue", continue, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("fieldSelector", fieldSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("labelSelector", labelSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("limit", limit, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("pretty", pretty, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersion", resourceVersion, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("resourceVersionMatch", resourceVersionMatch, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("sendInitialEvents", sendInitialEvents, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("shardSelector", shardSelector, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("timeoutSeconds", timeoutSeconds, FormStyleFormat.FORM, true)*)
-        .addParams(FormSerializable.serialize("watch", watch, FormStyleFormat.FORM, true)*)
+      ParamEncoding.url(baseUrl, "apis", "batch", "v1", "watch", "namespaces", namespacePathParam, "jobs")
+        .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("continue", continue, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("fieldSelector", fieldSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("labelSelector", labelSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("limit", limit, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersion", resourceVersion, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("resourceVersionMatch", resourceVersionMatch, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("sendInitialEvents", sendInitialEvents, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("shardSelector", shardSelector, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("timeoutSeconds", timeoutSeconds, ParamStyle.FORM, true))
+        .addQuerySegments(ParamEncoding.query("watch", watch, ParamStyle.FORM, true))
 
     basicRequest
       .method(Method.GET, requestURL)
-      .contentType("application/json")
       .response(asJson[WatchEvent])
 
 end BatchV1Api

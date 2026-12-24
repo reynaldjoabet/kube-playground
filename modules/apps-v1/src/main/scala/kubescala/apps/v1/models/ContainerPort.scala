@@ -26,26 +26,25 @@ case class ContainerPort(
   /* If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services. */
   @named("name") name: Option[String] = scala.None,
   /* Protocol for port. Must be UDP, TCP, or SCTP. Defaults to \"TCP\".  Possible enum values:  - `\"SCTP\"` is the SCTP protocol.  - `\"TCP\"` is the TCP protocol.  - `\"UDP\"` is the UDP protocol. */
-  @named("protocol") protocol: Option[ContainerPortEnums.Protocol] = scala.None
+  @named("protocol") protocol: Option[ContainerPort.Protocol] = scala.None
 )
 
-object ContainerPortEnums:
+object ContainerPort:
   enum Protocol:
     case `SCTP`
     case `TCP`
     case `UDP`
+    case `unknown_default_open_api`
 
   object Protocol:
-    import com.github.plokhotnyuk.jsoniter_scala.macros.*
     import com.github.plokhotnyuk.jsoniter_scala.core.*
-    given protocolCodec: JsonValueCodec[Protocol] = JsonCodecMaker.make {
-      CodecMakerConfig
-        .withAdtLeafClassNameMapper { x =>
-          JsonCodecMaker.simpleClassName(x) match
-            case "SCTP" => "SCTP"
-            case "TCP" => "TCP"
-            case "UDP" => "UDP"
-        }
-        .withDiscriminatorFieldName(scala.None)
-    }
-end ContainerPortEnums
+    /** Reads and writes the wire value, given in the order of the cases. */
+    given protocolCodec: JsonValueCodec[Protocol] = kubescala.apps.v1.EnumCodec.withUnknownCase(
+      Protocol.values,
+      Protocol.`unknown_default_open_api`,
+      "SCTP",
+      "TCP",
+      "UDP",
+      "unknown_default_open_api",
+    )
+end ContainerPort
