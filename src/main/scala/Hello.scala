@@ -1,6 +1,6 @@
 object Hello extends Greeting {
 
-  def main(args: Array[String]) = println(greeting)
+  def main(args: Array[String]): Unit = println(greeting)
 }
 
 trait Greeting {

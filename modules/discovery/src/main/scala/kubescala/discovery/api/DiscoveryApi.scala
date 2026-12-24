@@ -52,13 +52,17 @@ case class DiscoveryApi[Auth <: kubescala.discovery.Authorization] private (base
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getDiscoveryAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getDiscoveryAPIGroup(using Auth <:< kubescala.discovery.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "discovery.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end DiscoveryApi

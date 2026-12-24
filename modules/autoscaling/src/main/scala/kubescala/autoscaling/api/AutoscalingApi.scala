@@ -52,13 +52,17 @@ case class AutoscalingApi[Auth <: kubescala.autoscaling.Authorization] private (
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getAutoscalingAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getAutoscalingAPIGroup(using Auth <:< kubescala.autoscaling.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "autoscaling", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end AutoscalingApi

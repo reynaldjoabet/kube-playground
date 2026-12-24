@@ -51,13 +51,17 @@ case class OpenidApi[Auth <: kubescala.jwks.Authorization] private (baseUrl: Str
    * Expected answers:
    *   code 200 : String (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getServiceAccountIssuerOpenIDKeyset: sttp.client4.Request[Either[ResponseException[String], String]] =
+  def getServiceAccountIssuerOpenIDKeyset(using Auth <:< kubescala.jwks.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], String]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "openid", "v1", "jwks", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[String])
 
 end OpenidApi

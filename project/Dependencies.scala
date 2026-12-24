@@ -120,12 +120,11 @@ object Dependencies {
 
       object backends {
 
-        val http4s             = sttpDep("http4s-backend")
-        val okhttp             = sttpDep("okhttp-backend")
-        val asyncHttpClientFs2 = sttpDep("async-http-client-backend-fs2")
-        val slf4j              = sttpDep("slf4j-backend")
-        val prometheus         = sttpDep("prometheus-backend")
-        val scribe             = sttpDep("scribe-backend")
+        val http4s     = sttpDep("http4s-backend")
+        val okhttp     = sttpDep("okhttp-backend")
+        val slf4j      = sttpDep("slf4j-backend")
+        val prometheus = sttpDep("prometheus-backend")
+        val scribe     = sttpDep("scribe-backend")
 
       }
 
@@ -328,8 +327,7 @@ object Dependencies {
 
     val otel4s = Seq(
       "org.typelevel" %% "otel4s-core"     % Versions.otel4s,
-      "org.typelevel" %% "otel4s-otlp"     % Versions.otel4s,
-      "org.typelevel" %% "otel4s-otelJava" % Versions.otel4s
+      "org.typelevel" %% "otel4s-oteljava" % Versions.otel4s
     )
 
     val datadog =
@@ -360,6 +358,7 @@ object Dependencies {
   }
 
   // Tasks
-  lazy val generate = taskKey[Seq[File]]("generate code from APIs")
+  lazy val generate   = taskKey[Seq[File]]("generate code from APIs")
+  lazy val secureSpec = taskKey[Unit]("copy the OpenAPI spec, with bearer authentication applied")
 
 }

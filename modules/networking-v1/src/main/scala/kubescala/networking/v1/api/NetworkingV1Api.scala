@@ -69,13 +69,16 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : IPAddress (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param iPAddress 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createNetworkingV1IPAddress(iPAddress: IPAddress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
+  def createNetworkingV1IPAddress(iPAddress: IPAddress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -86,6 +89,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(iPAddress))
       .response(asJson[IPAddress])
 
@@ -98,13 +102,16 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : IngressClass (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param ingressClass 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createNetworkingV1IngressClass(ingressClass: IngressClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
+  def createNetworkingV1IngressClass(ingressClass: IngressClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -115,6 +122,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(ingressClass))
       .response(asJson[IngressClass])
 
@@ -127,6 +135,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : Ingress (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param ingress 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -134,7 +145,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createNetworkingV1NamespacedIngress(namespace: String, ingress: Ingress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def createNetworkingV1NamespacedIngress(namespace: String, ingress: Ingress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "namespaces", namespacePathParam, "ingresses")
@@ -146,6 +157,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(ingress))
       .response(asJson[Ingress])
 
@@ -158,6 +170,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : NetworkPolicy (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param networkPolicy 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -165,7 +180,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createNetworkingV1NamespacedNetworkPolicy(namespace: String, networkPolicy: NetworkPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
+  def createNetworkingV1NamespacedNetworkPolicy(namespace: String, networkPolicy: NetworkPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "namespaces", namespacePathParam, "networkpolicies")
@@ -177,6 +192,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(networkPolicy))
       .response(asJson[NetworkPolicy])
 
@@ -189,13 +205,16 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : ServiceCIDR (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param serviceCIDR 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createNetworkingV1ServiceCIDR(serviceCIDR: ServiceCIDR, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def createNetworkingV1ServiceCIDR(serviceCIDR: ServiceCIDR, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -206,6 +225,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(serviceCIDR))
       .response(asJson[ServiceCIDR])
 
@@ -215,6 +235,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -233,7 +256,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1CollectionIPAddress(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1CollectionIPAddress(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -254,6 +277,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -263,6 +287,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -281,7 +308,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1CollectionIngressClass(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1CollectionIngressClass(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -302,6 +329,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -311,6 +339,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -330,7 +361,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1CollectionNamespacedIngress(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1CollectionNamespacedIngress(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "namespaces", namespacePathParam, "ingresses")
@@ -352,6 +383,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -361,6 +393,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -380,7 +415,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1CollectionNamespacedNetworkPolicy(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1CollectionNamespacedNetworkPolicy(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "namespaces", namespacePathParam, "networkpolicies")
@@ -402,6 +437,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -411,6 +447,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -429,7 +468,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1CollectionServiceCIDR(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1CollectionServiceCIDR(pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -450,6 +489,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -461,6 +501,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IPAddress
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
@@ -470,7 +513,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1IPAddress(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1IPAddress(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses", namePathParam)
@@ -483,6 +526,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -494,6 +538,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IngressClass
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
@@ -503,7 +550,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1IngressClass(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1IngressClass(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses", namePathParam)
@@ -516,6 +563,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -527,6 +575,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -537,7 +588,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1NamespacedIngress(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1NamespacedIngress(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -551,6 +602,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -562,6 +614,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the NetworkPolicy
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -572,7 +627,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -586,6 +641,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -597,6 +653,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
@@ -606,7 +665,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteNetworkingV1ServiceCIDR(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteNetworkingV1ServiceCIDR(name: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam)
@@ -619,6 +678,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -628,13 +688,17 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : APIResourceList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getNetworkingV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
+  def getNetworkingV1APIResources(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIResourceList])
 
   /**
@@ -643,6 +707,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : IPAddressList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -657,7 +724,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1IPAddress(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], IPAddressList]] =
+  def listNetworkingV1IPAddress(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IPAddressList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -675,6 +742,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[IPAddressList])
 
   /**
@@ -683,6 +751,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : IngressClassList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -697,7 +768,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1IngressClass(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressClassList]] =
+  def listNetworkingV1IngressClass(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressClassList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -715,6 +786,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[IngressClassList])
 
   /**
@@ -723,6 +795,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : IngressList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -737,7 +812,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1IngressForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressList]] =
+  def listNetworkingV1IngressForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingresses")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -755,6 +830,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[IngressList])
 
   /**
@@ -763,6 +839,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : IngressList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -778,7 +857,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1NamespacedIngress(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressList]] =
+  def listNetworkingV1NamespacedIngress(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "namespaces", namespacePathParam, "ingresses")
@@ -797,6 +876,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[IngressList])
 
   /**
@@ -805,6 +885,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : NetworkPolicyList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -820,7 +903,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1NamespacedNetworkPolicy(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], NetworkPolicyList]] =
+  def listNetworkingV1NamespacedNetworkPolicy(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], NetworkPolicyList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "namespaces", namespacePathParam, "networkpolicies")
@@ -839,6 +922,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[NetworkPolicyList])
 
   /**
@@ -847,6 +931,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : NetworkPolicyList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -861,7 +948,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1NetworkPolicyForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], NetworkPolicyList]] =
+  def listNetworkingV1NetworkPolicyForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], NetworkPolicyList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "networkpolicies")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -879,6 +966,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[NetworkPolicyList])
 
   /**
@@ -887,6 +975,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : ServiceCIDRList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -901,7 +992,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listNetworkingV1ServiceCIDR(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDRList]] =
+  def listNetworkingV1ServiceCIDR(pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDRList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs")
         .addQuerySegments(ParamEncoding.query("pretty", pretty, ParamStyle.FORM, true))
@@ -919,6 +1010,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ServiceCIDRList])
 
   /**
@@ -929,6 +1021,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : IPAddress (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IPAddress
    * @param body 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -937,7 +1032,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1IPAddress(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
+  def patchNetworkingV1IPAddress(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses", namePathParam)
@@ -950,6 +1045,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[IPAddress])
 
@@ -961,6 +1057,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : IngressClass (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IngressClass
    * @param body 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -969,7 +1068,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1IngressClass(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
+  def patchNetworkingV1IngressClass(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses", namePathParam)
@@ -982,6 +1081,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[IngressClass])
 
@@ -993,6 +1093,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : Ingress (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1002,7 +1105,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1NamespacedIngress(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def patchNetworkingV1NamespacedIngress(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1016,6 +1119,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Ingress])
 
@@ -1027,6 +1131,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : Ingress (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1036,7 +1143,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1NamespacedIngressStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def patchNetworkingV1NamespacedIngressStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1050,6 +1157,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Ingress])
 
@@ -1061,6 +1169,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : NetworkPolicy (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the NetworkPolicy
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1070,7 +1181,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
+  def patchNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1084,6 +1195,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[NetworkPolicy])
 
@@ -1095,6 +1207,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : ServiceCIDR (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param body 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -1103,7 +1218,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1ServiceCIDR(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def patchNetworkingV1ServiceCIDR(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam)
@@ -1116,6 +1231,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[ServiceCIDR])
 
@@ -1127,6 +1243,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : ServiceCIDR (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param body 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -1135,7 +1254,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchNetworkingV1ServiceCIDRStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def patchNetworkingV1ServiceCIDRStatus(name: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam, "status")
@@ -1148,6 +1267,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[ServiceCIDR])
 
@@ -1158,10 +1278,13 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : IPAddress (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IPAddress
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1IPAddress(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
+  def readNetworkingV1IPAddress(name: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses", namePathParam)
@@ -1169,6 +1292,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[IPAddress])
 
   /**
@@ -1178,10 +1302,13 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : IngressClass (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IngressClass
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1IngressClass(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
+  def readNetworkingV1IngressClass(name: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses", namePathParam)
@@ -1189,6 +1316,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[IngressClass])
 
   /**
@@ -1198,11 +1326,14 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : Ingress (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1NamespacedIngress(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def readNetworkingV1NamespacedIngress(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1211,6 +1342,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Ingress])
 
   /**
@@ -1220,11 +1352,14 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : Ingress (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1NamespacedIngressStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def readNetworkingV1NamespacedIngressStatus(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1233,6 +1368,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Ingress])
 
   /**
@@ -1242,11 +1378,14 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : NetworkPolicy (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the NetworkPolicy
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
+  def readNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1255,6 +1394,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[NetworkPolicy])
 
   /**
@@ -1264,10 +1404,13 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : ServiceCIDR (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1ServiceCIDR(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def readNetworkingV1ServiceCIDR(name: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam)
@@ -1275,6 +1418,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ServiceCIDR])
 
   /**
@@ -1284,10 +1428,13 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 200 : ServiceCIDR (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readNetworkingV1ServiceCIDRStatus(name: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def readNetworkingV1ServiceCIDRStatus(name: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam, "status")
@@ -1295,6 +1442,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ServiceCIDR])
 
   /**
@@ -1305,6 +1453,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : IPAddress (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IPAddress
    * @param iPAddress 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -1312,7 +1463,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1IPAddress(name: String, iPAddress: IPAddress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
+  def replaceNetworkingV1IPAddress(name: String, iPAddress: IPAddress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IPAddress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ipaddresses", namePathParam)
@@ -1324,6 +1475,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(iPAddress))
       .response(asJson[IPAddress])
 
@@ -1335,6 +1487,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : IngressClass (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the IngressClass
    * @param ingressClass 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -1342,7 +1497,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1IngressClass(name: String, ingressClass: IngressClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
+  def replaceNetworkingV1IngressClass(name: String, ingressClass: IngressClass, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], IngressClass]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "ingressclasses", namePathParam)
@@ -1354,6 +1509,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(ingressClass))
       .response(asJson[IngressClass])
 
@@ -1365,6 +1521,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : Ingress (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param ingress 
@@ -1373,7 +1532,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1NamespacedIngress(name: String, namespace: String, ingress: Ingress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def replaceNetworkingV1NamespacedIngress(name: String, namespace: String, ingress: Ingress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1386,6 +1545,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(ingress))
       .response(asJson[Ingress])
 
@@ -1397,6 +1557,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : Ingress (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
    * @param ingress 
@@ -1405,7 +1568,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1NamespacedIngressStatus(name: String, namespace: String, ingress: Ingress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
+  def replaceNetworkingV1NamespacedIngressStatus(name: String, namespace: String, ingress: Ingress, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Ingress]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1418,6 +1581,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(ingress))
       .response(asJson[Ingress])
 
@@ -1429,6 +1593,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : NetworkPolicy (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the NetworkPolicy
    * @param namespace object name and auth scope, such as for teams and projects
    * @param networkPolicy 
@@ -1437,7 +1604,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, networkPolicy: NetworkPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
+  def replaceNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, networkPolicy: NetworkPolicy, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], NetworkPolicy]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1450,6 +1617,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(networkPolicy))
       .response(asJson[NetworkPolicy])
 
@@ -1461,6 +1629,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : ServiceCIDR (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param serviceCIDR 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -1468,7 +1639,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1ServiceCIDR(name: String, serviceCIDR: ServiceCIDR, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def replaceNetworkingV1ServiceCIDR(name: String, serviceCIDR: ServiceCIDR, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam)
@@ -1480,6 +1651,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(serviceCIDR))
       .response(asJson[ServiceCIDR])
 
@@ -1491,6 +1663,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    *   code 201 : ServiceCIDR (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ServiceCIDR
    * @param serviceCIDR 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -1498,7 +1673,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceNetworkingV1ServiceCIDRStatus(name: String, serviceCIDR: ServiceCIDR, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
+  def replaceNetworkingV1ServiceCIDRStatus(name: String, serviceCIDR: ServiceCIDR, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ServiceCIDR]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "servicecidrs", namePathParam, "status")
@@ -1510,6 +1685,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(serviceCIDR))
       .response(asJson[ServiceCIDR])
 
@@ -1519,6 +1695,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the IPAddress
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -1534,7 +1713,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1IPAddress(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1IPAddress(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "ipaddresses", namePathParam)
@@ -1553,6 +1732,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1561,6 +1741,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1575,7 +1758,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1IPAddressList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1IPAddressList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "ipaddresses")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -1593,6 +1776,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1601,6 +1785,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the IngressClass
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -1616,7 +1803,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1IngressClass(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1IngressClass(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "ingressclasses", namePathParam)
@@ -1635,6 +1822,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1643,6 +1831,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1657,7 +1848,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1IngressClassList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1IngressClassList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "ingressclasses")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -1675,6 +1866,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1683,6 +1875,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1697,7 +1892,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1IngressListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1IngressListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "ingresses")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -1715,6 +1910,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1723,6 +1919,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the Ingress
    * @param namespace object name and auth scope, such as for teams and projects
@@ -1739,7 +1938,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1NamespacedIngress(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1NamespacedIngress(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1759,6 +1958,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1767,6 +1967,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -1782,7 +1985,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1NamespacedIngressList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1NamespacedIngressList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "namespaces", namespacePathParam, "ingresses")
@@ -1801,6 +2004,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1809,6 +2013,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the NetworkPolicy
    * @param namespace object name and auth scope, such as for teams and projects
@@ -1825,7 +2032,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1NamespacedNetworkPolicy(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1845,6 +2052,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1853,6 +2061,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -1868,7 +2079,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1NamespacedNetworkPolicyList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1NamespacedNetworkPolicyList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "namespaces", namespacePathParam, "networkpolicies")
@@ -1887,6 +2098,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1895,6 +2107,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1909,7 +2124,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1NetworkPolicyListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1NetworkPolicyListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "networkpolicies")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -1927,6 +2142,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1935,6 +2151,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the ServiceCIDR
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -1950,7 +2169,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1ServiceCIDR(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1ServiceCIDR(name: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "servicecidrs", namePathParam)
@@ -1969,6 +2188,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -1977,6 +2197,9 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1991,7 +2214,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchNetworkingV1ServiceCIDRList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchNetworkingV1ServiceCIDRList(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.networking.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "v1", "watch", "servicecidrs")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -2009,6 +2232,7 @@ case class NetworkingV1Api[Auth <: kubescala.networking.v1.Authorization] privat
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
 end NetworkingV1Api

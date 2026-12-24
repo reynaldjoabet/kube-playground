@@ -59,6 +59,9 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    *   code 202 : LocalSubjectAccessReview (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param localSubjectAccessReview 
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
@@ -66,7 +69,7 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def createAuthorizationV1NamespacedLocalSubjectAccessReview(namespace: String, localSubjectAccessReview: LocalSubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], LocalSubjectAccessReview]] =
+  def createAuthorizationV1NamespacedLocalSubjectAccessReview(namespace: String, localSubjectAccessReview: LocalSubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None)(using Auth <:< kubescala.authorization.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], LocalSubjectAccessReview]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "namespaces", namespacePathParam, "localsubjectaccessreviews")
@@ -78,6 +81,7 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(localSubjectAccessReview))
       .response(asJson[LocalSubjectAccessReview])
 
@@ -90,13 +94,16 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    *   code 202 : SelfSubjectAccessReview (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param selfSubjectAccessReview 
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def createAuthorizationV1SelfSubjectAccessReview(selfSubjectAccessReview: SelfSubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SelfSubjectAccessReview]] =
+  def createAuthorizationV1SelfSubjectAccessReview(selfSubjectAccessReview: SelfSubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None)(using Auth <:< kubescala.authorization.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], SelfSubjectAccessReview]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "selfsubjectaccessreviews")
         .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
@@ -107,6 +114,7 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(selfSubjectAccessReview))
       .response(asJson[SelfSubjectAccessReview])
 
@@ -119,13 +127,16 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    *   code 202 : SelfSubjectRulesReview (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param selfSubjectRulesReview 
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def createAuthorizationV1SelfSubjectRulesReview(selfSubjectRulesReview: SelfSubjectRulesReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SelfSubjectRulesReview]] =
+  def createAuthorizationV1SelfSubjectRulesReview(selfSubjectRulesReview: SelfSubjectRulesReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None)(using Auth <:< kubescala.authorization.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], SelfSubjectRulesReview]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "selfsubjectrulesreviews")
         .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
@@ -136,6 +147,7 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(selfSubjectRulesReview))
       .response(asJson[SelfSubjectRulesReview])
 
@@ -148,13 +160,16 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    *   code 202 : SubjectAccessReview (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param subjectAccessReview 
    * @param dryRun When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def createAuthorizationV1SubjectAccessReview(subjectAccessReview: SubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], SubjectAccessReview]] =
+  def createAuthorizationV1SubjectAccessReview(subjectAccessReview: SubjectAccessReview, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, pretty: Option[String] = scala.None)(using Auth <:< kubescala.authorization.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], SubjectAccessReview]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "subjectaccessreviews")
         .addQuerySegments(ParamEncoding.query("dryRun", dryRun, ParamStyle.FORM, true))
@@ -165,6 +180,7 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(subjectAccessReview))
       .response(asJson[SubjectAccessReview])
 
@@ -174,13 +190,17 @@ case class AuthorizationV1Api[Auth <: kubescala.authorization.v1.Authorization] 
    * Expected answers:
    *   code 200 : APIResourceList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getAuthorizationV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
+  def getAuthorizationV1APIResources(using Auth <:< kubescala.authorization.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "authorization.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIResourceList])
 
 end AuthorizationV1Api

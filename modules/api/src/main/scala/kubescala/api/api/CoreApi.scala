@@ -52,13 +52,17 @@ case class CoreApi[Auth <: kubescala.api.Authorization] private (baseUrl: String
    * Expected answers:
    *   code 200 : APIVersions (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getCoreAPIVersions: sttp.client4.Request[Either[ResponseException[String], APIVersions]] =
+  def getCoreAPIVersions(using Auth <:< kubescala.api.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIVersions]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "api", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIVersions])
 
 end CoreApi

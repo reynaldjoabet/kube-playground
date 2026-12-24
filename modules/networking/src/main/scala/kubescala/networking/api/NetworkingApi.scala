@@ -52,13 +52,17 @@ case class NetworkingApi[Auth <: kubescala.networking.Authorization] private (ba
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getNetworkingAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getNetworkingAPIGroup(using Auth <:< kubescala.networking.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "networking.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end NetworkingApi

@@ -52,13 +52,17 @@ case class BatchApi[Auth <: kubescala.batch.Authorization] private (baseUrl: Str
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getBatchAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getBatchAPIGroup(using Auth <:< kubescala.batch.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "batch", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end BatchApi

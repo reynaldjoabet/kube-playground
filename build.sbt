@@ -106,7 +106,7 @@ lazy val root = (project in file("."))
 
 val commonSettings = Seq(
   scalacOptions          := generatedScalacOptions,
-  openApiInputSpec       := (baseDirectory.value / (name.value + ".json")).getPath,
+  openApiInputSpec       := (target.value / "openapi" / (name.value + ".json")).getPath,
   openApiModelNamePrefix := "",
   openApiModelNameSuffix := "",
   openApiApiPackage      := s"kubescala.${name.value.replace("-", ".")}" + ".api",
@@ -137,7 +137,24 @@ val commonSettings = Seq(
   // a stale client whenever the spec changed, so we always regenerate.
 
   generate := Def.uncached {
-    openApiGenerate.value
+    Def.sequential(secureSpec, openApiGenerate).value
+  },
+  // Kubernetes' OpenAPI v3 specs describe the BearerToken scheme as an API key and leave out
+  // the document-wide `security` entry that applies it. Generated as they are, the requests
+  // never carry the client's credentials and withBearerTokenAuth has no effect. Both are
+  // corrected in a copy, which keeps the downloaded spec as it was published.
+  secureSpec := Def.uncached {
+    val spec   = IO.read(baseDirectory.value / (name.value + ".json"))
+    val scheme = """"BearerToken"\s*:\s*\{[^{}]*\}""".r
+    require(
+      spec.startsWith("{") && scheme.findAllIn(spec).size == 1,
+      s"${name.value}.json does not define the BearerToken scheme exactly once"
+    )
+    val bearer = scheme.replaceFirstIn(spec, """"BearerToken":{"type":"http","scheme":"bearer"}""")
+    IO.write(
+      file(openApiInputSpec.value),
+      """{"security":[{"BearerToken":[]}],""" + bearer.drop(1)
+    )
   },
   // Wired in as a sourceGenerator, NOT as `compile.dependsOn(generate)`.
   // sbt collects `sources` by globbing src/main/scala in a task separate from
@@ -321,6 +338,7 @@ lazy val certificates = (project in file("modules/certificates"))
   .settings(commonSettings *)
 
 lazy val certificatesV1 = (project in file("modules/certificates-v1"))
+  .enablePlugins(OpenApiGeneratorPlugin)
   .settings(
     name := "certificates-v1"
   )
@@ -454,7 +472,6 @@ lazy val storage = (project in file("modules/storage"))
   .settings(commonSettings *)
 
 lazy val storageV1 = (project in file("modules/storage-v1"))
-  .enablePlugins(OpenApiGeneratorPlugin)
   .enablePlugins(OpenApiGeneratorPlugin)
   .settings(
     name := "storage-v1"

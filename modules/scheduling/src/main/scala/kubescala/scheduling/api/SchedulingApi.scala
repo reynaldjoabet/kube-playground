@@ -52,13 +52,17 @@ case class SchedulingApi[Auth <: kubescala.scheduling.Authorization] private (ba
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getSchedulingAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getSchedulingAPIGroup(using Auth <:< kubescala.scheduling.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "scheduling.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end SchedulingApi

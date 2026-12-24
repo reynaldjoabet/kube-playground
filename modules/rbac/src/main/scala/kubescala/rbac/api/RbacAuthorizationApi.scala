@@ -52,13 +52,17 @@ case class RbacAuthorizationApi[Auth <: kubescala.rbac.Authorization] private (b
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getRbacAuthorizationAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getRbacAuthorizationAPIGroup(using Auth <:< kubescala.rbac.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "rbac.authorization.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end RbacAuthorizationApi

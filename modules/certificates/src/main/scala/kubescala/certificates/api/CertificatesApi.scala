@@ -52,13 +52,17 @@ case class CertificatesApi[Auth <: kubescala.certificates.Authorization] private
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getCertificatesAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getCertificatesAPIGroup(using Auth <:< kubescala.certificates.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "certificates.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end CertificatesApi

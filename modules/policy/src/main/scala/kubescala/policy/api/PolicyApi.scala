@@ -52,13 +52,17 @@ case class PolicyApi[Auth <: kubescala.policy.Authorization] private (baseUrl: S
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getPolicyAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getPolicyAPIGroup(using Auth <:< kubescala.policy.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "policy", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end PolicyApi

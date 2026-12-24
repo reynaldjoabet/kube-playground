@@ -52,13 +52,17 @@ case class StorageApi[Auth <: kubescala.storage.Authorization] private (baseUrl:
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getStorageAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getStorageAPIGroup(using Auth <:< kubescala.storage.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "storage.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end StorageApi

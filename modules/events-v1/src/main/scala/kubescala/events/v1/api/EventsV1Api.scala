@@ -61,6 +61,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    *   code 202 : Event (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param event 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -68,7 +71,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createEventsV1NamespacedEvent(namespace: String, event: Event, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
+  def createEventsV1NamespacedEvent(namespace: String, event: Event, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Event]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "namespaces", namespacePathParam, "events")
@@ -80,6 +83,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(event))
       .response(asJson[Event])
 
@@ -89,6 +93,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -108,7 +115,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteEventsV1CollectionNamespacedEvent(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteEventsV1CollectionNamespacedEvent(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "namespaces", namespacePathParam, "events")
@@ -130,6 +137,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -141,6 +149,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Event
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -151,7 +162,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteEventsV1NamespacedEvent(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteEventsV1NamespacedEvent(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -165,6 +176,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -174,13 +186,17 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : APIResourceList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getEventsV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
+  def getEventsV1APIResources(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIResourceList])
 
   /**
@@ -189,6 +205,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : EventList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -203,7 +222,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listEventsV1EventForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], EventList]] =
+  def listEventsV1EventForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], EventList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "events")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -221,6 +240,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[EventList])
 
   /**
@@ -229,6 +249,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : EventList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -244,7 +267,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listEventsV1NamespacedEvent(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], EventList]] =
+  def listEventsV1NamespacedEvent(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], EventList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "namespaces", namespacePathParam, "events")
@@ -263,6 +286,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[EventList])
 
   /**
@@ -273,6 +297,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    *   code 201 : Event (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Event
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -282,7 +309,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchEventsV1NamespacedEvent(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
+  def patchEventsV1NamespacedEvent(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Event]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -296,6 +323,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Event])
 
@@ -306,11 +334,14 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    *   code 200 : Event (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Event
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readEventsV1NamespacedEvent(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
+  def readEventsV1NamespacedEvent(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Event]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -319,6 +350,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Event])
 
   /**
@@ -329,6 +361,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    *   code 201 : Event (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Event
    * @param namespace object name and auth scope, such as for teams and projects
    * @param event 
@@ -337,7 +372,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceEventsV1NamespacedEvent(name: String, namespace: String, event: Event, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Event]] =
+  def replaceEventsV1NamespacedEvent(name: String, namespace: String, event: Event, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Event]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -350,6 +385,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(event))
       .response(asJson[Event])
 
@@ -359,6 +395,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -373,7 +412,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchEventsV1EventListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchEventsV1EventListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "watch", "events")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -391,6 +430,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -399,6 +439,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the Event
    * @param namespace object name and auth scope, such as for teams and projects
@@ -415,7 +458,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchEventsV1NamespacedEvent(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchEventsV1NamespacedEvent(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -435,6 +478,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -443,6 +487,9 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -458,7 +505,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchEventsV1NamespacedEventList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchEventsV1NamespacedEventList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.events.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "events.k8s.io", "v1", "watch", "namespaces", namespacePathParam, "events")
@@ -477,6 +524,7 @@ case class EventsV1Api[Auth <: kubescala.events.v1.Authorization] private (baseU
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
 end EventsV1Api

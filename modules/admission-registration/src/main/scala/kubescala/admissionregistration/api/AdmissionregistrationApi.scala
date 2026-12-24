@@ -52,13 +52,17 @@ case class AdmissionregistrationApi[Auth <: kubescala.admissionregistration.Auth
    * Expected answers:
    *   code 200 : APIGroup (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getAdmissionregistrationAPIGroup: sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
+  def getAdmissionregistrationAPIGroup(using Auth <:< kubescala.admissionregistration.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIGroup]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "admissionregistration.k8s.io", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIGroup])
 
 end AdmissionregistrationApi

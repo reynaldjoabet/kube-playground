@@ -70,6 +70,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : ControllerRevision (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param controllerRevision 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -77,7 +80,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createAppsV1NamespacedControllerRevision(namespace: String, controllerRevision: ControllerRevision, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
+  def createAppsV1NamespacedControllerRevision(namespace: String, controllerRevision: ControllerRevision, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "controllerrevisions")
@@ -89,6 +92,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(controllerRevision))
       .response(asJson[ControllerRevision])
 
@@ -101,6 +105,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : DaemonSet (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param daemonSet 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -108,7 +115,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createAppsV1NamespacedDaemonSet(namespace: String, daemonSet: DaemonSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def createAppsV1NamespacedDaemonSet(namespace: String, daemonSet: DaemonSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "daemonsets")
@@ -120,6 +127,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(daemonSet))
       .response(asJson[DaemonSet])
 
@@ -132,6 +140,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : Deployment (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param deployment 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -139,7 +150,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createAppsV1NamespacedDeployment(namespace: String, deployment: Deployment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def createAppsV1NamespacedDeployment(namespace: String, deployment: Deployment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "deployments")
@@ -151,6 +162,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(deployment))
       .response(asJson[Deployment])
 
@@ -163,6 +175,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : ReplicaSet (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param replicaSet 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -170,7 +185,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createAppsV1NamespacedReplicaSet(namespace: String, replicaSet: ReplicaSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def createAppsV1NamespacedReplicaSet(namespace: String, replicaSet: ReplicaSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "replicasets")
@@ -182,6 +197,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(replicaSet))
       .response(asJson[ReplicaSet])
 
@@ -194,6 +210,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : StatefulSet (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param statefulSet 
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -201,7 +220,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def createAppsV1NamespacedStatefulSet(namespace: String, statefulSet: StatefulSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def createAppsV1NamespacedStatefulSet(namespace: String, statefulSet: StatefulSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "statefulsets")
@@ -213,6 +232,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.POST, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(statefulSet))
       .response(asJson[StatefulSet])
 
@@ -222,6 +242,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -241,7 +264,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteAppsV1CollectionNamespacedControllerRevision(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1CollectionNamespacedControllerRevision(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "controllerrevisions")
@@ -263,6 +286,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -272,6 +296,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -291,7 +318,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteAppsV1CollectionNamespacedDaemonSet(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1CollectionNamespacedDaemonSet(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "daemonsets")
@@ -313,6 +340,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -322,6 +350,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -341,7 +372,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteAppsV1CollectionNamespacedDeployment(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1CollectionNamespacedDeployment(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "deployments")
@@ -363,6 +394,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -372,6 +404,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -391,7 +426,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteAppsV1CollectionNamespacedReplicaSet(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1CollectionNamespacedReplicaSet(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "replicasets")
@@ -413,6 +448,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -422,6 +458,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : Status (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -441,7 +480,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param deleteOptions 
    */
-  def deleteAppsV1CollectionNamespacedStatefulSet(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1CollectionNamespacedStatefulSet(namespace: String, pretty: Option[String] = scala.None, continue: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "statefulsets")
@@ -463,6 +502,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -474,6 +514,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ControllerRevision
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -484,7 +527,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteAppsV1NamespacedControllerRevision(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1NamespacedControllerRevision(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -498,6 +541,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -509,6 +553,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -519,7 +566,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteAppsV1NamespacedDaemonSet(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1NamespacedDaemonSet(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -533,6 +580,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -544,6 +592,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -554,7 +605,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteAppsV1NamespacedDeployment(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1NamespacedDeployment(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -568,6 +619,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -579,6 +631,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -589,7 +644,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteAppsV1NamespacedReplicaSet(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1NamespacedReplicaSet(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -603,6 +658,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -614,6 +670,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 202 : Status (Accepted)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -624,7 +683,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param propagationPolicy Whether and how garbage collection will be performed. Either this field or OrphanDependents may be set, but not both. The default policy is decided by the existing finalizer set in the metadata.finalizers and the resource-specific default policy. Acceptable values are: 'Orphan' - orphan the dependents; 'Background' - allow the garbage collector to delete the dependents in the background; 'Foreground' - a cascading policy that deletes all dependents in the foreground.
    * @param deleteOptions 
    */
-  def deleteAppsV1NamespacedStatefulSet(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None): sttp.client4.Request[Either[ResponseException[String], Status]] =
+  def deleteAppsV1NamespacedStatefulSet(name: String, namespace: String, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, gracePeriodSeconds: Option[Int] = scala.None, ignoreStoreReadErrorWithClusterBreakingPotential: Option[Boolean] = scala.None, orphanDependents: Option[Boolean] = scala.None, propagationPolicy: Option[String] = scala.None, deleteOptions: Option[DeleteOptions] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Status]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -638,6 +697,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.DELETE, requestURL)
+      .auth(authConfig)
       .optionalBody(deleteOptions)((request, body) => request.contentType("application/json").body(asJson(body)))
       .response(asJson[Status])
 
@@ -647,13 +707,17 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : APIResourceList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    */
-  def getAppsV1APIResources: sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
+  def getAppsV1APIResources(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], APIResourceList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "")
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[APIResourceList])
 
   /**
@@ -662,6 +726,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : ControllerRevisionList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -676,7 +743,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1ControllerRevisionForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ControllerRevisionList]] =
+  def listAppsV1ControllerRevisionForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ControllerRevisionList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "controllerrevisions")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -694,6 +761,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ControllerRevisionList])
 
   /**
@@ -702,6 +770,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : DaemonSetList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -716,7 +787,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1DaemonSetForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSetList]] =
+  def listAppsV1DaemonSetForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSetList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "daemonsets")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -734,6 +805,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[DaemonSetList])
 
   /**
@@ -742,6 +814,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : DeploymentList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -756,7 +831,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1DeploymentForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], DeploymentList]] =
+  def listAppsV1DeploymentForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DeploymentList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "deployments")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -774,6 +849,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[DeploymentList])
 
   /**
@@ -782,6 +858,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : ControllerRevisionList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -797,7 +876,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1NamespacedControllerRevision(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ControllerRevisionList]] =
+  def listAppsV1NamespacedControllerRevision(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ControllerRevisionList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "controllerrevisions")
@@ -816,6 +895,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ControllerRevisionList])
 
   /**
@@ -824,6 +904,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : DaemonSetList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -839,7 +922,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1NamespacedDaemonSet(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSetList]] =
+  def listAppsV1NamespacedDaemonSet(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSetList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "daemonsets")
@@ -858,6 +941,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[DaemonSetList])
 
   /**
@@ -866,6 +950,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : DeploymentList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -881,7 +968,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1NamespacedDeployment(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], DeploymentList]] =
+  def listAppsV1NamespacedDeployment(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DeploymentList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "deployments")
@@ -900,6 +987,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[DeploymentList])
 
   /**
@@ -908,6 +996,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : ReplicaSetList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -923,7 +1014,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1NamespacedReplicaSet(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSetList]] =
+  def listAppsV1NamespacedReplicaSet(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSetList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "replicasets")
@@ -942,6 +1033,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ReplicaSetList])
 
   /**
@@ -950,6 +1042,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : StatefulSetList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
@@ -965,7 +1060,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1NamespacedStatefulSet(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSetList]] =
+  def listAppsV1NamespacedStatefulSet(namespace: String, pretty: Option[String] = scala.None, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSetList]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "namespaces", namespacePathParam, "statefulsets")
@@ -984,6 +1079,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[StatefulSetList])
 
   /**
@@ -992,6 +1088,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : ReplicaSetList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1006,7 +1105,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1ReplicaSetForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSetList]] =
+  def listAppsV1ReplicaSetForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSetList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "replicasets")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -1024,6 +1123,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ReplicaSetList])
 
   /**
@@ -1032,6 +1132,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : StatefulSetList (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -1046,7 +1149,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def listAppsV1StatefulSetForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSetList]] =
+  def listAppsV1StatefulSetForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSetList]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "statefulsets")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -1064,6 +1167,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[StatefulSetList])
 
   /**
@@ -1074,6 +1178,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : ControllerRevision (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ControllerRevision
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1083,7 +1190,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedControllerRevision(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
+  def patchAppsV1NamespacedControllerRevision(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1097,6 +1204,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[ControllerRevision])
 
@@ -1108,6 +1216,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : DaemonSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1117,7 +1228,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedDaemonSet(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def patchAppsV1NamespacedDaemonSet(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1131,6 +1242,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[DaemonSet])
 
@@ -1142,6 +1254,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : DaemonSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1151,7 +1266,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedDaemonSetStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def patchAppsV1NamespacedDaemonSetStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1165,6 +1280,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[DaemonSet])
 
@@ -1176,6 +1292,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Deployment (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1185,7 +1304,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedDeployment(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def patchAppsV1NamespacedDeployment(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1199,6 +1318,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Deployment])
 
@@ -1210,6 +1330,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Scale (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1219,7 +1342,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedDeploymentScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def patchAppsV1NamespacedDeploymentScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1233,6 +1356,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Scale])
 
@@ -1244,6 +1368,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Deployment (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1253,7 +1380,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedDeploymentStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def patchAppsV1NamespacedDeploymentStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1267,6 +1394,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Deployment])
 
@@ -1278,6 +1406,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : ReplicaSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1287,7 +1418,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedReplicaSet(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def patchAppsV1NamespacedReplicaSet(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1301,6 +1432,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[ReplicaSet])
 
@@ -1312,6 +1444,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Scale (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1321,7 +1456,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedReplicaSetScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def patchAppsV1NamespacedReplicaSetScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1335,6 +1470,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Scale])
 
@@ -1346,6 +1482,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : ReplicaSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1355,7 +1494,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedReplicaSetStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def patchAppsV1NamespacedReplicaSetStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1369,6 +1508,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[ReplicaSet])
 
@@ -1380,6 +1520,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : StatefulSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1389,7 +1532,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedStatefulSet(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def patchAppsV1NamespacedStatefulSet(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1403,6 +1546,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[StatefulSet])
 
@@ -1414,6 +1558,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Scale (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1423,7 +1570,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedStatefulSetScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def patchAppsV1NamespacedStatefulSetScale(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1437,6 +1584,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[Scale])
 
@@ -1448,6 +1596,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : StatefulSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param body 
@@ -1457,7 +1608,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    * @param force Force is going to \"force\" Apply requests. It means user will re-acquire conflicting fields owned by other people. Force flag must be unset for non-apply patch requests.
    */
-  def patchAppsV1NamespacedStatefulSetStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def patchAppsV1NamespacedStatefulSetStatus(name: String, namespace: String, body: io.circe.Json, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None, force: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1471,6 +1622,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PATCH, requestURL)
       .contentType("application/apply-patch+yaml")
+      .auth(authConfig)
       .body(asJson(body))
       .response(asJson[StatefulSet])
 
@@ -1481,11 +1633,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : ControllerRevision (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ControllerRevision
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedControllerRevision(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
+  def readAppsV1NamespacedControllerRevision(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1494,6 +1649,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ControllerRevision])
 
   /**
@@ -1503,11 +1659,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : DaemonSet (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedDaemonSet(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def readAppsV1NamespacedDaemonSet(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1516,6 +1675,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[DaemonSet])
 
   /**
@@ -1525,11 +1685,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : DaemonSet (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedDaemonSetStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def readAppsV1NamespacedDaemonSetStatus(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1538,6 +1701,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[DaemonSet])
 
   /**
@@ -1547,11 +1711,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : Deployment (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedDeployment(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def readAppsV1NamespacedDeployment(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1560,6 +1727,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Deployment])
 
   /**
@@ -1569,11 +1737,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : Scale (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedDeploymentScale(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def readAppsV1NamespacedDeploymentScale(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1582,6 +1753,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Scale])
 
   /**
@@ -1591,11 +1763,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : Deployment (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedDeploymentStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def readAppsV1NamespacedDeploymentStatus(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1604,6 +1779,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Deployment])
 
   /**
@@ -1613,11 +1789,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : ReplicaSet (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedReplicaSet(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def readAppsV1NamespacedReplicaSet(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1626,6 +1805,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ReplicaSet])
 
   /**
@@ -1635,11 +1815,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : Scale (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedReplicaSetScale(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def readAppsV1NamespacedReplicaSetScale(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1648,6 +1831,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Scale])
 
   /**
@@ -1657,11 +1841,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : ReplicaSet (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedReplicaSetStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def readAppsV1NamespacedReplicaSetStatus(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1670,6 +1857,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[ReplicaSet])
 
   /**
@@ -1679,11 +1867,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : StatefulSet (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedStatefulSet(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def readAppsV1NamespacedStatefulSet(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1692,6 +1883,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[StatefulSet])
 
   /**
@@ -1701,11 +1893,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : Scale (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedStatefulSetScale(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def readAppsV1NamespacedStatefulSetScale(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1714,6 +1909,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[Scale])
 
   /**
@@ -1723,11 +1919,14 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 200 : StatefulSet (OK)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param pretty If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget).
    */
-  def readAppsV1NamespacedStatefulSetStatus(name: String, namespace: String, pretty: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def readAppsV1NamespacedStatefulSetStatus(name: String, namespace: String, pretty: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1736,6 +1935,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[StatefulSet])
 
   /**
@@ -1746,6 +1946,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : ControllerRevision (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ControllerRevision
    * @param namespace object name and auth scope, such as for teams and projects
    * @param controllerRevision 
@@ -1754,7 +1957,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedControllerRevision(name: String, namespace: String, controllerRevision: ControllerRevision, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
+  def replaceAppsV1NamespacedControllerRevision(name: String, namespace: String, controllerRevision: ControllerRevision, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ControllerRevision]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1767,6 +1970,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(controllerRevision))
       .response(asJson[ControllerRevision])
 
@@ -1778,6 +1982,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : DaemonSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param daemonSet 
@@ -1786,7 +1993,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedDaemonSet(name: String, namespace: String, daemonSet: DaemonSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def replaceAppsV1NamespacedDaemonSet(name: String, namespace: String, daemonSet: DaemonSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1799,6 +2006,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(daemonSet))
       .response(asJson[DaemonSet])
 
@@ -1810,6 +2018,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : DaemonSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param daemonSet 
@@ -1818,7 +2029,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedDaemonSetStatus(name: String, namespace: String, daemonSet: DaemonSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
+  def replaceAppsV1NamespacedDaemonSetStatus(name: String, namespace: String, daemonSet: DaemonSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], DaemonSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1831,6 +2042,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(daemonSet))
       .response(asJson[DaemonSet])
 
@@ -1842,6 +2054,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Deployment (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param deployment 
@@ -1850,7 +2065,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedDeployment(name: String, namespace: String, deployment: Deployment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def replaceAppsV1NamespacedDeployment(name: String, namespace: String, deployment: Deployment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1863,6 +2078,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(deployment))
       .response(asJson[Deployment])
 
@@ -1874,6 +2090,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Scale (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param scale 
@@ -1882,7 +2101,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedDeploymentScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def replaceAppsV1NamespacedDeploymentScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1895,6 +2114,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(scale))
       .response(asJson[Scale])
 
@@ -1906,6 +2126,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Deployment (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
    * @param deployment 
@@ -1914,7 +2137,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedDeploymentStatus(name: String, namespace: String, deployment: Deployment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
+  def replaceAppsV1NamespacedDeploymentStatus(name: String, namespace: String, deployment: Deployment, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Deployment]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1927,6 +2150,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(deployment))
       .response(asJson[Deployment])
 
@@ -1938,6 +2162,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : ReplicaSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param replicaSet 
@@ -1946,7 +2173,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedReplicaSet(name: String, namespace: String, replicaSet: ReplicaSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def replaceAppsV1NamespacedReplicaSet(name: String, namespace: String, replicaSet: ReplicaSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1959,6 +2186,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(replicaSet))
       .response(asJson[ReplicaSet])
 
@@ -1970,6 +2198,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Scale (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param scale 
@@ -1978,7 +2209,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedReplicaSetScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def replaceAppsV1NamespacedReplicaSetScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -1991,6 +2222,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(scale))
       .response(asJson[Scale])
 
@@ -2002,6 +2234,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : ReplicaSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param replicaSet 
@@ -2010,7 +2245,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedReplicaSetStatus(name: String, namespace: String, replicaSet: ReplicaSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
+  def replaceAppsV1NamespacedReplicaSetStatus(name: String, namespace: String, replicaSet: ReplicaSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], ReplicaSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2023,6 +2258,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(replicaSet))
       .response(asJson[ReplicaSet])
 
@@ -2034,6 +2270,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : StatefulSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param statefulSet 
@@ -2042,7 +2281,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedStatefulSet(name: String, namespace: String, statefulSet: StatefulSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def replaceAppsV1NamespacedStatefulSet(name: String, namespace: String, statefulSet: StatefulSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2055,6 +2294,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(statefulSet))
       .response(asJson[StatefulSet])
 
@@ -2066,6 +2306,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : Scale (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the Scale
    * @param namespace object name and auth scope, such as for teams and projects
    * @param scale 
@@ -2074,7 +2317,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedStatefulSetScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], Scale]] =
+  def replaceAppsV1NamespacedStatefulSetScale(name: String, namespace: String, scale: Scale, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], Scale]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2087,6 +2330,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(scale))
       .response(asJson[Scale])
 
@@ -2098,6 +2342,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    *   code 201 : StatefulSet (Created)
    *   code 401 :  (Unauthorized)
    * 
+   * Available security schemes:
+   *   BearerToken (http)
+   * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
    * @param statefulSet 
@@ -2106,7 +2353,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param fieldManager fieldManager is a name associated with the actor or entity that is making these changes. The value must be less than or 128 characters long, and only contain printable characters, as defined by https://golang.org/pkg/unicode/#IsPrint.
    * @param fieldValidation fieldValidation instructs the server on how to handle objects in the request (POST/PUT/PATCH) containing unknown or duplicate fields. Valid values are: - Ignore: This will ignore any unknown fields that are silently dropped from the object, and will ignore all but the last duplicate field that the decoder encounters. This is the default behavior prior to v1.23. - Warn: This will send a warning via the standard warning response header for each unknown field that is dropped from the object, and for each duplicate field that is encountered. The request will still succeed if there are no other errors, and will only persist the last of any duplicate fields. This is the default in v1.23+ - Strict: This will fail the request with a BadRequest error if any unknown fields would be dropped from the object, or if any duplicate fields are present. The error returned from the server will contain all unknown and duplicate fields encountered.
    */
-  def replaceAppsV1NamespacedStatefulSetStatus(name: String, namespace: String, statefulSet: StatefulSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
+  def replaceAppsV1NamespacedStatefulSetStatus(name: String, namespace: String, statefulSet: StatefulSet, pretty: Option[String] = scala.None, dryRun: Option[String] = scala.None, fieldManager: Option[String] = scala.None, fieldValidation: Option[String] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], StatefulSet]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2119,6 +2366,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
     basicRequest
       .method(Method.PUT, requestURL)
       .contentType("application/json")
+      .auth(authConfig)
       .body(asJson(statefulSet))
       .response(asJson[StatefulSet])
 
@@ -2128,6 +2376,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -2142,7 +2393,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1ControllerRevisionListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1ControllerRevisionListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "controllerrevisions")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -2160,6 +2411,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2168,6 +2420,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -2182,7 +2437,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1DaemonSetListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1DaemonSetListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "daemonsets")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -2200,6 +2455,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2208,6 +2464,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -2222,7 +2481,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1DeploymentListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1DeploymentListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "deployments")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -2240,6 +2499,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2248,6 +2508,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the ControllerRevision
    * @param namespace object name and auth scope, such as for teams and projects
@@ -2264,7 +2527,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedControllerRevision(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedControllerRevision(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2284,6 +2547,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2292,6 +2556,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -2307,7 +2574,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedControllerRevisionList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedControllerRevisionList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "namespaces", namespacePathParam, "controllerrevisions")
@@ -2326,6 +2593,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2334,6 +2602,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the DaemonSet
    * @param namespace object name and auth scope, such as for teams and projects
@@ -2350,7 +2621,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedDaemonSet(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedDaemonSet(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2370,6 +2641,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2378,6 +2650,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -2393,7 +2668,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedDaemonSetList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedDaemonSetList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "namespaces", namespacePathParam, "daemonsets")
@@ -2412,6 +2687,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2420,6 +2696,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the Deployment
    * @param namespace object name and auth scope, such as for teams and projects
@@ -2436,7 +2715,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedDeployment(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedDeployment(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2456,6 +2735,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2464,6 +2744,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -2479,7 +2762,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedDeploymentList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedDeploymentList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "namespaces", namespacePathParam, "deployments")
@@ -2498,6 +2781,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2506,6 +2790,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the ReplicaSet
    * @param namespace object name and auth scope, such as for teams and projects
@@ -2522,7 +2809,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedReplicaSet(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedReplicaSet(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2542,6 +2829,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2550,6 +2838,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -2565,7 +2856,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedReplicaSetList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedReplicaSetList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "namespaces", namespacePathParam, "replicasets")
@@ -2584,6 +2875,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2592,6 +2884,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param name name of the StatefulSet
    * @param namespace object name and auth scope, such as for teams and projects
@@ -2608,7 +2903,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedStatefulSet(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedStatefulSet(name: String, namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namePathParam = ParamEncoding.path("name", name, ParamStyle.SIMPLE, false)
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
@@ -2628,6 +2923,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2636,6 +2932,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param namespace object name and auth scope, such as for teams and projects
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
@@ -2651,7 +2950,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1NamespacedStatefulSetList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1NamespacedStatefulSetList(namespace: String, allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val namespacePathParam = ParamEncoding.path("namespace", namespace, ParamStyle.SIMPLE, false)
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "namespaces", namespacePathParam, "statefulsets")
@@ -2670,6 +2969,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2678,6 +2978,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -2692,7 +2995,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1ReplicaSetListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1ReplicaSetListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "replicasets")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -2710,6 +3013,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
   /**
@@ -2718,6 +3022,9 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * Expected answers:
    *   code 200 : WatchEvent (OK)
    *   code 401 :  (Unauthorized)
+   * 
+   * Available security schemes:
+   *   BearerToken (http)
    * 
    * @param allowWatchBookmarks allowWatchBookmarks requests watch events with type \"BOOKMARK\". Servers that do not implement bookmarks may ignore this flag and bookmarks are sent at the server's discretion. Clients should not assume bookmarks are returned at any specific interval, nor may they assume the server will send any BOOKMARK event during a session. If this is not a watch, this field is ignored.
    * @param continue The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the \"next key\".  This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications.
@@ -2732,7 +3039,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
    * @param timeoutSeconds Timeout for the list/watch call. This limits the duration of the call, regardless of any activity or inactivity.
    * @param watch Watch for changes to the described resources and return them as a stream of add, update, and remove notifications. Specify resourceVersion.
    */
-  def watchAppsV1StatefulSetListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
+  def watchAppsV1StatefulSetListForAllNamespaces(allowWatchBookmarks: Option[Boolean] = scala.None, continue: Option[String] = scala.None, fieldSelector: Option[String] = scala.None, labelSelector: Option[String] = scala.None, limit: Option[Int] = scala.None, pretty: Option[String] = scala.None, resourceVersion: Option[String] = scala.None, resourceVersionMatch: Option[String] = scala.None, sendInitialEvents: Option[Boolean] = scala.None, shardSelector: Option[String] = scala.None, timeoutSeconds: Option[Int] = scala.None, watch: Option[Boolean] = scala.None)(using Auth <:< kubescala.apps.v1.Authorization.BearerToken): sttp.client4.Request[Either[ResponseException[String], WatchEvent]] =
     val requestURL =
       ParamEncoding.url(baseUrl, "apis", "apps", "v1", "watch", "statefulsets")
         .addQuerySegments(ParamEncoding.query("allowWatchBookmarks", allowWatchBookmarks, ParamStyle.FORM, true))
@@ -2750,6 +3057,7 @@ case class AppsV1Api[Auth <: kubescala.apps.v1.Authorization] private (baseUrl: 
 
     basicRequest
       .method(Method.GET, requestURL)
+      .auth(authConfig)
       .response(asJson[WatchEvent])
 
 end AppsV1Api
