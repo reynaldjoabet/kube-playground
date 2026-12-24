@@ -1,6 +1,12 @@
 import com.github.plokhotnyuk.jsoniter_scala.core.{readFromString, writeToString}
 import kubescala.batch.v1.api.BatchV1Api
-import kubescala.batch.v1.models.{JobList, PodFailurePolicy, PodFailurePolicyRule}
+import kubescala.batch.v1.models.{
+  Job,
+  JobList,
+  JobSpec,
+  PodFailurePolicy,
+  PodTemplateSpec
+}
 import kubescala.batch.v1.JsonSupport.given
 import kubescala.events.api.EventsApi
 import sttp.client4.testing.SyncBackendStub
@@ -70,13 +76,20 @@ class KubernetesClientSpec extends munit.FunSuite {
   }
 
   test("reads an enum value newer than the spec as the unknown case") {
-    val rule = readFromString[PodFailurePolicyRule]("""{"action":"AddedLater"}""")
+    val job = readFromString[Job](
+      """{"spec":{"template":{},"podFailurePolicy":{"rules":[{"action":"AddedLater"}]}}}"""
+    )
+    val actions = job.spec.flatMap(_.podFailurePolicy).toList.flatMap(_.rules).map(_.action.toString)
 
-    assert(rule.action.toString == "unknown_default_open_api", rule.action.toString)
+    assertEquals(actions, List("unknown_default_open_api"))
   }
 
   test("sends a required list even when it is empty") {
-    assertEquals(writeToString(PodFailurePolicy(rules = Nil)), """{"rules":[]}""")
+    val spec =
+      JobSpec(template = PodTemplateSpec(), podFailurePolicy = Some(PodFailurePolicy(rules = Nil)))
+    val job = writeToString(Job(spec = Some(spec)))
+
+    assert(job.contains(""""podFailurePolicy":{"rules":[]}"""), job)
     assertEquals(writeToString(JobList(items = Nil)), """{"items":[]}""")
   }
 
