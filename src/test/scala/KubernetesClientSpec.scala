@@ -1,12 +1,6 @@
 import com.github.plokhotnyuk.jsoniter_scala.core.{readFromString, writeToString}
 import kubescala.batch.v1.api.BatchV1Api
-import kubescala.batch.v1.models.{
-  Job,
-  JobList,
-  JobSpec,
-  PodFailurePolicy,
-  PodTemplateSpec
-}
+import kubescala.batch.v1.models.{Job, JobList, JobSpec, PodFailurePolicy, PodTemplateSpec}
 import kubescala.batch.v1.JsonSupport.given
 import kubescala.events.api.EventsApi
 import sttp.client4.testing.SyncBackendStub
@@ -79,7 +73,8 @@ class KubernetesClientSpec extends munit.FunSuite {
     val job = readFromString[Job](
       """{"spec":{"template":{},"podFailurePolicy":{"rules":[{"action":"AddedLater"}]}}}"""
     )
-    val actions = job.spec.flatMap(_.podFailurePolicy).toList.flatMap(_.rules).map(_.action.toString)
+    val actions =
+      job.spec.flatMap(_.podFailurePolicy).toList.flatMap(_.rules).map(_.action.toString)
 
     assertEquals(actions, List("unknown_default_open_api"))
   }
