@@ -39,11 +39,9 @@ class KubernetesClientSpec extends munit.FunSuite {
       batch.listBatchV1NamespacedJob("team/a", labelSelector = Some("app=web"), limit = Some(5))
 
     assertEquals(
-      request.uri.pathSegments.segments.map(_.v).toList,
-      List("apis", "batch", "v1", "namespaces", "team/a", "jobs")
+      request.uri.toString,
+      s"$server/apis/batch/v1/namespaces/team%2Fa/jobs?labelSelector=app%3Dweb&limit=5"
     )
-    assert(request.uri.toString.contains("/namespaces/team%2Fa/jobs?"), request.uri.toString)
-    assertEquals(request.uri.params.toMap, Map("labelSelector" -> "app=web", "limit" -> "5"))
   }
 
   test("reads a list of jobs") {
